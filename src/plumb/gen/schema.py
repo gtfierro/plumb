@@ -27,6 +27,7 @@ from rdflib import OWL, RDF, RDFS, SKOS, XSD, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import SH
 
+from .. import terms223
 from . import naming, s223
 from .ir import ClassIR, CPConstraintIR, EnumIR, PropIR, SchemaIR
 from .constraints import (
@@ -47,9 +48,11 @@ _SCHEMA_RANGE = (
     URIRef("http://schema.org/rangeIncludes"),
 )
 
-_UNCONSTRAINED_VALUE_PREDICATES = {
-    "http://data.ashrae.org/standard223#hasValue",
-}
+_UNCONSTRAINED_VALUE_PREDICATES = {terms223.HAS_VALUE.iri}
+_ABSTRACT_CLASS = URIRef(terms223.ABSTRACT_CLASS.iri)
+_COMPOSED_OF = URIRef(terms223.COMPOSED_OF.iri)
+_OF_CONSTITUENT = URIRef(terms223.OF_CONSTITUENT.iri)
+_S223_INVERSE_OF = URIRef(terms223.INVERSE_OF.iri)
 
 #: Vocabulary namespaces whose classes we never generate.
 _EXCLUDED_NS = (
@@ -244,7 +247,7 @@ def _is_deprecated(graph: rdflib.Graph, iri: str) -> bool:
 
 def _is_abstract(graph: rdflib.Graph, iri: str) -> bool:
     """223 convention: typed by an ``AbstractClass`` metaclass."""
-    return (URIRef(iri), RDF.type, s223.NS.AbstractClass) in graph
+    return (URIRef(iri), RDF.type, _ABSTRACT_CLASS) in graph
 
 
 def _collect_enum_iris(graph: rdflib.Graph, enum_root: str | None) -> set[str]:
@@ -315,10 +318,8 @@ def _enum_ir(
             sorted(
                 {
                     names[str(constituent)]
-                    for composition in graph.objects(
-                        URIRef(member.iri), s223.NS.composedOf
-                    )
-                    for constituent in graph.objects(composition, s223.NS.ofConstituent)
+                    for composition in graph.objects(URIRef(member.iri), _COMPOSED_OF)
+                    for constituent in graph.objects(composition, _OF_CONSTITUENT)
                     if str(constituent) in enum_iris
                 }
             )
@@ -710,7 +711,7 @@ def _inverse_map(graph: rdflib.Graph, canonical: dict[str, str]) -> dict[str, st
     Recognizes ``owl:inverseOf`` plus ontology-local inverse predicates
     (223 declares ``s223:inverseOf`` instead of OWL's).
     """
-    inverse_preds = (OWL.inverseOf, s223.NS.inverseOf)
+    inverse_preds = (OWL.inverseOf, _S223_INVERSE_OF)
     inverses: dict[str, str] = {}
     for pred in inverse_preds:
         for a, b in graph.subject_objects(pred):

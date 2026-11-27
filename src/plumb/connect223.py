@@ -20,8 +20,6 @@ from .core.meta import _port_requirements
 if TYPE_CHECKING:
     from .core import Entity, Registry
 
-S223 = "http://data.ashrae.org/standard223#"
-
 
 class S223Connector:
     """Negotiates ``a >> b`` for a generated 223-style package.

@@ -9,55 +9,21 @@ from __future__ import annotations
 from typing import Literal
 from collections.abc import Iterable
 
-from rdflib import Graph, Namespace, RDFS, URIRef
+from rdflib import Graph, RDFS, URIRef
 from rdflib.namespace import SH
 from rdflib.term import Node
 
+from .. import terms223 as terms
 from .constraints import class_groups, property_shapes
 from .ir import CPConstraintIR, CPSlotIR
 
-NS = Namespace("http://data.ashrae.org/standard223#")
-
-#: Terms the compiler adapter and runtime domain interpret by exact IRI, as
-#: (kind, IRI). Compiling with the S223 connector requires every term: a
-#: missing one would otherwise move connection semantics to validation-only
-#: without a compilation error.
-VOCABULARY: tuple[tuple[Literal["class", "predicate", "enumeration"], str], ...] = (
-    *(
-        ("class", str(NS[name]))
-        for name in (
-            "Connection",
-            "ConnectionPoint",
-            "InletConnectionPoint",
-            "OutletConnectionPoint",
-            "BidirectionalConnectionPoint",
-            "System",
-        )
-    ),
-    *(
-        ("predicate", str(NS[name]))
-        for name in (
-            "hasConnectionPoint",
-            "hasOptionalConnectionPoint",
-            "hasBoundaryConnectionPoint",
-            "hasMedium",
-            "isConnectionPointOf",
-            "connectsAt",
-            "connectsThrough",
-            "pairedConnectionPoint",
-            "mapsTo",
-            "hasMember",
-            "ofMedium",
-        )
-    ),
-    ("enumeration", str(NS["Substance-Medium"])),
-)
-
 _DIRECTIONS: dict[URIRef, Literal["in", "out", "bi"]] = {
-    NS.InletConnectionPoint: "in",
-    NS.OutletConnectionPoint: "out",
-    NS.BidirectionalConnectionPoint: "bi",
+    URIRef(terms.INLET_CONNECTION_POINT.iri): "in",
+    URIRef(terms.OUTLET_CONNECTION_POINT.iri): "out",
+    URIRef(terms.BIDIRECTIONAL_CONNECTION_POINT.iri): "bi",
 }
+_HAS_CONNECTION_POINT = URIRef(terms.HAS_CONNECTION_POINT.iri)
+_HAS_MEDIUM = URIRef(terms.HAS_MEDIUM.iri)
 
 
 def direction(
@@ -81,7 +47,7 @@ def connection_slot(
 ) -> tuple[CPSlotIR | None, str | None]:
     """Project one supported qualified hasConnectionPoint shape into a slot."""
     # Recognize ports by predicate IRI and point ancestry, not local spelling.
-    if graph.value(shape, SH.path) != NS.hasConnectionPoint:
+    if graph.value(shape, SH.path) != _HAS_CONNECTION_POINT:
         return (
             None,
             f"{graph.value(shape, SH.path)} is not the S223 equipment-point path",
@@ -95,7 +61,7 @@ def connection_slot(
         return None, f"{value_class} has no supported S223 point direction"
     groups: set[tuple[str, ...]] = set()
     for prop in property_shapes(graph, qualified):
-        if graph.value(prop, SH.path) != NS.hasMedium:
+        if graph.value(prop, SH.path) != _HAS_MEDIUM:
             return (
                 None,
                 f"point qualifier on {graph.value(prop, SH.path)} is validation-only",

@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections.abc import Iterator, Mapping
 from typing import TYPE_CHECKING, Any
 
+from . import terms223 as terms
 from .core.errors import ModelingError
 
 if TYPE_CHECKING:
@@ -16,25 +17,19 @@ if TYPE_CHECKING:
     from .core.lifecycle import Plan
     from .core.traversal import Direction, Hop
 
-S223 = "http://data.ashrae.org/standard223#"
-
 
 def point_direction(cls: type[Entity]) -> str | None:
     """Read semantic point ancestry, independently of Python MRO repair."""
     directions = {
         direction
-        for name, direction in (
-            ("BidirectionalConnectionPoint", "bi"),
-            ("InletConnectionPoint", "in"),
-            ("OutletConnectionPoint", "out"),
-        )
-        if cls.meta.is_a(S223 + name)
+        for direction, term in terms.DIRECTIONS.items()
+        if cls.meta.is_a(term.iri)
     }
     if len(directions) > 1:
         raise ModelingError(f"{cls.meta.iri}: ambiguous point direction")
     if directions:
         return directions.pop()
-    return "bi" if cls.meta.is_a(S223 + "ConnectionPoint") else None
+    return "bi" if cls.meta.is_a(terms.CONNECTION_POINT.iri) else None
 
 
 class _S223Domain:
@@ -135,7 +130,7 @@ class _S223Domain:
         medium: EnumValue | None,
         label: str | None,
     ) -> PortHandle:
-        if not entity.meta.is_a(S223 + "Connectable"):
+        if not entity.meta.is_a(terms.CONNECTABLE.iri):
             raise TypeError(f"{type(entity).__name__} has no connection points")
         return entity.meta.model._defer_port(
             entity, name, direction, medium=medium, label=label
@@ -154,14 +149,14 @@ class _S223Domain:
             [endpoint_owner(handle.source), endpoint_owner(handle.target)],
             values=[handle.medium],
         )
-        return registry.by_iri[S223 + "Connection"]
+        return registry.by_iri[terms.CONNECTION.iri]
 
     def check_mapping(self, port: PortHandle, target: object) -> None:
         from .core import Entity, PortHandle
         from .core.points import endpoint_owner
 
         if not isinstance(target, PortHandle) and not (
-            isinstance(target, Entity) and target.meta.is_a(S223 + "ConnectionPoint")
+            isinstance(target, Entity) and target.meta.is_a(terms.CONNECTION_POINT.iri)
         ):
             raise TypeError(
                 f"{port.owner.name}.{port.name}.maps_to takes a port or connection point, got {type(target).__name__}"
@@ -183,19 +178,19 @@ class _S223Domain:
         members = tuple(
             entity
             for entity in candidates
-            if entity.meta.is_a(S223 + "Connectable")
-            or entity.meta.is_a(S223 + "System")
+            if entity.meta.is_a(terms.CONNECTABLE.iri)
+            or entity.meta.is_a(terms.SYSTEM.iri)
         )
         if not members:
             raise ModelingError(f"system {name!r} has no equipment members")
         registry = Registry.for_entities(members)
-        system_cls = registry.by_iri[S223 + "System"]
+        system_cls = registry.by_iri[terms.SYSTEM.iri]
         system = system_cls(name, label=label, has_member=members, model=model)
         model._system_intents.append((system, members))
         return system
 
     def owner(self, entity: Entity) -> Entity:
-        if entity.meta.is_a(S223 + "ConnectionPoint"):
+        if entity.meta.is_a(terms.CONNECTION_POINT.iri):
             return getattr(entity, "owner", None) or entity
         return entity
 
@@ -220,20 +215,15 @@ def restore_named_points(
     # declaration; strict mode rejects ambiguous matches.
     candidates = list(getattr(entity, "has_connection_point"))
     used: set[Entity] = set()
-    direction_classes = {
-        "in": "InletConnectionPoint",
-        "out": "OutletConnectionPoint",
-        "bi": "BidirectionalConnectionPoint",
-    }
     for name, declaration in declarations.items():
-        direction = direction_classes[declaration.direction]
+        direction = terms.DIRECTIONS[declaration.direction]
         medium = declaration.medium
         label = declaration.label
         matching = [
             point
             for point in candidates
             if point not in used
-            and point.meta.is_a(S223 + direction)
+            and point.meta.is_a(direction.iri)
             and (
                 medium is None
                 or getattr(point, "medium", None) is not None

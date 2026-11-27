@@ -21,6 +21,8 @@ import keyword
 import re
 from collections.abc import Set
 
+from .. import terms223
+
 #: Attribute/method names owned by the Entity base class.
 RESERVED = frozenset(
     {
@@ -58,13 +60,16 @@ _INVALID = re.compile(r"[^0-9A-Za-z_]")
 MODULE_RESERVED = frozenset({"ONTOLOGY", "REGISTRY"})
 
 # Python-facing names for the S223 point properties most commonly used by
-# equipment authors. Keep this mapping IRI-scoped so unrelated ontologies
-# such as Brick retain their established property names.
+# equipment authors; the runtime reads the same attributes. Keep this mapping
+# IRI-scoped so unrelated ontologies such as Brick retain their names.
 _S223_POINT_NAMES = {
-    "http://data.ashrae.org/standard223#hasMedium": "medium",
-    "http://data.ashrae.org/standard223#isConnectionPointOf": "owner",
-    "http://data.ashrae.org/standard223#connectsThrough": "connection",
-    "http://data.ashrae.org/standard223#pairedConnectionPoint": "paired_with",
+    term.iri: term.attribute
+    for term in (
+        terms223.HAS_MEDIUM,
+        terms223.IS_CONNECTION_POINT_OF,
+        terms223.CONNECTS_THROUGH,
+        terms223.PAIRED_CONNECTION_POINT,
+    )
 }
 
 

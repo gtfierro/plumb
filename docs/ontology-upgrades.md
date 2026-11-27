@@ -97,14 +97,17 @@ report format 2.
 
 Review `_support.json` and the source shapes for changes that remain validation
 only. Compiling with the S223 connector also requires the vocabulary listed in
-`gen/s223.py` (`VOCABULARY`): connection classes, point directions, connection
-predicates, and the medium enumeration root. A renamed or removed term fails with
-an `adapter-vocabulary` diagnostic rather than demoting connection semantics. Missing required policy targets identify the binding and fail compilation
+`plumb/terms223.py`: connection and point classes, connection and property
+predicates with their generated attribute names, the medium enumeration root, and
+composition terms. A renamed or removed term, or a predicate whose Python name
+changes, fails with an `adapter-vocabulary` diagnostic rather than demoting
+connection semantics. Missing required policy targets identify the binding and fail compilation
 before overwriting existing output. Optional targets are reported explicitly.
 Unsupported constructive values identify the affected predicate/constraint;
 decide whether to extend the shared compiler or change the source authoring
-projection. Keep S223 vocabulary interpretation in `gen/s223.py`, policy in
-`gen/overlays.py`, and general constraint composition in `gen/constraints.py`.
+projection. Keep S223 vocabulary in `terms223.py`, its compiler interpretation
+in `gen/s223.py`, policy in `gen/overlays.py`, and general constraint composition
+in `gen/constraints.py`.
 
 ## Verify and commit
 

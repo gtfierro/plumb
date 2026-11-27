@@ -17,6 +17,7 @@ from rdflib.namespace import SH
 from rdflib.term import Node
 from rdflib.compare import to_canonical_graph
 
+from .. import terms223
 from .constraints import DATATYPES
 from .ir import ClassIR, PropIR
 from .stable import source_id
@@ -55,7 +56,6 @@ _ANNOTATIONS = {
     SH.prefix,
     SH.namespace,
 }
-_S223 = "http://data.ashrae.org/standard223#"
 _BOOLEAN_LISTS = {SH["and"], SH["or"], SH.xone}
 _SHAPE_REFERENCES = {
     SH.property,
@@ -187,7 +187,7 @@ def support_report(
                     reason = str(slot.get("reason") or reason)
             if quantity is not None:
                 local = str(path)
-                if local == _S223 + "hasValue" and parameter in {
+                if local == terms223.HAS_VALUE.iri and parameter in {
                     SH.minInclusive,
                     SH.maxInclusive,
                     SH["in"],

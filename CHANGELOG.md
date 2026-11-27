@@ -17,9 +17,11 @@ the version is below 1.0, minor releases may change the public API.
 
 ### Changed
 
-- Compiling with the S223 connector requires the vocabulary its adapter
-  interprets (connection and point classes, connection predicates, and
-  `Substance-Medium`). A missing term fails with an `adapter-vocabulary`
+- Compiling with the S223 connector requires the vocabulary that the compiler
+  and runtime interpret, listed once in `plumb.terms223`: connection and point
+  classes, connection and property predicates, `Substance-Medium`, and
+  composition terms. A missing term, or a predicate generated under a different
+  Python name than the runtime reads, fails with an `adapter-vocabulary`
   diagnostic instead of making connection constraints validation-only.
 
 ## [0.2.0] - 2026-11-01

@@ -22,6 +22,7 @@ from urllib.parse import quote
 import rdflib
 from rdflib import OWL, RDF, RDFS, Literal, URIRef
 
+from .. import terms223
 from .errors import ModelingError
 
 if TYPE_CHECKING:
@@ -759,7 +760,7 @@ class _SystemScope:
 #: Conventional prefixes for namespaces whose final path segment is not the
 #: name people use for them.
 _WELL_KNOWN_PREFIXES = {
-    "http://data.ashrae.org/standard223#": "s223",
+    terms223.NS: "s223",
 }
 
 _PREFIX_CHARS = re.compile(r"[^A-Za-z0-9_-]")

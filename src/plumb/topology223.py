@@ -7,6 +7,7 @@ from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, cast
 
+from . import terms223 as terms
 from .core.entity import Entity
 from .domain223 import point_direction
 from .core.errors import ModelingError
@@ -15,14 +16,13 @@ from .core.traversal import Crossing, Direction, Hop, _index, _order, _sorted, m
 if TYPE_CHECKING:
     from .core.model import Model
 
-_S223 = "http://data.ashrae.org/standard223#"
-_HAS_POINT = {_S223 + "hasConnectionPoint", _S223 + "hasOptionalConnectionPoint"}
-_POINT_OF = _S223 + "isConnectionPointOf"
-_THROUGH = _S223 + "connectsThrough"
-_AT = _S223 + "connectsAt"
-_MAPS_TO = _S223 + "mapsTo"
-_BOUNDARY = _S223 + "hasBoundaryConnectionPoint"
-_MEMBER = _S223 + "hasMember"
+_HAS_POINT = {terms.HAS_CONNECTION_POINT.iri, terms.HAS_OPTIONAL_CONNECTION_POINT.iri}
+_POINT_OF = terms.IS_CONNECTION_POINT_OF.iri
+_THROUGH = terms.CONNECTS_THROUGH.iri
+_AT = terms.CONNECTS_AT.iri
+_MAPS_TO = terms.MAPS_TO.iri
+_BOUNDARY = terms.HAS_BOUNDARY_CONNECTION_POINT.iri
+_MEMBER = terms.HAS_MEMBER.iri
 _EXITS = {"downstream": {"out", "bi"}, "upstream": {"in", "bi"}}
 _ENTRIES = {"downstream": {"in", "bi"}, "upstream": {"out", "bi"}}
 

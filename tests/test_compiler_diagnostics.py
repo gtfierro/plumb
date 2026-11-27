@@ -9,9 +9,9 @@ from rdflib.namespace import SH
 
 from plumb.gen import CompilationError, compile_modules, generate
 from plumb.gen.overlays import Binding, Overlay
+from plumb import terms223
 from plumb.cli import main
 from plumb.gen.diagnostics import support_report
-from plumb.gen.s223 import NS as S223, VOCABULARY
 from plumb.gen.schema import extract
 from plumb.gen.sources import SourceLock
 from plumb.gen.stable import stable_graph
@@ -216,21 +216,34 @@ def test_cli_explains_compilation_errors_without_a_traceback(tmp_path, capsys):
     assert "connector binding" in error and "Traceback" not in error
 
 
-def test_s223_connector_requires_adapter_vocabulary():
+def _locked_s223() -> Graph:
     root = Path(__file__).resolve().parents[1]
-    graph = SourceLock(root / "ontology/sources.lock.json").load("s223")
+    return SourceLock(root / "ontology/sources.lock.json").load("s223")
+
+
+def test_s223_connector_requires_adapter_vocabulary():
+    medium = URIRef(terms223.HAS_MEDIUM.iri)
     renamed = URIRef("urn:upstream#hasFluidMedium")
     edited = Graph()
 
     def rename(term):
-        return renamed if term == S223.hasMedium else term
+        return renamed if term == medium else term
 
-    for subject, predicate, value in graph:
+    for subject, predicate, value in _locked_s223():
         edited.add((rename(subject), rename(predicate), rename(value)))
     with pytest.raises(CompilationError, match="hasMedium") as caught:
         compile_modules(edited, name="S223")
     (record,) = caught.value.diagnostics
     assert record["kind"] == "adapter-vocabulary"
-    assert record["target"] == [str(S223.hasMedium)]
+    assert record["target"] == [str(medium)]
     assert record["status"] == "missing"
-    assert ("predicate", str(S223.hasMedium)) in VOCABULARY
+
+
+def test_s223_connector_requires_runtime_attribute_names(monkeypatch):
+    expected = terms223.Predicate(terms223.HAS_MEDIUM.iri, "has_medium")
+    monkeypatch.setattr(terms223, "TERMS", (expected,))
+    with pytest.raises(CompilationError, match="runtime reads 'has_medium'") as caught:
+        compile_modules(_locked_s223(), name="S223")
+    (record,) = caught.value.diagnostics
+    assert record["status"] == "incompatible"
+    assert "['medium']" in record["reason"]

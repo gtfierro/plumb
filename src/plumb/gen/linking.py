@@ -2,6 +2,7 @@
 
 from dataclasses import asdict
 
+from .. import terms223
 from .ir import ClassIR, SchemaIR
 from .overlays import Overlay
 from .symbols import Symbols
@@ -23,7 +24,7 @@ def link(ir: SchemaIR, dependency: Symbols, overlay: Overlay) -> None:
         for target in overlay.rshift
     }
     if overlay.connector:
-        policy_classes.add("http://data.ashrae.org/standard223#Connectable")
+        policy_classes.add(terms223.CONNECTABLE.iri)
     for symbol in ir.classes:
         original = dependency.classes.get(symbol.iri)
         if original is None:

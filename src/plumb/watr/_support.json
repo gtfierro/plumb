@@ -15,6 +15,15 @@
       "required": true,
       "status": "resolved",
       "target": [
+        "http://data.ashrae.org/standard223#Connectable"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
         "http://data.ashrae.org/standard223#Connection"
       ]
     },
@@ -61,6 +70,33 @@
       "status": "resolved",
       "target": [
         "http://data.ashrae.org/standard223#System"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#Sensor"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#Actuator"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#Junction"
       ]
     },
     {
@@ -159,6 +195,51 @@
       "required": true,
       "status": "resolved",
       "target": [
+        "http://data.ashrae.org/standard223#hasProperty"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#hasAspect"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#hasRole"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#hasValue"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#hasEnumerationKind"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
         "http://data.ashrae.org/standard223#ofMedium"
       ]
     },
@@ -168,7 +249,88 @@
       "required": true,
       "status": "resolved",
       "target": [
+        "http://data.ashrae.org/standard223#ofSubstance"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#observes"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#actuates"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#actuatedByProperty"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#hasObservationLocation"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
         "http://data.ashrae.org/standard223#Substance-Medium"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#AbstractClass"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#composedOf"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#ofConstituent"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#inverseOf"
       ]
     },
     {

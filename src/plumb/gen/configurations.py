@@ -16,6 +16,7 @@ from rdflib import OWL, RDF, RDFS, SKOS, URIRef
 from rdflib.namespace import SH
 
 
+from .. import terms223
 from . import naming
 from .constraints import (
     cardinality,
@@ -36,7 +37,13 @@ from .diagnostics import FILENAME as SUPPORT_FILE, support_report
 import hashlib
 
 CODEGEN = rdflib.Namespace("https://watermetadata.org/plumb/codegen#")
-S223 = rdflib.Namespace("http://data.ashrae.org/standard223#")
+_HAS_VALUE = rdflib.URIRef(terms223.HAS_VALUE.iri)
+_HAS_CONNECTION_POINT = rdflib.URIRef(terms223.HAS_CONNECTION_POINT.iri)
+_HAS_MEDIUM = rdflib.URIRef(terms223.HAS_MEDIUM.iri)
+_HAS_PROPERTY = rdflib.URIRef(terms223.HAS_PROPERTY.iri)
+_OF_MEDIUM = rdflib.URIRef(terms223.OF_MEDIUM.iri)
+_OF_SUBSTANCE = rdflib.URIRef(terms223.OF_SUBSTANCE.iri)
+_HAS_ASPECT = rdflib.URIRef(terms223.HAS_ASPECT.iri)
 QUDT = rdflib.Namespace("http://qudt.org/schema/qudt/")
 
 
@@ -131,7 +138,7 @@ def _quantity(graph: rdflib.Graph, prop: rdflib.term.Node) -> QuantityIR:
     )
     if allowed_units and str(unit) not in allowed_units:
         raise ValueError(f"{shape}: default unit is outside sh:in")
-    values = fields.get(str(S223.hasValue), [])
+    values = fields.get(str(_HAS_VALUE), [])
     if not values:
         raise ValueError(f"{shape}: numeric hasValue shape is required")
     if _value(graph, values, SH.minCount) != rdflib.Literal(1) or _value(
@@ -171,7 +178,7 @@ def _quantity(graph: rdflib.Graph, prop: rdflib.term.Node) -> QuantityIR:
         for path, constraints in fields.items()
         if path
         not in {
-            str(S223.hasValue),
+            str(_HAS_VALUE),
             str(QUDT.hasUnit),
             str(QUDT.hasQuantityKind),
             str(RDFS.label),
@@ -267,7 +274,7 @@ def _configuration(
     points = []
     maximum_ports = None
     for path, props in sorted(grouped.items()):
-        if path == str(S223.hasConnectionPoint):
+        if path == str(_HAS_CONNECTION_POINT):
             unqualified = [
                 prop
                 for prop in props
@@ -290,7 +297,7 @@ def _configuration(
                     else None
                 )
                 fields = _fields(graph, qualified)
-                medium = _value(graph, fields.get(str(S223.hasMedium), []), SH.hasValue)
+                medium = _value(graph, fields.get(str(_HAS_MEDIUM), []), SH.hasValue)
                 label = _value(graph, fields.get(str(RDFS.label), []), SH.hasValue)
                 count = _one(graph, prop, SH.qualifiedMinCount)
                 maximum = _one(graph, prop, SH.qualifiedMaxCount)
@@ -571,7 +578,7 @@ def compile_configurations(
         group_names.append(group_name)
         fields = []
         for prop in property_shapes(graph, group, reject_disjunction=True):
-            if graph.value(prop, SH.path) != S223.hasProperty:
+            if graph.value(prop, SH.path) != _HAS_PROPERTY:
                 raise ValueError(
                     f"{group}: property schema fields must follow s223:hasProperty"
                 )
@@ -633,11 +640,11 @@ def compile_configurations(
             else:
                 property_specs = property_cls.effective_props
             for path, values in field.constants.items():
-                if path == str(S223.ofMedium):
+                if path == str(_OF_MEDIUM):
                     kwargs.append(f"of_medium={reference(values[0])}")
-                elif path == str(S223.ofSubstance):
+                elif path == str(_OF_SUBSTANCE):
                     kwargs.append(f"of_substance={reference(values[0])}")
-                elif path == str(S223.hasAspect):
+                elif path == str(_HAS_ASPECT):
                     kwargs.append(f"aspects={references(values)}")
                 else:
                     spec = next(
@@ -733,7 +740,7 @@ def compile_configurations(
                 {
                     "target": item.iri,
                     "source": point.source,
-                    "path": str(S223.hasConnectionPoint),
+                    "path": str(_HAS_CONNECTION_POINT),
                     "support": "solver",
                     "projection": asdict(point),
                     "asserted_directly": True,

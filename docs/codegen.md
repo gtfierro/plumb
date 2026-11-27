@@ -15,10 +15,15 @@ SHACL Core connection-point structure compiles directly to Z3. Constraints
 that exist only as SHACL-SPARQL remain validation-only.
 
 The internal `gen/s223.py` adapter recognizes connection semantics by exact
-vocabulary IRI and RDF ancestry. `VOCABULARY` lists the terms it and the runtime
-domain interpret; compiling with the S223 connector fails with an
-`adapter-vocabulary` diagnostic when one is absent, so an upstream rename cannot
-silently move port and medium constraints out of the solver. `make regen` also
+vocabulary IRI and RDF ancestry. `plumb/terms223.py` is the single list of S223
+classes, predicates, enumerations, and graph terms that the compiler and runtime
+interpret, including the generated attribute name the runtime uses for each
+predicate. Compiling with the S223 connector fails with an `adapter-vocabulary`
+diagnostic when a term is absent or a predicate is generated under another
+name, so an upstream rename or name collision cannot silently move port and
+medium constraints out of the solver or hide data from the runtime.
+`tests/test_terms223.py` fails if handwritten code spells the S223 namespace or
+uses a generated S223 attribute that the list does not declare. `make regen` also
 refuses to publish output in which an unchanged constraint loses generated checks. Custom point subclasses keep their direction
 through Python alias changes. Unrelated predicates named `hasConnectionPoint`,
 `hasMedium`, or `inverseOf` do not acquire S223 meaning. Expressions containing

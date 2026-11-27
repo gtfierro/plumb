@@ -129,6 +129,10 @@ is deterministic).
 
 ## The 223 layer
 
+- **`terms223.py`** — the single list of S223 terms the compiler and runtime
+  interpret by IRI, with the generated attribute name for each predicate.
+  Compiling with the S223 connector requires every term and name;
+  `tests/test_terms223.py` keeps handwritten code from bypassing the list.
 - **`domain223.py`** — the internal capability shared by S223 and WaTr
   registries. It owns named-point authoring/restoration, system and boundary
   interpretation, endpoint ownership, and selection of native planning only

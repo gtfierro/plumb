@@ -30,6 +30,7 @@ from numbers import Number
 from pathlib import Path
 from typing import Any
 
+from . import terms223 as terms
 from .core.entity import Entity
 from .core.enums import EnumValue
 from .core.model import Model
@@ -38,7 +39,6 @@ from .core.terms import TermValue
 
 __all__ = ["Flowsheet", "flowsheet"]
 
-_S223 = "http://data.ashrae.org/standard223#"
 _FONT = "Helvetica"
 
 #: Medium keyword (matched against the medium and its ancestors) -> line colour.
@@ -154,8 +154,8 @@ def _class_iris(entity: Entity) -> set[str]:
     }
 
 
-def _is(entity: Entity, local: str) -> bool:
-    return _S223 + local in _class_iris(entity)
+def _is(entity: Entity, term: terms.Class) -> bool:
+    return term.iri in _class_iris(entity)
 
 
 def _many(entity: object, attribute: str) -> list[Any]:
@@ -280,13 +280,13 @@ class _Builder:
         self.equipment = [
             entity
             for entity in self.entities
-            if _is(entity, "Connectable")
-            and not (_is(entity, "Sensor") or _is(entity, "Actuator"))
+            if _is(entity, terms.CONNECTABLE)
+            and not (_is(entity, terms.SENSOR) or _is(entity, terms.ACTUATOR))
         ]
-        self.sensors = [e for e in self.entities if _is(e, "Sensor")]
-        self.actuators = [e for e in self.entities if _is(e, "Actuator")]
-        self.connections = [e for e in self.entities if _is(e, "Connection")]
-        self.systems = [e for e in self.entities if _is(e, "System")]
+        self.sensors = [e for e in self.entities if _is(e, terms.SENSOR)]
+        self.actuators = [e for e in self.entities if _is(e, terms.ACTUATOR)]
+        self.connections = [e for e in self.entities if _is(e, terms.CONNECTION)]
+        self.systems = [e for e in self.entities if _is(e, terms.SYSTEM)]
         for equipment in self.equipment:
             for point in _many(equipment, "has_connection_point"):
                 self.owner[id(point)] = equipment
@@ -322,7 +322,7 @@ class _Builder:
             id(member)
             for system in self.systems
             for member in _many(system, "has_member")
-            if _is(member, "System")
+            if _is(member, terms.SYSTEM)
         }
 
         def place(system: Entity, parent: _Cluster) -> None:
@@ -332,7 +332,7 @@ class _Builder:
             by_system[id(system)] = cluster
             parent.children.append(cluster)
             for member in _many(system, "has_member"):
-                if _is(member, "System"):
+                if _is(member, terms.SYSTEM):
                     place(member, cluster)
                 else:
                     placement.setdefault(id(member), cluster)
@@ -416,7 +416,7 @@ class _Builder:
                 label=label,
                 margin="0.15,0.08",
             )
-        elif _is(equipment, "Junction"):
+        elif _is(equipment, terms.JUNCTION):
             style = _attrs(
                 shape="box",
                 style="rounded,filled",
@@ -476,8 +476,8 @@ class _Builder:
 
     def stream_edges(self, connection: Entity) -> None:
         points = _many(connection, "connects_at")
-        sources = [p for p in points if _is(p, "OutletConnectionPoint")]
-        targets = [p for p in points if _is(p, "InletConnectionPoint")]
+        sources = [p for p in points if _is(p, terms.OUTLET_CONNECTION_POINT)]
+        targets = [p for p in points if _is(p, terms.INLET_CONNECTION_POINT)]
         others = [p for p in points if p not in sources and p not in targets]
         # Bidirectional point order determines drawing orientation only.
         if not sources and others:
@@ -533,9 +533,9 @@ class _Builder:
         location = _one(sensor, "has_observation_location")
         if location is None:
             return None
-        if _is(location, "Connection"):
+        if _is(location, terms.CONNECTION):
             return self.junction(location)
-        if _is(location, "ConnectionPoint"):
+        if _is(location, terms.CONNECTION_POINT):
             connection = self.point_connection.get(id(location))
             if connection is not None:
                 return self.junction(connection)
@@ -722,7 +722,7 @@ class _Builder:
                 owner = self.owner.get(id(point))
                 if owner is None:
                     continue
-                inbound = not _is(point, "OutletConnectionPoint")
+                inbound = not _is(point, terms.OUTLET_CONNECTION_POINT)
                 root.lines.append(self.terminal_node(point))
                 medium = _one(point, "has_medium") or _one(point, "medium")
                 color = _medium_color(medium)

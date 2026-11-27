@@ -20,7 +20,7 @@ from .core import (
 )
 from .core.enums import _local
 from .core.meta import _port_requirements
-from .domain223 import S223
+from . import terms223 as terms
 
 if TYPE_CHECKING:
     from .core.snapshot import Snapshot
@@ -284,7 +284,7 @@ def _solve_component(
     entities.update(standalone or ())
     enum_values = _relevant_media(entities, handles)
     registry = Registry.for_entities(entities, values=enum_values)
-    connector = registry.by_iri[S223 + "Connectable"]._CONNECTOR
+    connector = registry.by_iri[terms.CONNECTABLE.iri]._CONNECTOR
     assert connector is not None
     enum_ids = {value.iri: index for index, value in enumerate(enum_values)}
     by_id = {index: value for index, value in enumerate(enum_values)}
@@ -630,9 +630,7 @@ def _relevant_media(
         if iri in registry.enums_by_iri:
             values[iri] = registry.enums_by_iri[iri]
     if not values:
-        root = registry.enums_by_iri.get(
-            "http://data.ashrae.org/standard223#Substance-Medium"
-        )
+        root = registry.enums_by_iri.get(terms.SUBSTANCE_MEDIUM.iri)
         if root is not None:
             values[root.iri] = root
     return sorted(values.values(), key=lambda value: value.iri)
@@ -661,15 +659,10 @@ def _make_points(
             (port.direction,) if isinstance(port.direction, str) else port.direction
         )
         for direction_index, direction in enumerate(directions):
-            cls_name = {
-                "in": "InletConnectionPoint",
-                "out": "OutletConnectionPoint",
-                "bi": "BidirectionalConnectionPoint",
-            }[direction]
             points.append(
                 _Point(
                     entity,
-                    registry.by_iri[S223 + cls_name],
+                    registry.by_iri[terms.DIRECTIONS[direction].iri],
                     port.name,
                     z3.BoolVal(True)
                     if len(directions) == 1
@@ -700,10 +693,8 @@ def _make_points(
     covered = {_direction_of(cls) for cls in classes}
     for direction in ("in", "out"):
         if incident[direction] and not covered & {direction, "bi"}:
-            name = (
-                "InletConnectionPoint" if direction == "in" else "OutletConnectionPoint"
-            )
-            classes[registry.by_iri[S223 + name]] = incident[direction]
+            point_class = terms.DIRECTIONS[direction]
+            classes[registry.by_iri[point_class.iri]] = incident[direction]
     existing_names = {point.name for point in points}
     for cls, count in sorted(classes.items(), key=lambda item: item[0].__name__):
         existing_count = sum(
@@ -1071,7 +1062,7 @@ def _connection_class(connector: S223Connector, medium: EnumValue) -> type[Entit
         if name is not None:
             return connector.registry.resolve(name)
         node = node.parent
-    return connector.registry.by_iri[S223 + "Connection"]
+    return connector.registry.by_iri[terms.CONNECTION.iri]
 
 
 def _materialize(build: Snapshot, plans: tuple[_Plan, ...]) -> None:

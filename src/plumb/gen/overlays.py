@@ -19,7 +19,7 @@ from typing import Any
 from collections.abc import Callable
 from rdflib import Graph, URIRef
 
-from . import s223
+from .. import terms223
 from .diagnostics import CompilationError
 from .ir import ClassIR, SchemaIR
 
@@ -155,22 +155,13 @@ def resolve(overlay: Overlay, ir: SchemaIR, graph: Graph) -> ResolvedBindings:
         return value
 
     if overlay.connector:
-        root = "http://data.ashrae.org/standard223#Connectable"
+        root = terms223.CONNECTABLE.iri
         result.connector = bind("connector", (root,), lambda: symbol(root).name)
-        present = {
-            "class": by_iri.keys(),
-            "predicate": predicates,
-            "enumeration": enums,
-        }
-        for kind, iri in s223.VOCABULARY:
+        for term in terms223.TERMS:
             bind(
                 "adapter-vocabulary",
-                (iri,),
-                lambda kind=kind, iri=iri: (
-                    iri
-                    if iri in present[kind]
-                    else _missing(f"S223 adapter {kind} {iri!r} is absent")
-                ),
+                (term.iri,),
+                lambda term=term: _adapter_term(term, by_iri, ir, enums, graph),
             )
     for root in (overlay.enum_root,) if overlay.enum_root else ():
         bind(
@@ -237,7 +228,7 @@ def resolve(overlay: Overlay, ir: SchemaIR, graph: Graph) -> ResolvedBindings:
                     f"connection medium {medium!r} is not in the enumeration"
                 )
             item = symbol(cls)
-            root = "http://data.ashrae.org/standard223#Connection"
+            root = terms223.CONNECTION.iri
             if root in by_iri and item.iri != root and root not in item.ancestor_iris:
                 raise ValueError(f"{item.iri} is not an S223 Connection class")
             if item.abstract:
@@ -253,7 +244,7 @@ def resolve(overlay: Overlay, ir: SchemaIR, graph: Graph) -> ResolvedBindings:
 
         def sensor():
             item = symbol(cls)
-            root = "http://data.ashrae.org/standard223#Sensor"
+            root = terms223.SENSOR.iri
             if root in by_iri and item.iri != root and root not in item.ancestor_iris:
                 raise ValueError(f"{item.iri} is not an S223 Sensor class")
             if item.abstract:
@@ -274,6 +265,43 @@ def resolve(overlay: Overlay, ir: SchemaIR, graph: Graph) -> ResolvedBindings:
     if failures:
         raise CompilationError(failures)
     return result
+
+
+def _adapter_term(
+    term: terms223.Term,
+    classes: Mapping[str, ClassIR],
+    ir: SchemaIR,
+    enums: set[str],
+    graph: Graph,
+) -> str:
+    """Check a term the S223 adapter or runtime reads by IRI or attribute."""
+    if isinstance(term, terms223.Class):
+        present = term.iri in classes
+    elif isinstance(term, terms223.Enumeration):
+        present = term.iri in enums
+    elif isinstance(term, terms223.Resource):
+        node = URIRef(term.iri)
+        present = any(
+            pattern in graph
+            for pattern in ((node, None, None), (None, node, None), (None, None, node))
+        )
+    else:
+        names = {
+            prop.name
+            for symbol in ir.classes
+            for prop in symbol.effective_props.values()
+            if prop.predicate == term.iri
+        }
+        if names - {term.attribute}:
+            raise ValueError(
+                f"S223 predicate {term.iri!r} is generated as "
+                f"{sorted(names)}; the runtime reads {term.attribute!r}"
+            )
+        present = bool(names)
+    if not present:
+        kind = type(term).__name__.lower()
+        _missing(f"S223 adapter {kind} {term.iri!r} is absent")
+    return term.iri
 
 
 def _missing(message: str):
@@ -305,7 +333,7 @@ BRICK = Overlay(
     ontology_iri="https://brickschema.org/schema/1.4/Brick",
 )
 
-_S223_NS = "http://data.ashrae.org/standard223#"
+_S223_NS = terms223.NS
 _KIND = "http://qudt.org/vocab/quantitykind/"
 
 _S223_SENSORS = {
