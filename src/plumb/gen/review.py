@@ -2,7 +2,9 @@
 
 Effective symbols describe the Python/runtime contract; support records describe
 checks that remain in validation. Source and build identity changes are reported
-separately. This is a review aid, not an automatic compatibility verdict.
+separately. This is a review aid, not an automatic compatibility verdict,
+except for one gate: a constraint present on both sides whose generated
+enforcement shrinks is reported as an enforcement loss.
 """
 
 from __future__ import annotations
@@ -36,6 +38,9 @@ class UpgradeReport:
 
     changes: tuple[Change, ...]
     provenance_changes: tuple[Change, ...]
+    enforcement_losses: tuple[Change, ...] = ()
+    """Unchanged source constraints that lost constructor, runtime, or solver
+    checks, typically because the compiler no longer understands their form."""
 
     @property
     def changed(self) -> bool:
@@ -49,9 +54,14 @@ class UpgradeReport:
     def render(self) -> str:
         lines = [
             f"{len(self.changes)} contract changes; "
-            f"{len(self.provenance_changes)} provenance changes"
+            f"{len(self.provenance_changes)} provenance changes; "
+            f"{len(self.enforcement_losses)} enforcement losses"
         ]
-        for change in (*self.changes, *self.provenance_changes):
+        for change in (
+            *self.enforcement_losses,
+            *self.changes,
+            *self.provenance_changes,
+        ):
             target = change.target
             if change.path is not None:
                 target += f" [{change.path}]"
@@ -72,7 +82,9 @@ def compare_packages(before: str | Path, after: str | Path) -> UpgradeReport:
     old_facts, old_provenance = _read(Path(before))
     new_facts, new_provenance = _read(Path(after))
     return UpgradeReport(
-        _diff(old_facts, new_facts), _diff(old_provenance, new_provenance)
+        _diff(old_facts, new_facts),
+        _diff(old_provenance, new_provenance),
+        _enforcement_losses(old_facts, new_facts),
     )
 
 
@@ -279,3 +291,38 @@ def _diff(before: _Facts, after: _Facts) -> tuple[Change, ...]:
                     )
                 )
     return tuple(changes)
+
+
+def _enforcement_losses(before: _Facts, after: _Facts) -> tuple[Change, ...]:
+    # Match checks by constraint value so an edited constraint is a contract
+    # change, not a loss; only the same source constraint can lose enforcement.
+    losses = []
+    for key in sorted(before.keys() & after.keys(), key=_json):
+        category, target, path = key
+        if category != "support":
+            continue
+        for parameter, checks in sorted(before[key].items()):
+            for check in checks:
+                matches = [
+                    candidate
+                    for candidate in after[key].get(parameter, ())
+                    if candidate["value"] == check["value"]
+                    and candidate["profile"] == check["profile"]
+                ]
+                if not matches:
+                    continue
+                remaining = {item for match in matches for item in match["enforcement"]}
+                lost = set(check["enforcement"]) - remaining
+                if lost:
+                    losses.append(
+                        Change(
+                            "weakened",
+                            category,
+                            target,
+                            path,
+                            parameter,
+                            check["enforcement"],
+                            sorted(remaining),
+                        )
+                    )
+    return tuple(losses)

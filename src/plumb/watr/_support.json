@@ -10,6 +10,168 @@
       ]
     },
     {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#Connection"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#ConnectionPoint"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#InletConnectionPoint"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#OutletConnectionPoint"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#BidirectionalConnectionPoint"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#System"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#hasConnectionPoint"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#hasOptionalConnectionPoint"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#hasBoundaryConnectionPoint"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#hasMedium"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#isConnectionPointOf"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#connectsAt"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#connectsThrough"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#pairedConnectionPoint"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#mapsTo"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#hasMember"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#ofMedium"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#Substance-Medium"
+      ]
+    },
+    {
       "kind": "enumeration-root",
       "reason": null,
       "required": true,

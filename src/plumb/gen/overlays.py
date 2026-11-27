@@ -19,6 +19,7 @@ from typing import Any
 from collections.abc import Callable
 from rdflib import Graph, URIRef
 
+from . import s223
 from .diagnostics import CompilationError
 from .ir import ClassIR, SchemaIR
 
@@ -156,6 +157,21 @@ def resolve(overlay: Overlay, ir: SchemaIR, graph: Graph) -> ResolvedBindings:
     if overlay.connector:
         root = "http://data.ashrae.org/standard223#Connectable"
         result.connector = bind("connector", (root,), lambda: symbol(root).name)
+        present = {
+            "class": by_iri.keys(),
+            "predicate": predicates,
+            "enumeration": enums,
+        }
+        for kind, iri in s223.VOCABULARY:
+            bind(
+                "adapter-vocabulary",
+                (iri,),
+                lambda kind=kind, iri=iri: (
+                    iri
+                    if iri in present[kind]
+                    else _missing(f"S223 adapter {kind} {iri!r} is absent")
+                ),
+            )
     for root in (overlay.enum_root,) if overlay.enum_root else ():
         bind(
             "enumeration-root",

@@ -159,7 +159,9 @@ def test_cli_reports_changes_and_explains_missing_metadata(tmp_path, capsys):
     assert main(["diff", str(before), str(before), "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["changes"] == []
     assert main(["diff", str(before), str(before)]) == 0
-    assert capsys.readouterr().out == "0 contract changes; 0 provenance changes\n"
+    assert capsys.readouterr().out == (
+        "0 contract changes; 0 provenance changes; 0 enforcement losses\n"
+    )
     path = before / "_support.json"
     metadata = json.loads(path.read_text())
     metadata["format"] = 1
@@ -302,3 +304,46 @@ def test_query_prefixes_include_bindings_without_ontology_version_noise(tmp_path
         row.category == "support" and row.field == str(SH.sparql)
         for row in compare_packages(version, after).changes
     )
+
+
+def _drop_generated_checks(directory: Path) -> dict:
+    """Simulate a compiler that keeps a constraint but stops enforcing it."""
+    path = directory / "_support.json"
+    data = json.loads(path.read_text())
+    record = next(
+        row
+        for row in data["constraints"]
+        if set(row["enforcement"]) - {"validation"} and row["path"]
+    )
+    record["enforcement"] = ["validation"]
+    path.write_text(json.dumps(data))
+    return record
+
+
+def test_review_reports_enforcement_lost_by_unchanged_constraints(tmp_path, capsys):
+    before = package(tmp_path, "before", source())
+    after = package(tmp_path, "after", source())
+    record = _drop_generated_checks(after)
+    report = compare_packages(before, after)
+    (loss,) = report.enforcement_losses
+    assert (loss.kind, loss.target, loss.path) == (
+        "weakened",
+        record["target"],
+        record["path"],
+    )
+    assert loss.after == ["validation"]
+    assert "1 enforcement losses" in report.render()
+    assert main(["diff", str(before), str(after)]) == 0
+    assert main(["diff", str(before), str(after), "--check"]) == 1
+    assert main(["diff", str(before), str(before), "--check"]) == 0
+    capsys.readouterr()
+
+
+def test_edited_constraints_are_contract_changes_not_enforcement_losses(tmp_path):
+    before = package(tmp_path, "before", source())
+    changed = source()
+    changed.set((EX.MemberShape, SH.maxCount, Literal(1)))
+    after = package(tmp_path, "after", changed)
+    report = compare_packages(before, after)
+    assert report.changes
+    assert report.enforcement_losses == ()

@@ -3,6 +3,7 @@
 UV ?= uv
 TEST_ARGS ?=
 DOCS_ARGS ?=
+REGEN_ARGS ?=
 
 PYTHON_PATHS := src tests examples
 DOCS_DIR := docs/book
@@ -58,7 +59,7 @@ docs-clean: ## Remove generated documentation and notebook caches
 	$(UV) run --group docs jupyter-book clean $(DOCS_DIR) --all
 
 regen: ## Regenerate S223, WaTr, QUDT, and domain packages from locked local inputs
-	$(UV) run python scripts/regenerate.py
+	$(UV) run python scripts/regenerate.py $(REGEN_ARGS)
 
 regen-check: ## Check offline regeneration, including generated file ownership
 	$(UV) run python scripts/regenerate.py --check

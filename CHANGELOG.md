@@ -7,6 +7,21 @@ the version is below 1.0, minor releases may change the public API.
 
 ## [Unreleased]
 
+### Added
+
+- `plumb diff --check` exits with status 1 when a constraint present in both
+  packages loses constructor, runtime, or solver enforcement. Text and JSON
+  reports list these enforcement losses separately.
+- `make regen` refuses to publish such losses unless run with
+  `REGEN_ARGS=--allow-enforcement-loss`.
+
+### Changed
+
+- Compiling with the S223 connector requires the vocabulary its adapter
+  interprets (connection and point classes, connection predicates, and
+  `Substance-Medium`). A missing term fails with an `adapter-vocabulary`
+  diagnostic instead of making connection constraints validation-only.
+
 ## [0.2.0] - 2026-11-01
 
 ### Added

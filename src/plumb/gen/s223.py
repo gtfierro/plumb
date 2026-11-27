@@ -17,6 +17,42 @@ from .constraints import class_groups, property_shapes
 from .ir import CPConstraintIR, CPSlotIR
 
 NS = Namespace("http://data.ashrae.org/standard223#")
+
+#: Terms the compiler adapter and runtime domain interpret by exact IRI, as
+#: (kind, IRI). Compiling with the S223 connector requires every term: a
+#: missing one would otherwise move connection semantics to validation-only
+#: without a compilation error.
+VOCABULARY: tuple[tuple[Literal["class", "predicate", "enumeration"], str], ...] = (
+    *(
+        ("class", str(NS[name]))
+        for name in (
+            "Connection",
+            "ConnectionPoint",
+            "InletConnectionPoint",
+            "OutletConnectionPoint",
+            "BidirectionalConnectionPoint",
+            "System",
+        )
+    ),
+    *(
+        ("predicate", str(NS[name]))
+        for name in (
+            "hasConnectionPoint",
+            "hasOptionalConnectionPoint",
+            "hasBoundaryConnectionPoint",
+            "hasMedium",
+            "isConnectionPointOf",
+            "connectsAt",
+            "connectsThrough",
+            "pairedConnectionPoint",
+            "mapsTo",
+            "hasMember",
+            "ofMedium",
+        )
+    ),
+    ("enumeration", str(NS["Substance-Medium"])),
+)
+
 _DIRECTIONS: dict[URIRef, Literal["in", "out", "bi"]] = {
     NS.InletConnectionPoint: "in",
     NS.OutletConnectionPoint: "out",

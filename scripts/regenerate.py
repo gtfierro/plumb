@@ -18,6 +18,8 @@ from tempfile import TemporaryDirectory
 
 from plumb.gen import compile_modules
 from plumb.gen.artifacts import MANIFEST, write_modules
+from plumb.gen.diagnostics import FILENAME as SUPPORT_FILE
+from plumb.gen.review import compare_packages
 from plumb.gen.sources import SourceLock
 from plumb.gen.vocabulary import emit_vocabulary_module
 
@@ -81,6 +83,11 @@ def _provenance(lock: SourceLock, key: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail on generated drift")
+    parser.add_argument(
+        "--allow-enforcement-loss",
+        action="store_true",
+        help="publish even if unchanged constraints lose generated checks",
+    )
     parser.add_argument("--output", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.output is not None:
@@ -99,10 +106,13 @@ def main() -> None:
             env=env,
             check=True,
         )
+        packages = [value[2] for value in PACKAGES.values()] + ["qudt"]
+        if not args.check and not args.allow_enforcement_loss:
+            _refuse_enforcement_loss(stage, packages)
         # Publish only after all packages compile. Include old owned filenames
         # in drift checks to catch obsolete generated files.
         differences = []
-        for package in [value[2] for value in PACKAGES.values()] + ["qudt"]:
+        for package in packages:
             built = stage / package
             target = ROOT / "src/plumb" / package
             files = json.loads((built / MANIFEST).read_text())["files"]
@@ -130,6 +140,37 @@ def main() -> None:
             "Generated packages are current."
             if args.check
             else "Generated packages updated."
+        )
+
+
+def _refuse_enforcement_loss(stage: Path, packages: list[str]) -> None:
+    """Stop before publishing if a surviving constraint lost generated checks."""
+    losses = []
+    for package in packages:
+        target = ROOT / "src/plumb" / package
+        if (
+            not (target / SUPPORT_FILE).exists()
+            or not (stage / package / SUPPORT_FILE).exists()
+        ):
+            continue  # new packages and vocabulary-only packages have no baseline
+        try:
+            report = compare_packages(target, stage / package)
+        except ValueError as error:
+            raise SystemExit(
+                f"Cannot compare enforcement with committed output: {error}\n"
+                "Rerun with --allow-enforcement-loss after reviewing the change."
+            ) from error
+        losses.extend(
+            f"{package}: {change.target} [{change.path}] {change.field}: "
+            f"{change.before} -> {change.after}"
+            for change in report.enforcement_losses
+        )
+    if losses:
+        raise SystemExit(
+            "Regeneration would weaken enforcement of unchanged constraints:\n"
+            + "\n".join(losses)
+            + "\nFix the compiler or adapter, or rerun with "
+            "--allow-enforcement-loss after review."
         )
 
 

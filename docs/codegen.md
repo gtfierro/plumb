@@ -15,7 +15,11 @@ SHACL Core connection-point structure compiles directly to Z3. Constraints
 that exist only as SHACL-SPARQL remain validation-only.
 
 The internal `gen/s223.py` adapter recognizes connection semantics by exact
-vocabulary IRI and RDF ancestry. Custom point subclasses keep their direction
+vocabulary IRI and RDF ancestry. `VOCABULARY` lists the terms it and the runtime
+domain interpret; compiling with the S223 connector fails with an
+`adapter-vocabulary` diagnostic when one is absent, so an upstream rename cannot
+silently move port and medium constraints out of the solver. `make regen` also
+refuses to publish output in which an unchanged constraint loses generated checks. Custom point subclasses keep their direction
 through Python alias changes. Unrelated predicates named `hasConnectionPoint`,
 `hasMedium`, or `inverseOf` do not acquire S223 meaning. Expressions containing
 validation-only boolean branches are excluded from solver assertions and

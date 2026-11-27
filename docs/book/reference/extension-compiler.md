@@ -38,7 +38,10 @@ The report separates compiled contract changes from source, version, compiler,
 and dependency identity changes. It reads metadata without importing either
 package. Both versions must use the current compiler's metadata formats.
 Differences return exit status zero; invalid or missing metadata returns status
-two. Review and validation decide whether an update is acceptable.
+two. With `--check`, status one reports an enforcement loss: a constraint present
+in both versions that lost its constructor, runtime, or solver check. Use it in CI
+to catch compiler upgrades that quietly leave constraints to validation alone.
+Review and validation decide whether an update is acceptable.
 
 Generation is deterministic. Compiling unchanged input gives byte-identical
 output, so ontology changes show up as reviewable diffs.

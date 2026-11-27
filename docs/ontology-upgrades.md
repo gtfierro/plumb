@@ -51,16 +51,22 @@ git diff --stat
 ```
 
 Regeneration stages all packages and links configurations against freshly built
-bases before publishing output. Generated file ownership removes stale output
+bases before publishing output. It also compares each staged package with the
+committed one and refuses to publish if a constraint present on both sides lost
+generated checks: an unchanged source constraint should not silently become
+validation-only. An edited or removed constraint is a contract change, not a loss.
+After reviewing an intended loss, rerun with
+`make regen REGEN_ARGS=--allow-enforcement-loss`. Generated file ownership removes stale output
 while preserving nested packages and handwritten files. Never patch generated
 classes to accommodate an update.
 
 `plumb diff` reads saved `_symbols.json`, `_support.json`, and optional
 `_build.json` files. It executes no package code and needs no installed historical
-dependencies. The report has two sections:
+dependencies. The report has three sections:
 
 | Section | Compared facts |
 | --- | --- |
+| Enforcement losses | Constraints with the same target, path, parameter, and value fingerprint on both sides whose constructor, runtime, or solver checks shrank |
 | Contract changes | Classes, enum members, named terms, semantic ancestry, Python names/bases/views, effective property ranges/counts/defaults/choices, named ports and port expressions, quantity projections, binding requirements/status, and constraint enforcement |
 | Provenance changes | Ontology identity/version/source, captured graph bytes, compiler fingerprint, locked documents and versions, and pinned dependency digests |
 
@@ -82,14 +88,18 @@ current installation. The separate QUDT vocabulary catalog has no class/compiler
 export; review its generated constants and locked input diff directly.
 
 The text and JSON forms contain the same facts, sorted deterministically. JSON
-report format 1 has `changes` and `provenance_changes`; each change records its
-kind, category, target, optional path, field, and before/after values. Differences
-return status zero. Missing, invalid, or unsupported metadata returns status two
+report format 1 has `changes`, `provenance_changes`, and `enforcement_losses`;
+each change records its kind, category, target, optional path, field, and
+before/after values. Differences return status zero; with `--check`, any
+enforcement loss returns status one. Missing, invalid, or unsupported metadata returns status two
 with an actionable error. Both sides need compiler symbols format 3 and support
 report format 2.
 
 Review `_support.json` and the source shapes for changes that remain validation
-only. Missing required policy targets identify the binding and fail compilation
+only. Compiling with the S223 connector also requires the vocabulary listed in
+`gen/s223.py` (`VOCABULARY`): connection classes, point directions, connection
+predicates, and the medium enumeration root. A renamed or removed term fails with
+an `adapter-vocabulary` diagnostic rather than demoting connection semantics. Missing required policy targets identify the binding and fail compilation
 before overwriting existing output. Optional targets are reported explicitly.
 Unsupported constructive values identify the affected predicate/constraint;
 decide whether to extend the shared compiler or change the source authoring

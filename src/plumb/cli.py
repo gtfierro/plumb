@@ -57,6 +57,11 @@ def main(argv: list[str] | None = None) -> int:
     diff.add_argument("before", type=Path, help="saved baseline package directory")
     diff.add_argument("after", type=Path, help="candidate package directory")
     diff.add_argument("--json", action="store_true", help="emit a structured report")
+    diff.add_argument(
+        "--check",
+        action="store_true",
+        help="exit with status 1 if an unchanged constraint lost enforcement",
+    )
 
     args = parser.parse_args(argv)
     if args.command == "diff":
@@ -67,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError as error:
             diff.error(str(error))
         print(report.to_json() if args.json else report.render(), end="")
-        return 0
+        return 1 if args.check and report.enforcement_losses else 0
     if args.command == "gen":
         try:
             return _cmd_gen(args)
