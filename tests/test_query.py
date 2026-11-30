@@ -602,3 +602,48 @@ assert "plumb.qudt" not in sys.modules
         [sys.executable, "-c", script], capture_output=True, text=True
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_loaded_s223_graph_with_one_sided_inverses_exposes_ports_and_solves():
+    from plumb import s223
+    from plumb.s223 import hvac
+
+    S = "http://data.ashrae.org/standard223#"
+    with Model("urn:one-sided#") as original:
+        fan = s223.Fan("fan")
+        coil = hvac.AirWaterCoolingCoil("coil")
+        connect(fan, coil.air_inlet)
+    graph = original.graph()
+    # Drop hasConnectionPoint and connectsThrough, leaving only their inverses.
+    graph.remove((None, URIRef(S + "hasConnectionPoint"), None))
+    graph.remove((None, URIRef(S + "connectsThrough"), None))
+
+    loaded = Model.from_graph(graph, registries=[s223.REGISTRY, hvac.REGISTRY])
+    loaded_coil = loaded["coil"]
+    assert isinstance(loaded_coil, hvac.AirWaterCoolingCoil)
+    assert {p.name for p in loaded["fan"].ports} == {"fan-in", "fan-out"}
+    assert loaded_coil.air_inlet.name == "air_inlet"
+
+    # Wiring a new fan downstream must reuse coil's free air_outlet rather than
+    # treating the already-connected air_inlet as free.
+    downstream = s223.Fan("downstream", model=loaded)
+    handle = connect(loaded_coil.air_outlet, downstream)
+    assert handle is not None
+    resolved = loaded.resolve()
+    assert resolved["fan"].find_all_next() == [resolved["coil"], resolved["downstream"]]
+
+
+def test_loaded_model_binds_readable_prefixes_for_newly_added_vocabularies():
+    from plumb import brick, watr
+
+    source = Graph()
+    source.bind("ex", EX)
+    source.bind("brick", URIRef("https://brickschema.org/schema/Brick#"))
+    source.add((EX.ahu, RDF.type, URIRef(brick.AHU.meta.iri)))
+    model = Model.from_graph(source, registries=brick.REGISTRY)
+
+    watr.Pump("pump", model=model)
+    out = model.graph()
+    prefixes = {prefix: str(ns) for prefix, ns in out.namespaces()}
+    assert prefixes.get("watr") == "https://watermetadata.org/ontology/watr#"
+    assert prefixes.get("ex") == str(EX)

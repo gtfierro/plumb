@@ -679,9 +679,12 @@ class Model:
             self._connection_intents or self._port_intents
         ):
             graph = rdflib.Graph()
-            for prefix, namespace in self._loaded_namespaces:
-                graph.bind(prefix, namespace, replace=True)
             graph += chain.from_iterable(self._loaded_triples.values())
+            _bind_prefixes(
+                graph,
+                {prefix: str(ns) for prefix, ns in self._loaded_namespaces},
+                bind_owl=False,
+            )
             return graph
         return self.resolve().graph()
 
@@ -791,7 +794,12 @@ _WELL_KNOWN_PREFIXES = {
 _PREFIX_CHARS = re.compile(r"[^A-Za-z0-9_-]")
 
 
-def _bind_prefixes(graph: rdflib.Graph, declared: Mapping[str, str]) -> None:
+def _bind_prefixes(
+    graph: rdflib.Graph,
+    declared: Mapping[str, str],
+    *,
+    bind_owl: bool = True,
+) -> None:
     """Bind one stable prefix per namespace used in ``graph``.
 
     ``declared`` bindings win. Other namespaces take a conventional prefix or
@@ -799,7 +807,8 @@ def _bind_prefixes(graph: rdflib.Graph, declared: Mapping[str, str]) -> None:
     sorted namespace order, so output prefixes depend only on the IRIs used
     and never on the order entities were created.
     """
-    graph.bind("owl", OWL, replace=True)
+    if bind_owl:
+        graph.bind("owl", OWL, replace=True)
     taken = {prefix for prefix, _ns in graph.namespaces()} | set(declared)
     bound = {str(ns) for _prefix, ns in graph.namespaces()} | set(declared.values())
     # Vocabulary terms appear as predicates and objects; subjects are model

@@ -288,13 +288,13 @@ class _S223Domain:
         )
 
     def ports(self, entity: Entity) -> tuple[Entity | PortHandle, ...]:
-        return tuple(getattr(entity, terms.HAS_CONNECTION_POINT.attribute, ())) + tuple(
+        return concrete_points(entity) + tuple(
             port for port in entity.meta.model._port_intents if port.owner is entity
         )
 
     def resolve_point(self, snapshot: Model, reference: PointRef) -> Entity:
         owner = snapshot[reference.owner.name]
-        for point in getattr(owner, terms.HAS_CONNECTION_POINT.attribute):
+        for point in concrete_points(owner):
             if point.name == reference._port.name:
                 return point
         raise KeyError(
@@ -721,13 +721,44 @@ def _dynamic_property(
     )
 
 
+def concrete_points(entity: Entity) -> tuple[Entity, ...]:
+    """Concrete connection points owned by ``entity``.
+
+    Authored models always keep ``has_connection_point`` and ``owner`` in sync
+    via inverse descriptors, so reading the attribute directly is O(1). Loaded
+    graphs may come from external tools that asserted only one side of the
+    inverse pair (e.g. ``isConnectionPointOf`` without ``hasConnectionPoint``),
+    so we consult the cached bidirectional topology index in that case.
+    """
+    if entity.meta.model._loaded_triples is not None:
+        from .topology223 import _topology
+
+        return tuple(_topology(entity.meta.model).points.get(entity, ()))
+    return tuple(getattr(entity, terms.HAS_CONNECTION_POINT.attribute, ()))
+
+
+def point_connection(point: Entity) -> Entity | None:
+    """The concrete Connection attached to ``point``, if any.
+
+    Falls back to the cached bidirectional topology index on loaded models so
+    connections asserted only via ``connectsAt`` still mark points occupied.
+    """
+    direct = getattr(point, terms.CONNECTS_THROUGH.attribute, None)
+    if direct is not None or point.meta.model._loaded_triples is None:
+        return direct
+    from .topology223 import _topology
+
+    connections = _topology(point.meta.model).connections.get(point, ())
+    return connections[0] if connections else None
+
+
 def restore_named_points(
     entity: Entity, declarations: Mapping[str, Any], *, strict: bool
 ) -> None:
     """Rebuild generated references from RDF-observable point facts."""
     # Match declared RDF facts, not minted names. Each point can satisfy one
     # declaration; strict mode rejects ambiguous matches.
-    candidates = list(getattr(entity, terms.HAS_CONNECTION_POINT.attribute))
+    candidates = list(concrete_points(entity))
     used: set[Entity] = set()
     for name, declaration in declarations.items():
         direction = terms.DIRECTIONS[declaration.direction]

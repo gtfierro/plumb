@@ -20,6 +20,7 @@ from .core import (
 )
 from .core.enums import _local
 from .core.meta import _port_requirements
+from .domain223 import concrete_points, point_connection
 from . import terms223 as terms
 
 if TYPE_CHECKING:
@@ -133,9 +134,9 @@ def _component_key(
     endpoint_facts: list[tuple[Any, ...]] = []
     for endpoint in sorted(endpoints, key=lambda entity: entity.name):
         points = []
-        for point in getattr(endpoint, "has_connection_point"):
+        for point in concrete_points(endpoint):
             medium = getattr(point, "medium")
-            bound = getattr(point, "connection")
+            bound = point_connection(point)
             points.append(
                 (
                     point.name,
@@ -245,7 +246,7 @@ def _mapped(point: Entity | PortHandle) -> Entity | PortHandle | None:
 
 def _point_sources(entity: Entity) -> list[Entity | PortHandle]:
     """The concrete points and authored ports of ``entity``."""
-    sources: list[Entity | PortHandle] = list(getattr(entity, "has_connection_point"))
+    sources: list[Entity | PortHandle] = list(concrete_points(entity))
     sources.extend(
         port for port in entity.meta.model._port_intents if port.owner is entity
     )
@@ -606,7 +607,7 @@ class _ComponentSolver:
             uses = uses_by_point.get(index)
             bound = (
                 point.existing is not None
-                and getattr(point.existing, "connection") is not None
+                and point_connection(point.existing) is not None
             )
             if uses:
                 self.solver.add(z3.PbLe([(use, 1) for use in uses], 0 if bound else 1))
@@ -859,7 +860,7 @@ def _relevant_media(
     for entity in entities:
         for slot in _all_slots(type(entity)) + _constraint_slots(type(entity)):
             roots.update(_slot_roots(slot))
-        for cp in getattr(entity, "has_connection_point"):
+        for cp in concrete_points(entity):
             medium = getattr(cp, "medium")
             if medium is not None:
                 values[medium.iri] = medium
@@ -884,7 +885,7 @@ def _make_points(
 ) -> list[_Point]:
     registry = entity.meta.registry
     points: list[_Point] = []
-    for cp in getattr(entity, "has_connection_point"):
+    for cp in concrete_points(entity):
         points.append(
             _Point(
                 entity,
@@ -1083,7 +1084,7 @@ def _selection_group(point: _Point) -> tuple[str, str]:
     if point.existing is not None:
         existing = point.existing
         if getattr(existing, "_from_shape", False) and (
-            getattr(existing, "connection") is None
+            point_connection(existing) is None
         ):
             medium = getattr(existing, "medium")
             label = existing.label if existing.label != existing.name else ""
