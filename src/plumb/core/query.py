@@ -116,7 +116,13 @@ def load_graph(
             spec.predicate: spec for spec in type(entity)._effective_specs().values()
         }
         for predicate, spec in specs.items():
-            values = list(graph.objects(subject, URIRef(predicate)))
+            # rdflib yields objects in arbitrary set order. Sort by N3 form so
+            # multi-valued collections and permissive (strict=False) scalar
+            # truncation produce identical results across Python runs.
+            values = sorted(
+                graph.objects(subject, URIRef(predicate)),
+                key=lambda node: node.n3(),
+            )
             if not values:
                 continue
             converted: list[object] = []
@@ -255,13 +261,21 @@ def _most_specific(
     *,
     strict: bool,
 ) -> type[Entity] | None:
+    """Pick the single most-specific generated class among an RDF node's types.
+
+    We test semantic RDF ancestry via ``meta.is_a`` rather than Python's
+    ``issubclass``: when the compiler repairs an unlinearizable C3 hierarchy
+    by dropping a Python base, the child still retains that superclass in
+    ``ancestor_iris``. Using ``issubclass`` would falsely treat a class and
+    its MRO-dropped RDF parent as incompatible types under ``strict=True``.
+    """
     candidates = list(dict.fromkeys(candidates))
     if not candidates:
         return None
     most_specific = [
         candidate
         for candidate in candidates
-        if all(issubclass(candidate, other) for other in candidates)
+        if all(candidate.meta.is_a(other) for other in candidates)
     ]
     if len(most_specific) == 1:
         return most_specific[0]
@@ -270,7 +284,13 @@ def _most_specific(
         raise ModelingError(
             f"{subject} has incompatible generated Python types: {names}"
         )
-    return max(candidates, key=lambda candidate: len(candidate.__mro__))
+    return max(
+        candidates,
+        key=lambda candidate: (
+            len(candidate._classinfo.ancestor_iris),
+            len(candidate.__mro__),
+        ),
+    )
 
 
 def _convert_value(

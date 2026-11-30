@@ -94,7 +94,7 @@ class S223Connector:
                     )
                     # Points made here are interchangeable until connected
                     # or labelled; the solver must not treat them as choices.
-                    cp._from_shape = True
+                    setattr(cp, "_from_shape", True)
                     existing.append(cp)
 
     def connect(

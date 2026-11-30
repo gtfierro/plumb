@@ -219,7 +219,7 @@ class _Containment:
 #: One containment rule as seen from the entity that stores the edge: the
 #: property to read, the class its values must have, and whether the entity
 #: is the container (``True``) or the child.
-_Edge = tuple[str, type, bool]
+_Edge = tuple[str, type[Entity], bool]
 
 
 def _build_containment(model: Model) -> _Containment:
@@ -230,7 +230,7 @@ def _build_containment(model: Model) -> _Containment:
     for entity in model.entities:
         registry = entity.meta.registry
         registries.setdefault(id(registry), registry)
-    rules: dict[tuple[type, type, str, str], None] = {}
+    rules: dict[tuple[type[Entity], type[Entity], str, str], None] = {}
     for registry in registries.values():
         for rule in registry.containment.rules:
             try:
@@ -240,17 +240,20 @@ def _build_containment(model: Model) -> _Containment:
                 continue
             rules[(container, child, rule.prop, rule.edge_from)] = None
 
-    edges_by_class: dict[type, list[_Edge]] = {}
+    edges_by_class: dict[type[Entity], list[_Edge]] = {}
 
-    def edges(cls: type) -> list[_Edge]:
+    def edges(cls: type[Entity]) -> list[_Edge]:
         found = edges_by_class.get(cls)
         if found is None:
+            # Match containment rules via semantic RDF ancestry (meta.is_a),
+            # matching ContainmentTable.find(). Python's issubclass would miss
+            # parents dropped during C3 MRO repair.
             found = edges_by_class[cls] = [
                 (prop, child, True)
                 if edge_from == "container"
                 else (prop, container, False)
                 for container, child, prop, edge_from in rules
-                if issubclass(cls, container if edge_from == "container" else child)
+                if cls.meta.is_a(container if edge_from == "container" else child)
             ]
         return found
 
@@ -259,11 +262,7 @@ def _build_containment(model: Model) -> _Containment:
     for entity in model.entities:
         for prop, other, is_container in edges(type(entity)):
             for value in _related(entity, prop):
-                if (
-                    value is entity
-                    or value not in order
-                    or not isinstance(value, other)
-                ):
+                if value is entity or value not in order or not value.meta.is_a(other):
                     continue
                 parent, child = (entity, value) if is_container else (value, entity)
                 children[parent][child] = None

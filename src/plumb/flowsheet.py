@@ -146,16 +146,10 @@ def flowsheet(
 # --- classification -----------------------------------------------------------
 
 
-def _class_iris(entity: Entity) -> set[str]:
-    return {
-        cls.__dict__["_classinfo"].iri
-        for cls in type(entity).__mro__
-        if "_classinfo" in cls.__dict__
-    }
-
-
 def _is(entity: Entity, term: terms.Class) -> bool:
-    return term.iri in _class_iris(entity)
+    # Delegate to semantic RDF ancestry so MRO-repaired subclasses are still
+    # classified accurately without walking __mro__ into a temporary set.
+    return entity.meta.is_a(term.iri)
 
 
 def _many(entity: object, attribute: str) -> list[Any]:
@@ -432,7 +426,7 @@ class _Builder:
         return f"{self.node_id(equipment)} {style};"
 
     def terminal_node(self, point: Entity) -> str:
-        medium = _one(point, "has_medium") or _one(point, "medium")
+        medium = _one(point, "medium")
         lines = [f"<B>{escape(point.name)}</B>"]
         if medium is not None:
             lines.append(
@@ -483,7 +477,7 @@ class _Builder:
         if not sources and others:
             sources.append(others.pop(0))
         targets.extend(others)
-        medium = _one(connection, "medium") or _one(connection, "has_medium")
+        medium = _one(connection, "medium")
         color = _medium_color(medium)
         if medium is not None:
             self.media[_term_text(medium)] = color
@@ -718,7 +712,7 @@ class _Builder:
                     continue
                 inbound = self.topology.direction.get(point) != "out"
                 root.lines.append(self.terminal_node(point))
-                medium = _one(point, "has_medium") or _one(point, "medium")
+                medium = _one(point, "medium")
                 color = _medium_color(medium)
                 if medium is not None:
                     self.media[_term_text(medium)] = color

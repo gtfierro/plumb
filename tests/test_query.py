@@ -480,3 +480,50 @@ def test_loaded_model_imports_new_class_used_as_property_value():
     restored = Model.from_graph(graph, registries=[watr.REGISTRY, registry])["tank"]
     assert isinstance(restored, watr.Tank)
     assert list(restored.has_process) == [ExtensionProcess]
+
+
+def test_from_graph_and_containment_honor_mro_repaired_rdf_ancestry():
+    from plumb.core import ClassInfo, Entity, OntologyInfo, PropertySpec, Registry, Rel
+
+    ontology = OntologyInfo("Repaired", "urn:repaired")
+    registry = Registry(ontology)
+    has_child_spec = PropertySpec(
+        name="has_child",
+        predicate="urn:repaired#hasChild",
+        kind="object",
+        ranges=("Item",),
+    )
+
+    class Container(Entity):
+        _classinfo = ClassInfo(
+            "urn:repaired#Container", ontology, registry, properties=(has_child_spec,)
+        )
+        has_child: Rel[Entity] = Rel(has_child_spec)
+
+    class Item(Entity):
+        _classinfo = ClassInfo("urn:repaired#Item", ontology, registry)
+
+    # Simulate an MRO-repaired subclass: Item was dropped from Python bases,
+    # but remains recorded in ancestor_iris.
+    class RepairedItem(Entity):
+        _classinfo = ClassInfo(
+            "urn:repaired#RepairedItem",
+            ontology,
+            registry,
+            parent_iris=(Item.meta.iri,),
+            ancestor_iris=(Item.meta.iri,),
+        )
+
+    registry.containment.register("Container", "Item", "has_child")
+
+    source = Graph()
+    source.add((EX.box, RDF.type, URIRef(Container.meta.iri)))
+    source.add((EX.item, RDF.type, URIRef(Item.meta.iri)))
+    source.add((EX.item, RDF.type, URIRef(RepairedItem.meta.iri)))
+    source.add((EX.box, URIRef(has_child_spec.predicate), EX.item))
+
+    model = Model.from_graph(source, registries=registry, strict=True)
+    box, item = model["box"], model["item"]
+    assert type(item) is RepairedItem
+    assert box.contents == (item,)
+    assert item.container is box

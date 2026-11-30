@@ -130,11 +130,12 @@ def extract(
     ordered = _topo_sort(list(classes.values()))
     primary_ns = primary_namespace or _primary_namespace(classes)
     canonical = _canonical_predicates(graph, primary_ns)
+    inverse_names = _inverse_map(graph, canonical)
 
-    _attach_domain_properties(graph, classes, names, canonical)
+    _attach_domain_properties(graph, classes, names, canonical, inverse_names)
     connection_support: list[dict[str, object]] = []
     _attach_shape_properties(
-        graph, classes, names, canonical, enum_iris, connection_support
+        graph, classes, names, canonical, inverse_names, enum_iris, connection_support
     )
     for cls in classes.values():
         for prop in cls.own_props:
@@ -368,9 +369,9 @@ def _attach_domain_properties(
     classes: dict[str, ClassIR],
     names: dict[str, str],
     canonical: dict[str, str],
+    inverse_names: dict[str, str],
 ) -> None:
     """Attach rdfs:domain / schema:domainIncludes declared properties."""
-    inverse_names = _inverse_map(graph, canonical)
     props: set[URIRef] = set()
     for prop_type in (OWL.ObjectProperty, OWL.DatatypeProperty, RDF.Property):
         for prop in graph.subjects(RDF.type, prop_type):
@@ -502,6 +503,7 @@ def _attach_shape_properties(
     classes: dict[str, ClassIR],
     names: dict[str, str],
     canonical: dict[str, str],
+    inverse_names: dict[str, str],
     enum_iris: set[str],
     connection_support: list[dict[str, object]],
 ) -> None:
@@ -514,7 +516,6 @@ def _attach_shape_properties(
     become :class:`CPSlotIR` entries for the negotiator rather than
     attributes.
     """
-    inverse_names = _inverse_map(graph, canonical)
     pairs = sorted(_shape_class_pairs(graph, classes), key=lambda p: (p[1], str(p[0])))
     for shape, class_iri in pairs:
         for referenced in graph.objects(shape, SH.node):
@@ -728,13 +729,13 @@ def _drop_redundant_domains(
 ) -> list[str]:
     """Remove domains that are subclasses of another listed domain (the
     property is inherited through Python anyway)."""
+    by_name = {c.name: c.iri for c in classes.values()}
     ancestors: dict[str, set[str]] = {}
 
     def collect(iri: str) -> set[str]:
         if iri in ancestors:
             return ancestors[iri]
         result: set[str] = set()
-        by_name = {c.name: c.iri for c in classes.values()}
         for parent_name in classes[iri].parents:
             parent_iri = by_name.get(parent_name)
             if parent_iri:

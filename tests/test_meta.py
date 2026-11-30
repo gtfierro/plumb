@@ -148,3 +148,26 @@ def test_view_requires_the_canonical_python_base():
             _classinfo = ClassInfo(
                 Original.meta.iri, extension.ontology, extension, canonical=Original
             )
+
+
+def test_registry_include_keeps_by_name_aligned_with_selected_views():
+    from plumb.core import ClassInfo, Entity, OntologyInfo, Registry
+
+    base = Registry(OntologyInfo("Base", "urn:sync-base"))
+    extension = Registry(OntologyInfo("Extension", "urn:sync-ext"))
+
+    class Thing(Entity):
+        _classinfo = ClassInfo("urn:sync#Thing", base.ontology, base)
+
+    class ThingView(Thing):
+        _classinfo = ClassInfo(
+            Thing.meta.iri, extension.ontology, extension, canonical=Thing
+        )
+
+    ThingView.__name__ = "Thing"
+    extension.by_name["Thing"] = ThingView
+
+    # Including base after extension must not overwrite Thing with the less-specific base.
+    extension.include(base)
+    assert extension.by_iri[Thing.meta.iri] is ThingView
+    assert extension.resolve("Thing") is ThingView

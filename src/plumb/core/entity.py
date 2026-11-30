@@ -382,8 +382,12 @@ class Entity(_PropertyAttachments):
 
     # -- identity ---------------------------------------------------------
 
-    def __setattr__(self, name: str, value: Any) -> None:
-        object.__setattr__(self, name, value)
+    if TYPE_CHECKING:
+        # Methods like Model.__getitem__, .sensor(), and .quantity() return
+        # the generic Entity base while callers often assign generated
+        # descriptors on the result. Keep this stub TYPE_CHECKING-only so
+        # runtime attribute writes go straight to C-level object.__setattr__.
+        def __setattr__(self, name: str, value: Any) -> None: ...
 
     @property
     def name(self) -> str:
@@ -871,17 +875,22 @@ class Entity(_PropertyAttachments):
                 for group in groups
             )
 
-        labels = [
-            " | ".join(
-                registry.by_iri[iri].__name__ if iri in registry.by_iri else iri
-                for iri in group
+        # Build the human-readable range expression only when validation fails;
+        # _check_range runs on every entity link assignment, so formatting
+        # labels unconditionally would allocate strings on every happy path.
+        def format_expected() -> str:
+            labels = [
+                " | ".join(
+                    registry.by_iri[iri].__name__ if iri in registry.by_iri else iri
+                    for iri in group
+                )
+                for group in groups
+            ]
+            return " & ".join(
+                f"({label})" if " | " in label and len(labels) > 1 else label
+                for label in labels
             )
-            for group in groups
-        ]
-        expected = " & ".join(
-            f"({label})" if " | " in label and len(labels) > 1 else label
-            for label in labels
-        )
+
         if spec.kind == "class":
             if not isinstance(value, type) or not issubclass(value, Entity):
                 raise RangeError(
@@ -892,13 +901,13 @@ class Entity(_PropertyAttachments):
                 return
             raise RangeError(
                 f"{type(self).__name__}.{spec.name} expects a subclass of "
-                f"{expected}, got {value.__name__}"
+                f"{format_expected()}, got {value.__name__}"
             )
         if isinstance(value, TermValue):
             if conforms(value):
                 return
             raise RangeError(
-                f"{type(self).__name__}.{spec.name} expects {expected}, got "
+                f"{type(self).__name__}.{spec.name} expects {format_expected()}, got "
                 f"compiled term {value!r}"
             )
         if spec.deferred and self._check_deferred(spec, value):
@@ -910,7 +919,7 @@ class Entity(_PropertyAttachments):
             )
         if not conforms(type(value)):
             raise RangeError(
-                f"{type(self).__name__}.{spec.name} expects {expected}, got "
+                f"{type(self).__name__}.{spec.name} expects {format_expected()}, got "
                 f"{type(value).__name__} ({value.name!r})"
             )
 

@@ -343,8 +343,13 @@ class Registry:
             and self._domain is not dependency._domain
         ):
             raise ValueError("incompatible imported domain capabilities")
-        self.by_name.update(dependency.by_name)
+        # Keep by_name synchronized with the reconciled by_iri map rather than
+        # blindly merging dependency.by_name. Otherwise a less-specific base
+        # class or an excluded symbol (under _symbol_iris) could overwrite the
+        # selected view class and make resolve(name) disagree with by_iri[iri].
         self.by_iri = combined
+        for cls in combined.values():
+            self.by_name[cls.__name__] = cls
         self.enums_by_iri.update(enums)
         self.terms_by_iri.update(dependency.terms_by_iri)
         self._domain = self._domain or dependency._domain

@@ -31,7 +31,11 @@ if TYPE_CHECKING:
 
 # _Point holds solver candidates; _PointResult holds solved values.
 # active controls existence; medium indexes the component's enum table.
-@dataclass
+# Use identity equality (eq=False): dataclass-generated __eq__ would compare
+# Z3 BoolRef/ArithRef fields with ==, which returns a truthy Z3 symbolic
+# expression instead of a Python bool, and identity hashing lets us map
+# _Point -> integer slot index in O(1).
+@dataclass(eq=False)
 class _Point:
     owner: Entity
     cls: type[Entity]
@@ -423,7 +427,9 @@ def _solve_component(
                         f"maps to {target.name}, so they face the same way",
                     )
 
+    point_index_by_obj = {point: idx for idx, point in enumerate(points)}
     point_selections: dict[tuple[int, int], z3.BoolRef] = {}
+    uses_by_point: dict[int, list[z3.BoolRef]] = {}
     intent_mediums: dict[int, z3.ArithRef] = {}
     for handle in handles:
         intent_medium = z3.Int(f"intent_{handle.identifier}_medium")
@@ -433,7 +439,7 @@ def _solve_component(
             tracked(
                 intent_medium == enum_ids[handle.medium.iri],
                 handle.name,
-                f"explicit medium {handle.medium.iri.rsplit('#', 1)[-1]}",
+                f"explicit medium {_local(handle.medium.iri)}",
             )
         source_candidates = _eligible(points, handle.source, "out")
         target_candidates = _eligible(points, handle.target, "in")
@@ -443,9 +449,11 @@ def _solve_component(
         ):
             choices: list[z3.BoolRef] = []
             for point in candidates:
-                key = (handle.identifier, points.index(point))
+                idx = point_index_by_obj[point]
+                key = (handle.identifier, idx)
                 selected = z3.Bool(f"intent_{handle.identifier}_{side}_{len(choices)}")
                 point_selections[key] = selected
+                uses_by_point.setdefault(idx, []).append(selected)
                 choices.append(selected)
                 solver.add(z3.Implies(selected, point.active))
                 solver.add(z3.Implies(selected, point.medium == intent_medium))
@@ -458,11 +466,7 @@ def _solve_component(
             )
 
     for index, point in enumerate(points):
-        uses = [
-            selected
-            for (handle_id, point_index), selected in point_selections.items()
-            if point_index == index
-        ]
+        uses = uses_by_point.get(index)
         bound = (
             point.existing is not None
             and getattr(point.existing, "connection") is not None
