@@ -110,9 +110,10 @@ def connect(
         raise ValueError("connection name must not be empty")
     if ports not in {"match", "new"}:
         raise ValueError("ports must be 'match' or 'new'")
-    connector = endpoint_owner(a)._CONNECTOR
-    if connector is not None:
-        return connector.connect(
+    owner = endpoint_owner(a)
+    domain = owner.meta.registry._domain
+    if domain is not None:
+        return domain.connect(
             a, b, medium=medium, connection=connection, name=name, ports=ports
         )
     if isinstance(a, Entity) and a._RSHIFT is not None:

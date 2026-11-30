@@ -6,10 +6,20 @@ from typing import TYPE_CHECKING, Any, Protocol
 from collections.abc import Iterator
 
 if TYPE_CHECKING:
+    from typing import Literal
+
     from .entity import Entity
-    from .traversal import Direction, Hop
-    from .resolution import ConnectionHandle, PortHandle
     from .enums import EnumValue
+    from .points import PointGroupRef, PointRef
+    from .property_schema import (
+        PropertyCapability,
+        PropertySchema,
+        PropertySet,
+        QuantityAmount,
+    )
+    from .resolution import ConnectionHandle, PortHandle
+    from .terms import TermValue
+    from .traversal import Direction, Hop
 
 from .errors import AmbiguousModelError, ModelingError, UnsatisfiableModelError
 from .model import Model
@@ -33,9 +43,20 @@ class Domain(Protocol):
 
     def plan(self, model: Model) -> Plan | None: ...
     def initialize(self, entity: Entity) -> None: ...
+    def on_create(self, entity: Entity) -> None: ...
     def restore(self, entity: Entity, *, strict: bool) -> None: ...
     def finish_snapshot(self, model: Model) -> None: ...
     def owner(self, entity: Entity) -> Entity: ...
+    def connect(
+        self,
+        a: Entity | PortHandle | PointRef | PointGroupRef,
+        b: Entity | PortHandle | PointRef | PointGroupRef,
+        *,
+        medium: EnumValue | None = None,
+        connection: type[Entity] | None = None,
+        name: str | None = None,
+        ports: Literal["match", "new"] = "match",
+    ) -> ConnectionHandle: ...
     def port(
         self,
         entity: Entity,
@@ -46,12 +67,55 @@ class Domain(Protocol):
         label: str | None,
     ) -> PortHandle: ...
     def ports(self, entity: Entity) -> tuple[Entity | PortHandle, ...]: ...
+    def resolve_point(self, snapshot: Model, reference: PointRef) -> Entity: ...
     def boundary(self, entity: Entity, points: tuple[Any, ...]) -> None: ...
     def connection_type(self, handle: ConnectionHandle) -> type[Entity]: ...
     def check_mapping(self, port: PortHandle, target: object) -> None: ...
     def create_system(
         self, model: Model, name: str, label: str | None, candidates: list[Entity]
     ) -> Entity: ...
+    def quantity(
+        self,
+        target: Entity | PortHandle | ConnectionHandle,
+        name: str,
+        value: float | QuantityAmount,
+        *,
+        unit: TermValue | None = None,
+        kind: TermValue,
+        capability: PropertyCapability = "static",
+        label: str | None = None,
+        **properties: Any,
+    ) -> Entity: ...
+    def sensor(
+        self,
+        target: Entity | PortHandle | ConnectionHandle,
+        name: str,
+        *,
+        kind: TermValue | EnumValue,
+        unit: TermValue | None = None,
+        sensor_class: type[Entity] | None = None,
+        value: float | QuantityAmount | EnumValue | None = None,
+        label: str | None = None,
+        **properties: Any,
+    ) -> Entity: ...
+    def actuator(
+        self,
+        target: Entity,
+        name: str,
+        *,
+        kind: TermValue | EnumValue,
+        unit: TermValue | None = None,
+        value: float | QuantityAmount | EnumValue | None = None,
+        label: str | None = None,
+        **properties: Any,
+    ) -> Entity: ...
+    def apply_properties(
+        self,
+        target: Entity | PortHandle | ConnectionHandle,
+        schema: PropertySchema,
+        *,
+        prefix: str | None = None,
+    ) -> PropertySet: ...
     def walk(
         self, start: Entity, direction: Direction, **options: Any
     ) -> Iterator[Hop]: ...

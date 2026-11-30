@@ -7,10 +7,11 @@ import dataclasses
 from dataclasses import MISSING, dataclass, fields
 from math import isfinite
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, ClassVar, dataclass_transform
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, dataclass_transform
 
-from . import containment
 from .terms import TermValue
+
+PropertyCapability = Literal["static", "observable", "actuatable"]
 
 if TYPE_CHECKING:
     from .entity import Entity
@@ -261,59 +262,14 @@ def apply_properties(
     prefix: str | None = None,
 ) -> PropertySet:
     """Atomically attach a generated schema to its exact authored subject."""
-    from .attachments import _attachment_target
+    from .attachments import _attachment_domain, _attachment_target
     from .entity import Entity
-    from plumb.qudt import _quantity_class, _create_quantity, _context
 
     if not isinstance(schema, PropertySchema):
         raise TypeError("properties must be an instance of a generated PropertySchema")
-    target = _attachment_target(target)
-    if isinstance(target, Entity) and not hasattr(target, "has_property"):
-        raise TypeError(f"{target.type} has no has_property relation")
-    registry, model = _context(target)
-    model._assert_mutable()
-    stem = target.name if prefix is None else prefix
-    if not stem:
-        raise ValueError("property prefix must not be empty")
-    # Validate all quantities and names before creating any entities.
-    # Each application creates fresh properties in one transaction.
-    prepared = []
-    for definition in schema._definitions:
-        value, unit = definition.unpack(getattr(schema, definition.name))
-        name = f"{stem}-{definition.local_name or definition.name.replace('_', '-')}"
-        prepared.append((definition, name, value, unit))
-    names = [item[1] for item in prepared]
-    if len(set(names)) != len(names) or any(
-        name in model._by_name or name in model._reserved_names for name in names
-    ):
-        raise ValueError("property schema would create duplicate model names")
-    created: dict[str, Entity] = {}
-    with model._atomic(), containment.suppressed():
-        for definition, name, value, unit in prepared:
-            properties = dict(definition.properties)
-            if definition.of_medium is not None:
-                properties["of_medium"] = definition.of_medium
-            if definition.of_substance is not None:
-                properties["of_substance"] = definition.of_substance
-            if definition.aspects:
-                properties["has_aspect"] = definition.aspects
-            cls = (
-                registry.by_iri.get(
-                    definition.property_class.meta.iri, definition.property_class
-                )
-                if definition.property_class is not None
-                else _quantity_class(registry, "static")
-            )
-            prop = _create_quantity(
-                cls,
-                name,
-                value,
-                unit,
-                definition.kind,
-                datatype=definition.datatype,
-                of=target,
-                label=definition.label,
-                **properties,
-            )
-            created[definition.name] = prop
-    return PropertySet(created)
+    resolved = _attachment_target(target)
+    if isinstance(resolved, Entity) and not hasattr(resolved, "has_property"):
+        raise TypeError(f"{resolved.type} has no has_property relation")
+    return _attachment_domain(resolved).apply_properties(
+        resolved, schema, prefix=prefix
+    )

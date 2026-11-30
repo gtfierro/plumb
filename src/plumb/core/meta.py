@@ -306,6 +306,8 @@ class Registry:
         self._schema_covers_dependencies = False
         #: QUDT quantity kind IRI -> Sensor subclass name, for ``.sensor()``
         self.sensor_classes: dict[str, str] = {}
+        #: Medium enum IRI (or ancestor) -> Connection subclass name, for the solver
+        self.connection_classes: dict[str, str] = {}
         # Imported lazily to avoid a module cycle (containment needs Entity).
         from .containment import ContainmentTable
 
@@ -383,6 +385,7 @@ class Registry:
             if rule not in self.containment.rules
         )
         self.sensor_classes.update(dependency.sensor_classes)
+        self.connection_classes.update(dependency.connection_classes)
         if dependency not in self._dependencies:
             self._dependencies += (dependency,)
 

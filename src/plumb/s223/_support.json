@@ -69,6 +69,15 @@
       "required": true,
       "status": "resolved",
       "target": [
+        "http://data.ashrae.org/standard223#Equipment"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
         "http://data.ashrae.org/standard223#System"
       ]
     },
@@ -97,6 +106,51 @@
       "status": "resolved",
       "target": [
         "http://data.ashrae.org/standard223#Junction"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#QuantifiableProperty"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#QuantifiableObservableProperty"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#QuantifiableActuatableProperty"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#EnumeratedObservableProperty"
+      ]
+    },
+    {
+      "kind": "adapter-vocabulary",
+      "reason": null,
+      "required": true,
+      "status": "resolved",
+      "target": [
+        "http://data.ashrae.org/standard223#EnumeratedActuatableProperty"
       ]
     },
     {

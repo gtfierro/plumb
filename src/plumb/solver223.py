@@ -24,7 +24,6 @@ from . import terms223 as terms
 
 if TYPE_CHECKING:
     from .core.snapshot import Snapshot
-    from .connect223 import S223Connector
     from .core import Entity, EnumValue, Model
     from .core.points import PointGroupRef
 
@@ -288,8 +287,6 @@ def _solve_component(
     entities.update(standalone or ())
     enum_values = _relevant_media(entities, handles)
     registry = Registry.for_entities(entities, values=enum_values)
-    connector = registry.by_iri[terms.CONNECTABLE.iri]._CONNECTOR
-    assert connector is not None
     enum_ids = {value.iri: index for index, value in enumerate(enum_values)}
     by_id = {index: value for index, value in enumerate(enum_values)}
     solver = z3.Solver()
@@ -560,7 +557,7 @@ def _solve_component(
             intent_mediums,
             assignment,
             by_id,
-            connector,
+            registry,
         ),
     )
 
@@ -1003,7 +1000,7 @@ def _extract_plan(
     intent_mediums: dict[int, z3.ArithRef],
     model: z3.ModelRef,
     by_id: dict[int, EnumValue],
-    connector: S223Connector,
+    registry: Registry,
 ) -> _Plan:
     results: dict[int, _PointResult] = {}
     materialized: list[_PointResult] = []
@@ -1045,7 +1042,7 @@ def _extract_plan(
             ).as_long()
         ]
         connection_class = handle.connection_class or _connection_class(
-            connector, medium
+            registry, medium
         )
         intent_results.append(
             _IntentResult(
@@ -1059,14 +1056,14 @@ def _extract_plan(
     return _Plan(tuple(materialized), tuple(intent_results))
 
 
-def _connection_class(connector: S223Connector, medium: EnumValue) -> type[Entity]:
+def _connection_class(registry: Registry, medium: EnumValue) -> type[Entity]:
     node: EnumValue | None = medium
     while node is not None:
-        name = connector.connection_classes.get(node.iri)
+        name = registry.connection_classes.get(node.iri)
         if name is not None:
-            return connector.registry.resolve(name)
+            return registry.resolve(name)
         node = node.parent
-    return connector.registry.by_iri[terms.CONNECTION.iri]
+    return registry.by_iri[terms.CONNECTION.iri]
 
 
 def _materialize(build: Snapshot, plans: tuple[_Plan, ...]) -> None:

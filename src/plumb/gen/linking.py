@@ -2,7 +2,6 @@
 
 from dataclasses import asdict
 
-from .. import terms223
 from .ir import ClassIR, SchemaIR
 from .overlays import Overlay
 from .symbols import Symbols
@@ -11,7 +10,9 @@ from .symbols import Symbols
 def link(ir: SchemaIR, dependency: Symbols, overlay: Overlay) -> None:
     """Reuse identical imports; represent changed projections as nominal subtypes."""
     # Alias unchanged imported classes; emit canonical views for refinements.
-    # Policy changes also require a view to avoid modifying dependency classes.
+    # Class-level _RSHIFT policy still requires a view to avoid mutating
+    # dependency classes, whereas Registry-level policies (connection_classes,
+    # sensor_classes, containment) merge via Registry.include() without views.
     ir.dependencies = [
         {
             "module": dependency.module,
@@ -23,8 +24,6 @@ def link(ir: SchemaIR, dependency: Symbols, overlay: Overlay) -> None:
         target.target if hasattr(target, "target") else target
         for target in overlay.rshift
     }
-    if overlay.connector:
-        policy_classes.add(terms223.CONNECTABLE.iri)
     for symbol in ir.classes:
         original = dependency.classes.get(symbol.iri)
         if original is None:

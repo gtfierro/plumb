@@ -172,13 +172,15 @@ _STATE = """
 def state(s):
     classes = []
     for iri, cls in sorted(s.REGISTRY.by_iri.items()):
-        connector = cls._CONNECTOR
-        classes.append((iri, cls.__module__, [(p.name, p.predicate, p.min_count, p.max_count) for p in cls.meta.properties],
-                        connector.registry.ontology.iri if connector else None,
-                        sorted(connector.connection_classes.items()) if connector else None))
+        classes.append((iri, cls.__module__, [(p.name, p.predicate, p.min_count, p.max_count) for p in cls.meta.properties]))
+    policy = (
+        s.REGISTRY.ontology.iri,
+        sorted(s.REGISTRY.connection_classes.items()),
+        sorted(s.REGISTRY.sensor_classes.items()),
+    )
     enums = [(iri, [c.iri for c in value.children], [p.iri for p in value.parents], [c.iri for c in value.constituents])
              for iri, value in sorted(s.REGISTRY.enums_by_iri.items())]
-    return classes, enums
+    return classes, policy, enums
 """
 
 

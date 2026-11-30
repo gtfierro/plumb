@@ -7,7 +7,8 @@ from pathlib import Path
 from plumb import terms223
 
 SRC = Path(__file__).resolve().parents[1] / "src/plumb"
-GENERATED = {"brick", "s223", "watr", "qudt"}
+GENERATED = {"brick", "s223", "watr"}
+GENERATED_FILES = {Path("qudt/units.py"), Path("qudt/quantity_kinds.py")}
 
 
 def handwritten_modules() -> list[Path]:
@@ -15,6 +16,7 @@ def handwritten_modules() -> list[Path]:
         path
         for path in SRC.rglob("*.py")
         if path.relative_to(SRC).parts[0] not in GENERATED
+        and path.relative_to(SRC) not in GENERATED_FILES
         and path.name != "terms223.py"
     )
 

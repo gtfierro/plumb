@@ -707,12 +707,8 @@ def emit_enums_module(ir: SchemaIR) -> str:
 def _emit_overlay(overlay: ResolvedBindings) -> str:
     """Render already-validated policy bindings; resolution belongs to overlays."""
     lines = ["", "# -- Authoring policy --", ""]
-    if overlay.connector is not None:
-        lines.append("from plumb.connect223 import S223Connector as _S223Connector")
-        lines.append(
-            f"{overlay.connector}._CONNECTOR = _S223Connector("
-            f"_REGISTRY, connection_classes={overlay.connection_classes!r})"
-        )
+    if overlay.connection_classes:
+        lines.append(f"_REGISTRY.connection_classes = {overlay.connection_classes!r}")
     if overlay.sensor_classes:
         lines.append(f"_REGISTRY.sensor_classes = {overlay.sensor_classes!r}")
     for cls, prop in overlay.rshift.items():

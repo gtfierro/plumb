@@ -286,13 +286,9 @@ class Entity(_PropertyAttachments):
     _classinfo: ClassVar[ClassInfo]
 
     #: Property name that ``>>`` sugar maps to (e.g. Brick sets "feeds" on
-    #: Equipment); None disables the operator for the class.
+    #: Equipment); None disables the operator for the class unless the
+    #: package's Registry supplies a connection Domain.
     _RSHIFT: ClassVar[str | None] = None
-
-    #: Connection negotiator hook (e.g. 223 sets one on Connectable). When
-    #: set, ``>>`` delegates to ``_CONNECTOR.connect(a, b)`` instead of the
-    #: simple ``_RSHIFT`` property. See plumb.connect223.
-    _CONNECTOR: ClassVar[Any | None] = None
 
     meta = _MetaDescriptor()
     _point_declarations: ClassVar[dict[str, Any]] = {}
@@ -331,11 +327,7 @@ class Entity(_PropertyAttachments):
             )
         domain = info.registry._domain
         # Domain hooks may make changes beyond the tracked entity writes.
-        transaction = (
-            m._atomic
-            if domain is not None or self._CONNECTOR is not None
-            else m._edit_scope
-        )
+        transaction = m._atomic if domain is not None else m._edit_scope
         with transaction():
             if name is None:
                 name = m._auto_name(type(self))
@@ -373,10 +365,10 @@ class Entity(_PropertyAttachments):
             self._check_required()
             if not m._resolving:
                 _containment.attach(self)
-            if self._CONNECTOR is not None and not m._resolving:
-                # e.g. 223: materialize connection points the class's shapes
-                # require, so a fresh Fan already has its air inlet/outlet.
-                self._CONNECTOR.on_create(self)
+                if domain is not None:
+                    # e.g. 223: materialize connection points the class's shapes
+                    # require, so a fresh Fan already has its air inlet/outlet.
+                    domain.on_create(self)
 
     # -- identity ---------------------------------------------------------
 
@@ -694,9 +686,9 @@ class Entity(_PropertyAttachments):
         kind with ``unit=`` (a speed or position setpoint) or an enumeration
         kind such as ``Binary_OnOff`` (a start/stop command).
         """
-        from plumb.qudt import _attached_actuator
+        from .lifecycle import require_domain
 
-        return _attached_actuator(
+        return require_domain(self).actuator(
             self,
             name,
             kind=kind,
@@ -767,8 +759,9 @@ class Entity(_PropertyAttachments):
         along the flow: ``a >> b >> c``. Use ``connect(a, b)`` when a stable
         handle is needed for a later medium hint.
         """
-        if self._CONNECTOR is not None:
-            self._CONNECTOR.connect(self, other)
+        domain = self.meta.registry._domain
+        if domain is not None:
+            domain.connect(self, other)
             return other
         prop = self._RSHIFT
         if prop is None:
@@ -783,8 +776,9 @@ class Entity(_PropertyAttachments):
 
         Also returns ``b``, so ``a << b << c`` reads against the flow.
         """
-        if other._CONNECTOR is not None:
-            other._CONNECTOR.connect(other, self)
+        domain = other.meta.registry._domain
+        if domain is not None:
+            domain.connect(other, self)
             return other
         prop = other._RSHIFT
         if prop is None:

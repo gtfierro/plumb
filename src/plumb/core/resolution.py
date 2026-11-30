@@ -478,8 +478,9 @@ class ResolvedModel:
 
     def point(self, reference: Any) -> Any:
         """Resolve a named point reference to its concrete snapshot point."""
-        from .points import PointGroupRef, PointRef
         from .entity import Entity
+        from .lifecycle import require_domain
+        from .points import PointGroupRef, PointRef
 
         if isinstance(reference, PointGroupRef):
             return tuple(self.point(item) for item in reference.points)
@@ -487,15 +488,9 @@ class ResolvedModel:
             raise TypeError("point() expects a PointRef or PointGroupRef")
         if reference.owner.meta.model not in (self._authored_model, self._model):
             raise KeyError("point reference does not belong to this snapshot")
-        owner = self._model[reference.owner.name]
         if isinstance(reference._port, Entity):
             return self._model[reference._port.name]
-        for point in getattr(owner, "has_connection_point"):
-            if point.name == reference._port.name:
-                return point
-        raise KeyError(
-            f"point {reference.owner.name}.{reference.name} was not resolved"
-        )
+        return require_domain(reference.owner).resolve_point(self._model, reference)
 
     def explain(
         self,

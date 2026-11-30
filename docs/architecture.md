@@ -139,21 +139,19 @@ is deterministic).
   Compiling with the S223 connector requires every term and name;
   `tests/test_terms223.py` keeps handwritten code from bypassing the list.
 - **`domain223.py`** — the internal capability shared by S223 and WaTr
-  registries. It owns named-point authoring/restoration, system and boundary
-  interpretation, endpoint ownership, and selection of native planning only
-  when there are deferred intentions. Registry inclusion inherits this capability
-  without changing imported classes; callers never select a backend.
+  registries. It owns eager fixed-medium connection points, deferred
+  connection recording, named-point authoring/restoration, S223/QUDT
+  property/sensor/actuator builders, system and boundary interpretation,
+  endpoint ownership, and selection of native planning only when there are
+  deferred intentions. Registry inclusion inherits this capability and
+  merges ``connection_classes``/``sensor_classes`` without changing imported
+  classes; callers never select a backend.
 - **`topology223.py`** — interprets S223 predicates and semantic point ancestry
   for breadth-first walks. Concrete loaded graphs can be walked without Z3.
 
 - **`core/enums.py`** — `EnumValue` constants for punned enumeration
   hierarchies, with `is_a()` walking the parent chain; generated packages
   ship them in an `enums` submodule and register them with the Registry.
-- **`connect223.py`** — the connection front end (`S223Connector`),
-  installed on the generated `Connectable` root by overlay code. It has two
-  jobs: `on_create` materializes shape-required connection points the moment
-  equipment is constructed when a slot has one fixed medium, and `connect`
-  records a deferred intention.
 - **`solver223.py`** — partitions intentions by shared endpoints, encodes
   shape alternatives, cardinality, class, and permitted-media constraints in
   Z3, then ranks valid assignments by domain overlap. It checks uniqueness,

@@ -28828,35 +28828,6 @@
       ],
       "term_ranges": []
     },
-    "23cc85eebcc09707813a90ff6b1d5ce0d2eaff65ff8299845362883a8e01b14f": {
-      "choices": null,
-      "datatype": "str",
-      "default_values": [],
-      "deferred": false,
-      "definition": "The relation `connectedFrom` indicates that connectable things are `connected` with a specific direction of flow. B is `connectedFrom` A, means that the direction of flow is from A to B.  The inverse direction is indicated by `connectedTo` (see {s223:connectedTo}).",
-      "enum_ranges": [],
-      "inverse": "connected_to",
-      "kind": "object",
-      "label": "connected from",
-      "max_count": null,
-      "min_count": 0,
-      "name": "connected_from",
-      "predicate": "http://data.ashrae.org/standard223#connectedFrom",
-      "range_groups": [
-        [
-          "http://data.ashrae.org/standard223#Connectable"
-        ]
-      ],
-      "ranges": [
-        "Connectable"
-      ],
-      "required": false,
-      "required_values": [],
-      "sources": [
-        "b5fe5575d8ff2586af6168548"
-      ],
-      "term_ranges": []
-    },
     "252569d7b223830c29b462e3361b94e5752749ffc2bc6655db0c614583e9260c": {
       "choices": null,
       "datatype": "int",
@@ -37721,35 +37692,6 @@
       ],
       "term_ranges": []
     },
-    "e9d34b66df828a0a70289fdffc969528a4901a5960f73c46c9fbfafa0858e761": {
-      "choices": null,
-      "datatype": "str",
-      "default_values": [],
-      "deferred": false,
-      "definition": "The relation `connectedTo` indicates that connectable things are `connected` with a specific direction of flow. A is `connectedTo` B, means a direction of flow from A to B.  The inverse direction is indicated by `connectedFrom` (see {s223:connectedFrom}).",
-      "enum_ranges": [],
-      "inverse": "connected_from",
-      "kind": "object",
-      "label": "connected to",
-      "max_count": null,
-      "min_count": 0,
-      "name": "connected_to",
-      "predicate": "http://data.ashrae.org/standard223#connectedTo",
-      "range_groups": [
-        [
-          "http://data.ashrae.org/standard223#Connectable"
-        ]
-      ],
-      "ranges": [
-        "Connectable"
-      ],
-      "required": false,
-      "required_values": [],
-      "sources": [
-        "b9831b15fc9bd705787c7d0e2"
-      ],
-      "term_ranges": []
-    },
     "ea01a909ba2e5f8bf4e4aa7fbb539a0b24742014691eb801dd54c47bea5577be": {
       "choices": null,
       "datatype": "int",
@@ -39310,42 +39252,6 @@
         "8f8fa11ff746505b6453da0767199c69845c9dc81eb149165b6cbbfd87397bd4",
         "5699d39e0d6d7a81566eaea594863d7118ffd27d33119425869cbb67f96a3293",
         "7fbeb65886b36c68eb3e1453bb5bb40e6efef454ee8ca9ce87f552998ac95091"
-      ],
-      "python_module": null
-    },
-    {
-      "abstract": true,
-      "ancestor_iris": [
-        "http://data.ashrae.org/standard223#Concept",
-        "http://www.w3.org/2000/01/rdf-schema#Resource"
-      ],
-      "canonical_module": "plumb.s223",
-      "canonical_name": "Connectable",
-      "class_defaults": [],
-      "cp_constraints": [],
-      "cp_slots": [],
-      "definition": "`Connectable` is an abstract class representing `Equipment` (see {s223:Equipment}), a `DomainSpace` (see {s223:DomainSpace}), or a `Junction` (see {s223:Junction}) that can be `connected` to other `Connectable`s via `ConnectionPoint`s and `Connection`s.",
-      "iri": "http://data.ashrae.org/standard223#Connectable",
-      "label": "Connectable",
-      "maximum_ports": null,
-      "name": "Connectable",
-      "parent_iris": [
-        "http://data.ashrae.org/standard223#Concept"
-      ],
-      "parents": [
-        "Concept"
-      ],
-      "points": [],
-      "properties": [
-        "c91b245b22c435c303ba8aeb12019782868c38b81e438ffbd0d22329d4adf5b2",
-        "4c1bf8b724b95e4996b0a40466c4aae5fda6a45b0367a8f3747f04e39869ae5c",
-        "23cc85eebcc09707813a90ff6b1d5ce0d2eaff65ff8299845362883a8e01b14f",
-        "b89f7cd7ac9fa79724557fb53eb381277af043b8d2140efa95b3d25bbec81974",
-        "e9d34b66df828a0a70289fdffc969528a4901a5960f73c46c9fbfafa0858e761",
-        "cf374cdde37a64ea1e21f404e9b3598d6c2af27f99351b1c175b9619918243ca",
-        "0f0d600adc36a365d8623c61f4ddf7ac34afdd3aa5be25637b80652ce6709ad4",
-        "0f52f189700ddf510f4dec33e869a11ac6647e788921ffc8d99b47d26b9363a8",
-        "5699d39e0d6d7a81566eaea594863d7118ffd27d33119425869cbb67f96a3293"
       ],
       "python_module": null
     },

@@ -1,15 +1,22 @@
-"""Property authoring shared by entities and deferred references."""
+"""Property authoring shared by entities and deferred references.
+
+All three methods validate the receiver and delegate vocabulary-specific
+construction (S223 quantifiable/enumerated properties, sensors, and schema
+bundles) to the receiver's ``Domain`` capability so ``plumb.core`` remains
+free of S223 and QUDT imports.
+"""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from .property_schema import QuantityAmount, QuantityDefinition
-from .property_schema import apply_properties as _apply_properties
+from .property_schema import (
+    PropertyCapability,
+    QuantityAmount,
+    apply_properties as _apply_properties,
+)
 
 if TYPE_CHECKING:
-    from plumb.qudt import PropertyCapability
-
     from .entity import Entity
     from .enums import EnumValue
     from .resolution import ConnectionHandle, PortHandle
@@ -28,6 +35,16 @@ def _attachment_target(target: object) -> Entity | PortHandle | ConnectionHandle
     raise TypeError("target must support RDF properties")
 
 
+def _attachment_domain(target: Entity | PortHandle | ConnectionHandle) -> Any:
+    """Resolve the Domain capability for an entity, port, or connection handle."""
+    from .lifecycle import require_domain
+    from .points import endpoint_owner
+    from .resolution import ConnectionHandle
+
+    anchor = target.source if isinstance(target, ConnectionHandle) else target
+    return require_domain(endpoint_owner(anchor))
+
+
 class _PropertyAttachments:
     __slots__ = ()
 
@@ -44,7 +61,7 @@ class _PropertyAttachments:
         label: str | None = None,
         **properties: Any,
     ) -> Entity:
-        """Create and attach a named S223 quantifiable property here.
+        """Create and attach a named quantifiable property here.
 
         ``capability`` selects a static, observable, or actuatable property.
         Measurement aspects are independent. Pass ``has_aspect`` explicitly.
@@ -55,28 +72,16 @@ class _PropertyAttachments:
         target = _attachment_target(self)
         if isinstance(target, Entity) and not hasattr(target, "has_property"):
             raise TypeError(f"{type(target).__name__} does not support has_property")
-        from plumb.qudt import _context, _create_quantity, _quantity_class
-
-        if isinstance(value, QuantityAmount):
-            if unit is not None and unit.iri != value.unit.iri:
-                raise ValueError("explicit amount and unit argument disagree")
-            unit = value.unit
-        if unit is None:
-            raise TypeError("supply unit= or a QuantityAmount")
-        definition = QuantityDefinition(name, "scalar quantity", kind, unit)
-        number, selected_unit = definition.unpack(value)
-        registry, model = _context(target)
-        with model._atomic():
-            return _create_quantity(
-                _quantity_class(registry, capability),
-                name,
-                number,
-                selected_unit,
-                kind,
-                of=target,
-                label=label,
-                **properties,
-            )
+        return _attachment_domain(target).quantity(
+            target,
+            name,
+            value,
+            unit=unit,
+            kind=kind,
+            capability=capability,
+            label=label,
+            **properties,
+        )
 
     def sensor(
         self,
@@ -97,43 +102,25 @@ class _PropertyAttachments:
         ``Sensor``. Extra keywords such as ``of_medium`` go to the property.
         """
         from .entity import Entity
-        from plumb.qudt import _LOCATIONS, _context, _dynamic_property, _s223_class
+        from .points import endpoint_owner
+        from .resolution import ConnectionHandle
 
         target = _attachment_target(self)
-        registry, model = _context(target)
-        if isinstance(target, Entity) and not any(
-            target.meta.is_a(iri) for iri in _LOCATIONS
-        ):
+        anchor = target.source if isinstance(target, ConnectionHandle) else target
+        domain = endpoint_owner(anchor).meta.registry._domain
+        if domain is None:
+            name = target.type if isinstance(target, Entity) else type(target).__name__
             raise TypeError(
-                f"{target.type} cannot be a sensor's observation location; use "
+                f"{name} cannot be a sensor's observation location; use "
                 "equipment, a connection, or a connection point"
             )
-        base = _s223_class(registry, "Sensor")
-        if sensor_class is None:
-            chosen = registry.sensor_classes.get(kind.iri)
-            sensor_class = registry.resolve(chosen) if chosen is not None else base
-        elif not (
-            isinstance(sensor_class, type)
-            and issubclass(sensor_class, base.meta.canonical)
-        ):
-            raise TypeError(
-                f"sensor_class must be a Sensor subclass, got {sensor_class!r}"
-            )
-        constructor: Any = sensor_class
-        with model._atomic():
-            observed = _dynamic_property(
-                target,
-                f"{name}-value",
-                kind=kind,
-                unit=unit,
-                value=value,
-                capability="observable",
-                properties=properties,
-            )
-            return constructor(
-                name,
-                has_observation_location=target,
-                observes=observed,
-                label=label,
-                model=model,
-            )
+        return domain.sensor(
+            target,
+            name,
+            kind=kind,
+            unit=unit,
+            sensor_class=sensor_class,
+            value=value,
+            label=label,
+            **properties,
+        )
