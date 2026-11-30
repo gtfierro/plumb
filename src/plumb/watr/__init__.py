@@ -8,8 +8,7 @@ Regenerate with:  plumb gen --name WATR --out <this directory> ...
 # ruff: noqa
 from __future__ import annotations
 
-# Runtime imports are aliased with a leading underscore so ontology classes
-# are free to use any name (e.g. RealEstateCore defines a class `Entity`).
+from pathlib import Path as _Path
 from typing import Iterable as _Iterable
 
 from plumb.core import (
@@ -31,6 +30,7 @@ from plumb.core import (
     ValueOne as _ValueOne,
     provided as _provided,
     TermOne as _TermOne,
+    DeferredEndpoint as _DeferredEndpoint,
 )
 
 ONTOLOGY = _OntologyInfo(
@@ -42,20 +42,13 @@ ONTOLOGY = _OntologyInfo(
 
 _REGISTRY = _Registry(ONTOLOGY)
 REGISTRY = _REGISTRY
-
 from plumb.domain223 import S223_DOMAIN as _DOMAIN
 _REGISTRY._domain = _DOMAIN
-
 import plumb.s223 as _BASE
-
 _REGISTRY.include(_BASE.REGISTRY)
-
-from pathlib import Path as _Path
 if '__file__' in globals():
     _REGISTRY._schema_path = _Path(__file__).with_name('_shapes.ttl')
 _REGISTRY._schema_covers_dependencies = True
-
-from plumb.core import DeferredEndpoint as _DeferredEndpoint
 
 from . import enums as enums
 

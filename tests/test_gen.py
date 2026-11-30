@@ -857,7 +857,7 @@ def test_overlay_deferred_properties_widen_types_and_mark_specs():
     )
     plain = compile_source(graph, name="Deferred", overlay=Overlay())
 
-    assert "import DeferredEndpoint as _DeferredEndpoint" in deferred
+    assert "DeferredEndpoint as _DeferredEndpoint" in deferred
     assert "at: _RelOne[_EntityBase | _DeferredEndpoint]" in deferred or (
         "at: _Rel[_EntityBase | _DeferredEndpoint]" in deferred
     )

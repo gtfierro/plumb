@@ -29,6 +29,7 @@ from .constraints import (
 from .emit import (
     emit_class,
     emit_constructor,
+    emit_preamble,
     constant_source,
 )
 from .ir import ClassIR, CPSlotIR, PointIR, PropIR, SchemaIR
@@ -588,32 +589,46 @@ def compile_configurations(
         f"{symbol} = _TermValue({iri!r}, types={ir.term_types[iri]!r}, ontology_iri={str(ontology)!r})"
         for iri, symbol in terms.items()
     ]
+    if terms:
+        term_lines.append(
+            "_REGISTRY.terms_by_iri.update({"
+            + ", ".join(f"{iri!r}: {symbol}" for iri, symbol in terms.items())
+            + "})"
+        )
+    body_text = "\n".join(body)
+    extra_core_imports = ["DeferredEndpoint as _DeferredEndpoint"]
+    extra_imports: list[str] = []
+    if group_names:
+        extra_core_imports.extend(
+            [
+                "PropertySchema as _PropertySchema",
+                "QuantityDefinition as _QuantityDefinition",
+                "QuantityAmount as _QuantityAmount",
+            ]
+        )
+        extra_imports.append("from dataclasses import dataclass as _dataclass")
+    if any(item.points for item in configurations):
+        extra_imports.append(
+            "from plumb.core.points import (PointDeclaration as _PointDeclaration, "
+            "PointRef as _PointRef, PointGroupRef as _PointGroupRef)"
+        )
+    # Import QUDT vocabularies only when the generated module actually references
+    # _units or _kinds so point-only configurations (e.g. s223.hvac) skip loading
+    # thousands of unit/quantity-kind constants on import.
+    if "_units." in body_text or "_kinds." in body_text:
+        extra_imports.append(
+            "from plumb.qudt import units as _units, quantity_kinds as _kinds"
+        )
     lines = [
-        f'"""{name}: generated from RDF/SHACL. DO NOT EDIT."""',
-        "# ruff: noqa",
-        "from __future__ import annotations",
-        "from dataclasses import dataclass as _dataclass",
-        "from typing import Iterable as _Iterable",
-        f"import {module_name} as _BASE",
-        *[f"import {module} as {alias}" for module, alias in imported_modules.items()],
-        "from plumb.core import (Entity as _EntityBase, ClassInfo as _ClassInfo, CPSlot as _CPSlot, CPConstraint as _CPConstraint, provided as _provided,",
-        "    Model as _Model, Registry as _Registry, OntologyInfo as _OntologyInfo,",
-        "    PropertySpec as _PropertySpec, TermOne as _TermOne, Lit as _Lit, Rel as _Rel, RelOne as _RelOne, EnumOne as _EnumOne, EnumSet as _EnumSet, ValueOne as _ValueOne,",
-        "    PropertySchema as _PropertySchema, QuantityDefinition as _QuantityDefinition,",
-        "    QuantityAmount as _QuantityAmount, TermValue as _TermValue, EnumValue as _EnumValue, DeferredEndpoint as _DeferredEndpoint)",
-        "from plumb.core.points import PointDeclaration as _PointDeclaration, PointRef as _PointRef, PointGroupRef as _PointGroupRef",
-        "from plumb.qudt import units as _units, quantity_kinds as _kinds",
-        f"ONTOLOGY = _OntologyInfo({name!r}, {str(ontology)!r}, source={source!r})",
-        "_REGISTRY = _Registry(ONTOLOGY)",
-        "REGISTRY = _REGISTRY",
-        "_REGISTRY.include(_BASE.REGISTRY)",
-        "from pathlib import Path as _Path",
-        "if '__file__' in globals():",
-        "    _REGISTRY._schema_path = _Path(__file__).with_name('_shapes.ttl')",
+        emit_preamble(
+            ir,
+            module_imports={module_name: "_BASE", **imported_modules},
+            extra_core_imports=extra_core_imports,
+            extra_imports=extra_imports,
+            include_base=True,
+            covers_dependencies=False,
+        ),
         *term_lines,
-        "_REGISTRY.terms_by_iri.update({"
-        + ", ".join(f"{iri!r}: {symbol}" for iri, symbol in terms.items())
-        + "})",
         "",
         *body,
         f"__all__ = {['ONTOLOGY', 'REGISTRY', *local_names.values(), *group_names]!r}",

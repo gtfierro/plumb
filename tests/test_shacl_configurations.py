@@ -229,8 +229,12 @@ def test_generated_packages_defer_schema_parsing_until_needed():
     import subprocess
 
     script = """
-from plumb import s223, watr
+import sys
+from plumb import s223
 from plumb.s223 import hvac
+
+assert "plumb.qudt" not in sys.modules
+from plumb import watr
 from plumb.watr import asm2d
 
 for pkg in (s223, watr, hvac, asm2d):
