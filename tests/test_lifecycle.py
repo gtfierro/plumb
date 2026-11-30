@@ -109,9 +109,15 @@ def test_sparse_plans_reuse_unaffected_components(monkeypatch):
     assert len(calls) == 2
     assert after["a"].label == "Renamed equipment"
     assert before["a"].label == "a"
+    first.label = "Renamed stream"
+    relabelled = model.resolve()
+    assert len(calls) == 2
+    assert relabelled.connection(first).label == "Renamed stream"
+    assert after.connection(first).label == first.name
     first.medium = s223.enums.values.Fluid_Air
     model.resolve()
     assert len(calls) == 3
+    assert calls[-1] == (first.name,)
 
 
 def test_point_labels_invalidate_cached_interchangeability():

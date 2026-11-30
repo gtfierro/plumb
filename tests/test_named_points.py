@@ -7,7 +7,13 @@ import sys
 import pytest
 from rdflib import Graph, URIRef
 
-from plumb import AmbiguousModelError, Model, connect
+from plumb import (
+    AmbiguousModelError,
+    Model,
+    PortHandle,
+    UnsatisfiableModelError,
+    connect,
+)
 from plumb.core.errors import ModelingError
 from plumb.gen import generate
 from plumb.s223 import Chiller, Damper, Fan, OutletConnectionPoint, Pump, enums
@@ -62,6 +68,28 @@ def test_unconnected_named_points_materialize_and_enforce_medium(domain):
     resolved = model.resolve()
     assert isinstance(resolved.point(pump.outlet), OutletConnectionPoint)
     assert len(resolved["pump"].ports) == 3
+
+
+def test_changing_a_deferred_port_label_invalidates_the_snapshot(domain):
+    with Model("urn:test:point-label-cache#") as model:
+        pump = domain.BranchedPump("pump")
+    original = model.resolve()
+    port = pump.secondary._port
+    assert isinstance(port, PortHandle)
+    required_label = port.label
+
+    port.label = "Renamed inlet"
+
+    assert model.check().status == "unsatisfiable"
+    with pytest.raises(UnsatisfiableModelError):
+        model.resolve()
+    assert original.point(pump.secondary).label == required_label
+
+    port.label = required_label
+
+    restored = model.resolve()
+    assert restored is not original
+    assert restored.point(pump.secondary).label == required_label
 
 
 def test_named_point_roles_survive_shared_class_emission(domain):

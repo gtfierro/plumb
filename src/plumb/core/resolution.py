@@ -39,7 +39,7 @@ class PortHandle(_PropertyAttachments):
         self.name = name
         self._direction = direction
         self._medium = medium
-        self.label = label
+        self._label = label
         self._fixed_medium = fixed_medium
         self.symmetry_key: str | None = None
         self._paired_with: PortHandle | None = None
@@ -52,6 +52,17 @@ class PortHandle(_PropertyAttachments):
     def direction(self) -> str | tuple[str, ...]:
         """The fixed direction or direction domain authored for this port."""
         return self._direction
+
+    @property
+    def label(self) -> str | None:
+        """Label assigned to the concrete connection point."""
+        return self._label
+
+    @label.setter
+    def label(self, value: str | None) -> None:
+        self._model._assert_mutable()
+        self._label = value
+        self._model._touch()
 
     @property
     def medium(self) -> EnumValue | None:
