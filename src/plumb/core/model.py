@@ -119,10 +119,27 @@ class Model:
     # -- ambient binding --------------------------------------------------
 
     @contextmanager
-    def _edit_scope(self) -> Iterator[None]:
-        """Roll back tracked writes to the start of this operation."""
+    def _atomic(self) -> Iterator[None]:
+        """Roll back all tracked model writes on failure in O(writes) time.
+
+        All authoring mutations — entity binding, descriptor updates, inverse
+        edges, deferred ports/connections/systems, loaded RDF edits, and cache
+        writes — pass through the small tracked-mutation primitives below. On
+        error we replay the undo log back to ``start`` and restore derived
+        caches (revision, resolved snapshot, traversal indexes).
+
+        Why an undo log instead of snapshotting ``self.entities``:
+        Snapshotting the full model on every constructor turns building an
+        N-entity model into O(N^2) work (and copies every loaded triple set on
+        every edit). An undo log touches only the objects actually modified by
+        the operation — typically the new entity plus 1-2 inverse neighbors —
+        for both plain ontologies (Brick) and domain-backed ones (S223/WaTr).
+        Nested ``_atomic()`` scopes share the same stack and unwind cleanly to
+        their own starting watermark.
+        """
         self._assert_mutable()
         if self._resolving:
+            # An unpublished snapshot build is discarded as a unit on failure.
             yield
             return
         outermost = self._undo is None
@@ -142,8 +159,6 @@ class Model:
             if outermost:
                 self._undo = None
 
-    # Undo through owner attributes because a nested bulk rollback can replace
-    # the collections on an existing object.
     def _set_item(self, owner: object, attr: str, key: Any, value: Any) -> None:
         items = getattr(owner, attr)
         if self._undo is not None:
@@ -191,58 +206,6 @@ class Model:
         for triple in removals:
             triples[triple[1]].discard(triple)
         _add_triples(triples, additions)
-
-    @contextmanager
-    def _atomic(self) -> Iterator[None]:
-        """Roll back a compound authoring operation, including existing links."""
-
-        self._assert_mutable()
-        if self._resolving:
-            # An unpublished snapshot build is discarded as a unit on failure.
-            yield
-            return
-        # Restore stores on the original entities during rollback so caller
-        # references and inverse links retain their object identities.
-        attributes = {
-            key: _copy_collections(value)
-            for key, value in self.__dict__.items()
-            if key != "_undo"
-        }
-        entities = {
-            item: (
-                _copy_collections(item._data),
-                item.label,
-                item.comment,
-            )
-            for item in self.entities
-        }
-        ports = {port: _copy_collections(port.__dict__) for port in self._port_intents}
-        assignments = {
-            handle: _copy_collections(handle.__dict__)
-            for handle in self._connection_intents
-        }
-
-        def restore() -> None:
-            self.__dict__.update(attributes)
-            for item, (data, label, comment) in entities.items():
-                item._data = data
-                item._label = label
-                item._comment = comment
-            for port, values in ports.items():
-                port.__dict__.update(values)
-            for handle, values in assignments.items():
-                handle.__dict__.update(values)
-
-        if self._undo is not None:
-            with self._edit_scope():
-                self._undo.append(restore)
-                yield
-        else:
-            try:
-                yield
-            except BaseException:
-                restore()
-                raise
 
     def __enter__(self) -> Model:
         self._tokens.append(_current.set(self))
@@ -884,19 +847,6 @@ def _split_namespace(class_iri: str) -> str | None:
         if sep in class_iri:
             return class_iri.rsplit(sep, 1)[0] + sep
     return None
-
-
-def _copy_collections(value: Any) -> Any:
-    """Copy mutable containers while preserving entity and vocabulary identity."""
-    if isinstance(value, list):
-        return [_copy_collections(item) for item in value]
-    if isinstance(value, tuple):
-        return tuple(_copy_collections(item) for item in value)
-    if isinstance(value, dict):
-        return {key: _copy_collections(item) for key, item in value.items()}
-    if isinstance(value, set):
-        return set(value)
-    return value
 
 
 def _collect_class_dependencies(

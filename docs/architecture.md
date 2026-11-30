@@ -26,15 +26,16 @@ rdflib (serialization) · shifty (SHACL) · ontoenv (imports resolution)
   `Registry` that resolves string range names to classes at runtime.
 - **`entity.py`** — the `Entity` base. Construction binds to the ambient
   `Model`, applies constructor kwargs through descriptors, enforces required
-  properties, then attaches to any open containment scope. Plain constructors
-  log undo operations at the write sites for links, names, and RDF. On failure
-  they restore those writes and the previous caches. Nested constructors share
-  the log and can roll back to their own starting point. Direct writes by
-  user callbacks to an rdflib graph or the model's metadata containers are
-  outside this log. Compound operations
-  and domain hooks can use a full rollback snapshot.
+  properties, then attaches to any open containment scope. All constructors
+  and compound authoring operations share one undo-log transaction
+  (`Model._atomic()`), recording only the writes performed for links, names,
+  deferred intents, and loaded RDF so rollback is O(writes) rather than
+  snapshotting the entire model. Nested transactions share the log and unwind
+  to their own starting watermark. Direct writes by user callbacks to an
+  external rdflib graph or untracked containers are outside this log.
   `.meta` serves `ClassMetaView` /
-  `InstanceMetaView`. `>>`/`<<` read the class's `_RSHIFT` property.
+  `InstanceMetaView`. `>>`/`<<` read the class's `_RSHIFT` property or
+  delegate to the registry's connection domain.
 - **`relations.py`** — descriptors covering object relations, literals,
   enumeration values, compiled vocabulary terms, and unconstrained scalar
   values. `ValueOne` implements predicates such as S223 `hasValue`, accepting

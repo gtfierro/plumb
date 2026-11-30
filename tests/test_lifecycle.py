@@ -284,6 +284,22 @@ def test_plain_construction_does_not_scan_existing_entities_or_rdf(loaded):
         assert len(source) == 1
 
 
+def test_s223_construction_does_not_scan_existing_entities():
+    from plumb import s223
+
+    class NoEntityScan(list):
+        def __iter__(self):
+            raise AssertionError("S223 construction scanned existing entities")
+
+    model = Model("urn:no-scan-s223#")
+    s223.Fan("first", model=model)
+    model.entities = NoEntityScan(model.entities)
+
+    second = s223.Fan("second", model=model)
+    assert model["second"] is second
+    assert len(second.ports) == 2
+
+
 def test_failed_plain_constructor_unwinds_domain_edits():
     from plumb import connect, s223
 

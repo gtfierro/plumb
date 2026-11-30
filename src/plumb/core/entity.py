@@ -326,9 +326,7 @@ class Entity(_PropertyAttachments):
                 f"or pass model= to {type(self).__name__}(...)"
             )
         domain = info.registry._domain
-        # Domain hooks may make changes beyond the tracked entity writes.
-        transaction = m._atomic if domain is not None else m._edit_scope
-        with transaction():
+        with m._atomic():
             if name is None:
                 name = m._auto_name(type(self))
             self._name = name

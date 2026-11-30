@@ -339,7 +339,7 @@ class _S223Domain:
         registry = Registry.for_entities(members)
         system_cls = registry.by_iri[terms.SYSTEM.iri]
         system = system_cls(name, label=label, has_member=members, model=model)
-        model._system_intents.append((system, members))
+        model._append_item(model, "_system_intents", (system, members))
         return system
 
     def quantity(
