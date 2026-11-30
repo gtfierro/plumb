@@ -300,6 +300,34 @@ def test_s223_construction_does_not_scan_existing_entities():
     assert len(second.ports) == 2
 
 
+def test_port_roles_invalidate_resolution_and_roll_back_on_failure():
+    from plumb import connect, s223
+
+    with Model("urn:port-roles#") as model:
+        pump = s223.Pump("pump")
+        chiller = s223.Chiller("chiller")
+        outlet = pump.port("pump-out", direction="out")
+        connect(outlet, chiller)
+
+    first = model.resolve()
+    assert list(first["pump-out"].has_role) == []
+
+    role = s223.enums.values.Role_Supply
+    outlet.roles.append(role)
+    second = model.resolve()
+    assert second is not first
+    assert list(second["pump-out"].has_role) == [role]
+
+    def fail():
+        outlet.roles.clear()
+        yield toy.Fan("dummy", model=model)
+
+    with pytest.raises(ModelingError, match="missing required"):
+        toy.Meter(feeds=fail(), model=model)
+    assert outlet.roles == [role]
+    assert model.resolve() is second
+
+
 def test_failed_plain_constructor_unwinds_domain_edits():
     from plumb import connect, s223
 

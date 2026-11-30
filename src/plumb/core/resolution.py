@@ -44,9 +44,28 @@ class PortHandle(_PropertyAttachments):
         self.symmetry_key: str | None = None
         self._paired_with: PortHandle | None = None
         self._maps_to: PortHandle | Entity | None = None
-        self.roles: list[EnumValue] = []
+        self._roles: list[EnumValue] = []
         self._properties: list[Entity] = []
         self._boundary_systems: list[Entity] = []
+
+    @property
+    def roles(self) -> _PortRoles:
+        """Tracked roles applied to the concrete connection point on resolution.
+
+        Exposes a live view rather than a raw list so mutations enforce
+        snapshot immutability, invalidate cached resolution via ``_touch()``,
+        and roll back cleanly inside ``Model._atomic()`` transactions.
+        """
+        return _PortRoles(self)
+
+    @roles.setter
+    def roles(self, values: Any) -> None:
+        self._set_roles(list(values))
+
+    def _set_roles(self, values: list[EnumValue]) -> None:
+        self._model._assert_mutable()
+        self._model._set_attr(self, "_roles", values)
+        self._model._touch()
 
     @property
     def direction(self) -> str | tuple[str, ...]:
@@ -346,10 +365,66 @@ class _StagedCollection:
         return f"StagedCollection({self._name}={values!r})"
 
 
-def _is_many_descriptor(descriptor: object) -> bool:
-    from .relations import EnumSet, Rel
+class _PortRoles:
+    """Tracked list-like view over ``PortHandle._roles``."""
 
-    return isinstance(descriptor, (EnumSet, Rel))
+    __slots__ = ("_port",)
+
+    def __init__(self, port: PortHandle) -> None:
+        self._port = port
+
+    def add(self, *values: EnumValue) -> None:
+        current = list(self._port._roles)
+        changed = False
+        for value in values:
+            if value not in current:
+                current.append(value)
+                changed = True
+        if changed:
+            self._port._set_roles(current)
+
+    def append(self, value: EnumValue) -> None:
+        self._port._set_roles([*self._port._roles, value])
+
+    def extend(self, values: Any) -> None:
+        items = list(values)
+        if items:
+            self._port._set_roles([*self._port._roles, *items])
+
+    def remove(self, value: EnumValue) -> None:
+        current = list(self._port._roles)
+        current.remove(value)
+        self._port._set_roles(current)
+
+    def clear(self) -> None:
+        if self._port._roles:
+            self._port._set_roles([])
+
+    def __iter__(self) -> Iterator[EnumValue]:
+        return iter(self._port._roles)
+
+    def __len__(self) -> int:
+        return len(self._port._roles)
+
+    def __contains__(self, value: object) -> bool:
+        return value in self._port._roles
+
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, _PortRoles):
+            return self._port._roles == other._port._roles
+        if isinstance(other, (list, tuple)):
+            return self._port._roles == list(other)
+        return NotImplemented
+
+    __hash__ = None  # type: ignore[assignment]
+
+    def __repr__(self) -> str:
+        return f"PortRoles({self._port._roles!r})"
+
+
+def _is_many_descriptor(descriptor: object) -> bool:
+    spec = getattr(descriptor, "spec", None)
+    return bool(spec is not None and spec.is_many)
 
 
 @dataclass(frozen=True)
