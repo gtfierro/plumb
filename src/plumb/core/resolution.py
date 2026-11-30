@@ -177,18 +177,13 @@ class ConnectionHandle:
     ``handle.has_role.add(role)`` mirrors authored entity relationships.
     """
 
-    _OWN_ATTRIBUTES = frozenset(
-        {
-            "identifier",
-            "source",
-            "target",
-            "name",
-            "medium",
-            "connection_class",
-            "label",
-            "comment",
-        }
-    )
+    _FIXED_ATTRIBUTES = frozenset({"identifier", "source", "target", "name"})
+    _OWN_ATTRIBUTES = _FIXED_ATTRIBUTES | {
+        "medium",
+        "connection_class",
+        "label",
+        "comment",
+    }
 
     def __init__(
         self,
@@ -202,15 +197,35 @@ class ConnectionHandle:
         name: str,
     ) -> None:
         self._model = model
-        self.identifier = identifier
-        self.source = source
-        self.target = target
+        self._identifier = identifier
+        self._source = source
+        self._target = target
         self._medium = medium
         self._connection_class = connection
-        self.name = name
+        self._name = name
         self._label = name
         self._comment: str | None = None
         self._assignments: dict[str, Any] = {}
+
+    @property
+    def identifier(self) -> int:
+        """The connection's stable identifier within the authored model."""
+        return self._identifier
+
+    @property
+    def source(self) -> Entity | PortHandle | PointGroupRef:
+        """The source endpoint passed to ``connect()``."""
+        return self._source
+
+    @property
+    def target(self) -> Entity | PortHandle | PointGroupRef:
+        """The target endpoint passed to ``connect()``."""
+        return self._target
+
+    @property
+    def name(self) -> str:
+        """The reserved name of the resolved connection."""
+        return self._name
 
     @property
     def medium(self) -> EnumValue | None:
@@ -367,13 +382,18 @@ class ConnectionHandle:
         self._stage(name, value)
 
     def assign(self, **properties: Any) -> ConnectionHandle:
-        """Stage properties, including custom-subclass escape-hatch values."""
+        """Edit the handle or stage generated and custom connection properties."""
+        for name in properties:
+            if name in self._FIXED_ATTRIBUTES:
+                raise AttributeError(f"ConnectionHandle.{name} is read-only")
         for name, value in properties.items():
-            descriptor = self._connection_descriptor(name)
-            if descriptor is None:
-                self._stage(name, value)
-            else:
+            if (
+                name in self._OWN_ATTRIBUTES
+                or self._connection_descriptor(name) is not None
+            ):
                 setattr(self, name, value)
+            else:
+                self._stage(name, value)
         return self
 
     def _connection_descriptor(self, name: str) -> object | None:

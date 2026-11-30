@@ -24,6 +24,10 @@ the version is below 1.0, minor releases may change the public API.
   Python name than the runtime reads, fails with an `adapter-vocabulary`
   diagnostic instead of making connection constraints validation-only.
 
+- A connection handle's `source`, `target`, `name`, and `identifier` are now
+  read-only. Both direct assignment and `handle.assign(...)` reject changes to
+  these fields. Use `connect()` to choose the endpoints and name.
+
 ### Fixed
 
 - Editing a comment or an inverse relationship on a loaded model preserves

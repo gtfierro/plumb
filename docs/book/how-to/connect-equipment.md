@@ -85,7 +85,7 @@ The second connection needs no hint: the pump now carries sludge.
 | Medium | `connect(a, b, medium=...)` or `handle.medium = ...` |
 | Named point | `connect(clarifier.clarified_water, ...)` |
 | Declared port | `equipment.port("dosing", direction="in", medium=...)` |
-| Connection class | `connect(a, b, connection=Pipe)` |
+| Connection class | `connect(a, b, connection=Pipe)` or `handle.connection_class = Pipe` |
 
 A named point selects that point outright:
 
@@ -140,11 +140,18 @@ start.find_all_next(), start.find_all_next(through={"medium": values.Fluid_Sludg
 See [Find objects in a model](find-objects.md) for the other
 search and walk methods.
 
-Any edit to the model invalidates the snapshot.
+A successful edit causes the next `resolve()` to build a new snapshot. Earlier
+snapshots keep their original connections and values.
 
 ## Describe a connection
 
-Set properties on the handle. They are copied to the resolved connection:
+A handle's `source`, `target`, `name`, and `identifier` are read-only after
+`connect()`. Choose the endpoints and name when declaring the connection.
+Assignment and `handle.assign(...)` raise `AttributeError` for those fields.
+
+Edit the handle's `medium`, `connection_class`, `label`, `comment`, and generated
+connection properties by assignment or with `handle.assign(...)`. Generated
+collections also support methods such as `.add()`:
 
 ```python
 sludge.label = "Clarifier sludge draw"

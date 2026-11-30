@@ -363,6 +363,71 @@ def test_handle_assignments_transfer_to_frozen_snapshot(m):
         duct.label = "changed"
 
 
+def test_connection_handle_keeps_its_endpoints_name_and_identifier(m):
+    source, target = s223.Damper("source"), s223.Fan("target")
+    replacement = s223.Fan("replacement")
+    handle = connect(source, target, name="supply")
+    snapshot = m.resolve()
+    identifier = handle.identifier
+    expected_connection = snapshot.connection(handle)
+    expected_explanation = snapshot.explain(handle)
+
+    for field, value in (
+        ("source", replacement),
+        ("target", replacement),
+        ("name", "different"),
+        ("identifier", identifier + 1),
+    ):
+        with pytest.raises(AttributeError, match=field):
+            setattr(handle, field, value)
+        with pytest.raises(AttributeError, match=field):
+            handle.assign(label="partial edit", **{field: value})
+
+    assert handle.source is source
+    assert handle.target is target
+    assert handle.name == handle.label == "supply"
+    assert handle.identifier == identifier
+    assert m.resolve() is snapshot
+    assert snapshot.connection(handle) is expected_connection
+    assert snapshot.explain(handle) == expected_explanation
+
+
+def test_assign_edits_connection_and_keeps_the_previous_snapshot(m):
+    class SupplyDuct(s223.Duct):
+        pass
+
+    handle = connect(s223.Damper("d"), s223.Fan("f"), name="supply")
+    before = m.resolve()
+    original = before.connection(handle)
+    original_explanation = before.explain(handle)
+
+    edited = handle.assign(
+        medium=enums.values.Fluid_Air,
+        connection_class=SupplyDuct,
+        label="Supply duct",
+        comment="Edited",
+        has_role=[enums.values.Role_Supply],
+    )
+    assert edited is handle
+
+    after = m.resolve()
+    connection = after.connection(handle)
+    assert after is not before
+    assert m.resolve() is after
+    assert handle.medium is enums.values.Fluid_Air
+    assert isinstance(connection, SupplyDuct)
+    assert connection.name == original.name == "supply"
+    assert connection.label == "Supply duct"
+    assert connection.comment == "Edited"
+    assert connection.has_role == [enums.values.Role_Supply]
+    assert type(original) is s223.Duct
+    assert original.label == "supply"
+    assert original.comment is None
+    assert list(original.has_role) == []
+    assert before.connection(handle) is original
+    assert before.explain(handle) == original_explanation
+
+
 def test_handle_collection_assignment_invalidates_resolution(m):
     handle = connect(s223.Damper("d"), s223.Fan("f"))
     handle.has_role.add(enums.values.Role_Supply)
