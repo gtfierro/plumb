@@ -15,6 +15,8 @@ from typing import TYPE_CHECKING, Any, Literal
 from collections.abc import Iterable
 from pathlib import Path
 
+from .terms import local_name, render_tree
+
 if TYPE_CHECKING:
     import rdflib
     from .containment import ContainmentTable
@@ -217,8 +219,7 @@ class PortContract:
         """Summarize directions, counts, media, and nested shape constraints."""
 
         def short_name(value: EnumValue | str) -> str:
-            iri = value if isinstance(value, str) else value.iri
-            return iri.rsplit("#", 1)[-1].rsplit("/", 1)[-1]
+            return local_name(value if isinstance(value, str) else value.iri)
 
         def line(
             direction: str,
@@ -462,30 +463,16 @@ class Registry:
         ``max_depth=0`` shows only the root. With multiple inheritance, a
         class appears beneath each of its direct parents.
         """
-        if max_depth is not None and max_depth < 0:
-            raise ValueError("max_depth must be non-negative")
         children: dict[type, list[type[Entity]]] = {}
         for cls in self.classes:
             for parent in cls.meta.parents:
                 children.setdefault(parent, []).append(cls)
-
-        lines = [base.__name__]
-
-        def visit(parent: type[Entity], prefix: str, depth: int) -> None:
-            if max_depth is not None and depth >= max_depth:
-                return
-            siblings = children.get(parent, ())
-            for index, child in enumerate(siblings):
-                last = index == len(siblings) - 1
-                lines.append(f"{prefix}{'└── ' if last else '├── '}{child.__name__}")
-                if child not in active:
-                    active.add(child)
-                    visit(child, prefix + ("    " if last else "│   "), depth + 1)
-                    active.remove(child)
-
-        active = {base}
-        visit(base, "", 0)
-        return "\n".join(lines)
+        return render_tree(
+            base,
+            lambda parent: children.get(parent, ()),
+            lambda cls: cls.__name__,
+            max_depth=max_depth,
+        )
 
     def register_enums(self, module: object) -> None:
         """Index every EnumValue constant in a generated enums module."""

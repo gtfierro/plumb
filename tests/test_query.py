@@ -527,3 +527,37 @@ def test_from_graph_and_containment_honor_mro_repaired_rdf_ancestry():
     assert type(item) is RepairedItem
     assert box.contents == (item,)
     assert item.container is box
+
+
+def test_builtin_ontology_index_matches_packages_and_imports_lazily():
+    import subprocess
+    import sys
+    from importlib import import_module
+
+    from plumb.core.model import _ontology_key
+    from plumb.core.query import _BUILTIN_ONTOLOGIES
+
+    for key, module_path in _BUILTIN_ONTOLOGIES.items():
+        registry = import_module(module_path)._REGISTRY
+        assert _ontology_key(registry.ontology.iri) == key
+
+    script = """
+import sys
+from rdflib import OWL, RDF, Graph, URIRef
+from plumb import Model
+
+g = Graph()
+header = URIRef("urn:lazy:model")
+g.add((header, RDF.type, OWL.Ontology))
+g.add((header, OWL.imports, URIRef("https://brickschema.org/schema/1.4/Brick")))
+g.add((URIRef("urn:lazy#ahu"), RDF.type, URIRef("https://brickschema.org/schema/Brick#AHU")))
+m = Model.from_graph(g)
+assert m["ahu"].type == "AHU"
+assert "plumb.s223" not in sys.modules
+assert "plumb.watr" not in sys.modules
+assert "plumb.qudt" not in sys.modules
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", script], capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stdout + result.stderr

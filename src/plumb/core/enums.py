@@ -19,6 +19,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, TextIO
 
+from .terms import local_name as _local, render_tree
+
 if TYPE_CHECKING:
     from .meta import Registry
 
@@ -176,28 +178,13 @@ class EnumValue:
         children); the default walks every descendant. Set ``show_iris`` to
         display full RDF identifiers instead of ontology-local names.
         """
-        if max_depth is not None and (isinstance(max_depth, bool) or max_depth < 0):
-            raise ValueError("max_depth must be a non-negative integer or None")
-
-        def display(node: EnumValue) -> str:
-            return node.iri if show_iris else _local(node.iri)
-
-        lines = [display(self)]
-
-        def walk(node: EnumValue, prefix: str, depth: int) -> None:
-            children = node.children
-            if max_depth is not None and depth >= max_depth:
-                if children:
-                    lines.append(f"{prefix}└── …")
-                return
-            for index, child in enumerate(children):
-                last = index == len(children) - 1
-                branch = "└── " if last else "├── "
-                lines.append(f"{prefix}{branch}{display(child)}")
-                walk(child, prefix + ("    " if last else "│   "), depth + 1)
-
-        walk(self, "", 0)
-        return "\n".join(lines)
+        return render_tree(
+            self,
+            lambda node: node.children,
+            lambda node: node.iri if show_iris else _local(node.iri),
+            max_depth=max_depth,
+            show_ellipsis=True,
+        )
 
     def tree(
         self,
@@ -244,13 +231,6 @@ class EnumValue:
 
     def __repr__(self) -> str:
         return f"<enum {_local(self.iri)}>"
-
-
-def _local(iri: str) -> str:
-    for sep in ("#", "/"):
-        if sep in iri:
-            return iri.rsplit(sep, 1)[1]
-    return iri
 
 
 def _segment(iri: str) -> str:

@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from importlib import import_module
+from importlib.metadata import entry_points
 from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -163,18 +164,23 @@ def load_graph(
     return model
 
 
-#: Installed packages, domain configurations included, that a graph's
-#: ``owl:imports`` can select.
-_PACKAGES = (
-    "watr",
-    "watr.asm2d",
-    "watr.drinking_water",
-    "watr.seawater_ro",
-    "s223",
-    "s223.hvac",
-    "brick",
-    "qudt",
-)
+# Normalized ontology IRI (trailing '#'/'/' stripped) -> built-in module path.
+# Matching owl:imports against this table *before* importing lets
+# Model.from_graph() load only the 1-2 packages a graph actually uses instead
+# of eagerly importing all ~100k lines of generated Python on every call.
+# External packages compiled with `plumb gen` can opt into auto-discovery by
+# registering an entry point under group ``plumb.ontologies`` whose name is
+# the ontology IRI and whose target is ``pkg.module`` or ``pkg.module:REGISTRY``.
+_BUILTIN_ONTOLOGIES: dict[str, str] = {
+    "https://watermetadata.org/ontology/watr": "plumb.watr",
+    "https://watermetadata.org/plumb/asm2d": "plumb.watr.asm2d",
+    "https://watermetadata.org/plumb/drinking-water": "plumb.watr.drinking_water",
+    "https://watermetadata.org/plumb/seawater-ro": "plumb.watr.seawater_ro",
+    "http://data.ashrae.org/standard223/1.0/model/all": "plumb.s223",
+    "https://watermetadata.org/plumb/hvac": "plumb.s223.hvac",
+    "https://brickschema.org/schema/1.4/Brick": "plumb.brick",
+    "http://qudt.org/3.4.0/qudt-all": "plumb.qudt",
+}
 
 
 def _used_symbol_iris(
@@ -202,16 +208,34 @@ def _used_symbol_iris(
 
 
 def _discover_registries(graph: rdflib.Graph) -> tuple[Registry, ...]:
-    """Select installed packages from the model ontology's imports."""
+    """Select installed packages from the model ontology's ``owl:imports``.
+
+    Resolves ontology IRIs against lightweight metadata before importing any
+    generated package, then verifies ``owl:versionInfo`` when the graph pins
+    one. Any registry strictly subsumed by another selected registry (e.g.
+    ``s223`` when ``watr`` is also imported) is dropped so the extension wins.
+    """
     imports = {
         _ontology_key(str(dependency))
         for ontology in graph.subjects(RDF.type, OWL.Ontology)
         for dependency in graph.objects(ontology, OWL.imports)
     }
+    loaded: list[Registry] = []
+    seen_modules: set[str] = set()
+    for key, module_path in _BUILTIN_ONTOLOGIES.items():
+        if key in imports and module_path not in seen_modules:
+            seen_modules.add(module_path)
+            loaded.append(import_module(module_path)._REGISTRY)
+    for ep in entry_points(group="plumb.ontologies"):
+        if _ontology_key(ep.name) not in imports:
+            continue
+        target = ep.load()
+        registry = target if isinstance(target, Registry) else target._REGISTRY
+        if registry not in loaded:
+            loaded.append(registry)
+
     candidates: list[Registry] = []
-    for package in _PACKAGES:
-        module = import_module(f"plumb.{package}")
-        registry: Registry = module._REGISTRY
+    for registry in loaded:
         identity = registry.ontology
         ontology_iri = identity.iri or identity.source
         if ontology_iri is None or _ontology_key(ontology_iri) not in imports:

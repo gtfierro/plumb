@@ -22,7 +22,7 @@ import rdflib
 from rdflib import RDF
 from rdflib.namespace import SH
 
-from .terms import TermValue
+from .terms import TermValue, local_name
 
 if TYPE_CHECKING:
     from .entity import Entity
@@ -55,7 +55,7 @@ class Issue:
             if self.entity is not None
             else self.focus or "<model>"
         )
-        prop = f" [{_local(self.path)}]" if self.path else ""
+        prop = f" [{local_name(self.path)}]" if self.path else ""
         return f"{self.severity}: {where}{prop}: {self.message}"
 
     def _repr_pretty_(self, printer: Any, cycle: bool) -> None:
@@ -250,19 +250,9 @@ def _issues_from_report(
         if entity is None and focus_iri and fallback is not None:
             entity = fallback._by_iri.get(focus_iri)
         yield Issue(
-            severity=_local(str(severity)).lower() if severity else "violation",
+            severity=local_name(str(severity)).lower() if severity else "violation",
             message="; ".join(messages) or "constraint violated",
             entity=entity,
             focus=focus_iri,
             path=str(path) if path is not None else None,
         )
-
-
-def _local(iri: str | None) -> str:
-    """Local name of an IRI, for compact display."""
-    if iri is None:
-        return ""
-    for sep in ("#", "/"):
-        if sep in iri:
-            return iri.rsplit(sep, 1)[1]
-    return iri

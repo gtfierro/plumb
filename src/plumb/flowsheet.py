@@ -35,7 +35,7 @@ from .core.entity import Entity
 from .core.enums import EnumValue
 from .core.model import Model
 from .core.resolution import ResolvedModel
-from .core.terms import TermValue
+from .core.terms import TermValue, local_name as _local
 
 __all__ = ["Flowsheet", "flowsheet"]
 
@@ -164,10 +164,6 @@ def _many(entity: object, attribute: str) -> list[Any]:
 def _one(entity: object, attribute: str) -> Any:
     values = _many(entity, attribute)
     return values[0] if values else None
-
-
-def _local(iri: str) -> str:
-    return re.split(r"[#/]", iri)[-1]
 
 
 def _term_text(value: Any) -> str:

@@ -1,6 +1,62 @@
-"""Immutable references to named individuals in external RDF vocabularies."""
+"""Immutable vocabulary terms and small shared IRI/formatting utilities."""
 
 from __future__ import annotations
+
+from collections.abc import Callable, Sequence
+from typing import TypeVar
+
+_NodeT = TypeVar("_NodeT")
+
+
+def local_name(iri: str) -> str:
+    """Return the fragment or last path segment of an IRI.
+
+    Checks ``#`` before ``/`` so fragment identifiers containing slashes stay
+    intact, matching RDF/Turtle CURIE conventions.
+    """
+    for sep in ("#", "/"):
+        if sep in iri:
+            return iri.rsplit(sep, 1)[1]
+    return iri
+
+
+def render_tree(
+    root: _NodeT,
+    children_of: Callable[[_NodeT], Sequence[_NodeT]],
+    label_of: Callable[[_NodeT], str],
+    *,
+    max_depth: int | None = None,
+    show_ellipsis: bool = False,
+) -> str:
+    """Render a deterministic box-drawing hierarchy rooted at ``root``.
+
+    Shared by enum hierarchy display (``EnumValue.tree_text``) and class
+    taxonomy display (``Registry.tree``). Guards against cycles on the
+    active ancestor stack so DAG/multiple-inheritance graphs still display
+    a node under each parent without infinite recursion.
+    """
+    if max_depth is not None and (isinstance(max_depth, bool) or max_depth < 0):
+        raise ValueError("max_depth must be a non-negative integer or None")
+    lines = [label_of(root)]
+    active = {root}
+
+    def walk(node: _NodeT, prefix: str, depth: int) -> None:
+        children = children_of(node)
+        if max_depth is not None and depth >= max_depth:
+            if show_ellipsis and children:
+                lines.append(f"{prefix}└── …")
+            return
+        for index, child in enumerate(children):
+            last = index == len(children) - 1
+            branch = "└── " if last else "├── "
+            lines.append(f"{prefix}{branch}{label_of(child)}")
+            if child not in active:
+                active.add(child)
+                walk(child, prefix + ("    " if last else "│   "), depth + 1)
+                active.remove(child)
+
+    walk(root, "", 0)
+    return "\n".join(lines)
 
 
 class TermValue:
@@ -42,5 +98,4 @@ class TermValue:
         object.__setattr__(self, name, value)
 
     def __repr__(self) -> str:
-        local = self.iri.rsplit("/", 1)[-1].rsplit("#", 1)[-1]
-        return f"<term {local}>"
+        return f"<term {local_name(self.iri)}>"
