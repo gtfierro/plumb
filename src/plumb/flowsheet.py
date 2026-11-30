@@ -23,7 +23,7 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from html import escape
 from numbers import Number
@@ -133,10 +133,10 @@ def flowsheet(
     stream properties, ``instruments`` adds sensors and actuators, and
     ``direction`` is the Graphviz rank direction (``"LR"`` or ``"TB"``).
     """
-    entities = list(model.resolve() if isinstance(model, Model) else model)
+    snapshot = model.resolve() if isinstance(model, Model) else model
     return Flowsheet(
         _Builder(
-            entities,
+            snapshot._model,
             properties=properties,
             instruments=instruments,
         ).dot(title=title, legend=legend, direction=direction)
@@ -262,37 +262,32 @@ class _Cluster:
 class _Builder:
     def __init__(
         self,
-        entities: Iterable[Entity],
+        model: Model,
         *,
         properties: bool,
         instruments: bool,
     ) -> None:
-        self.entities = list(entities)
+        from .topology223 import _topology
+
+        self.topology = _topology(model)
         self.show_properties = properties
         self.show_instruments = instruments
         self.ids: dict[int, str] = {}
-        self.owner: dict[int, Entity] = {}
-        self.point_connection: dict[int, Entity] = {}
         self.junctions: dict[int, str] = {}
         self.media: dict[str, str] = {}
         self.edges: list[str] = []
 
         self.equipment = [
             entity
-            for entity in self.entities
+            for entity in model
             if _is(entity, terms.CONNECTABLE)
             and not (_is(entity, terms.SENSOR) or _is(entity, terms.ACTUATOR))
         ]
-        self.sensors = [e for e in self.entities if _is(e, terms.SENSOR)]
-        self.actuators = [e for e in self.entities if _is(e, terms.ACTUATOR)]
-        self.connections = [e for e in self.entities if _is(e, terms.CONNECTION)]
-        self.systems = [e for e in self.entities if _is(e, terms.SYSTEM)]
-        for equipment in self.equipment:
-            for point in _many(equipment, "has_connection_point"):
-                self.owner[id(point)] = equipment
-        for connection in self.connections:
-            for point in _many(connection, "connects_at"):
-                self.point_connection[id(point)] = connection
+        self.drawn_equipment = set(self.equipment)
+        self.sensors = [e for e in model if _is(e, terms.SENSOR)]
+        self.actuators = [e for e in model if _is(e, terms.ACTUATOR)]
+        self.connections = [e for e in model if _is(e, terms.CONNECTION)]
+        self.systems = [e for e in model if _is(e, terms.SYSTEM)]
         # Properties a sensor observes or an actuator commands are shown on
         # the instrument, not repeated in the box or stream label.
         self.instrumented: set[int] = set()
@@ -470,16 +465,21 @@ class _Builder:
             ' BGCOLOR="#ffffffcc">' + "".join(rows) + "</TABLE>>"
         )
 
+    def point_owner(self, point: Entity) -> Entity | None:
+        owner = self.topology.owner.get(point)
+        return owner if owner in self.drawn_equipment else None
+
     def endpoint(self, point: Entity) -> str | None:
-        owner = self.owner.get(id(point))
+        owner = self.point_owner(point)
         return self.node_id(owner) if owner is not None else None
 
     def stream_edges(self, connection: Entity) -> None:
-        points = _many(connection, "connects_at")
-        sources = [p for p in points if _is(p, terms.OUTLET_CONNECTION_POINT)]
-        targets = [p for p in points if _is(p, terms.INLET_CONNECTION_POINT)]
-        others = [p for p in points if p not in sources and p not in targets]
-        # Bidirectional point order determines drawing orientation only.
+        points = self.topology.on_connection.get(connection, ())
+        directions = self.topology.direction
+        sources = [p for p in points if directions.get(p) == "out"]
+        targets = [p for p in points if directions.get(p) == "in"]
+        others = [p for p in points if directions.get(p) not in {"in", "out"}]
+        # Use model order to orient bidirectional streams without an outlet.
         if not sources and others:
             sources.append(others.pop(0))
         targets.extend(others)
@@ -535,13 +535,12 @@ class _Builder:
             return None
         if _is(location, terms.CONNECTION):
             return self.junction(location)
-        if _is(location, terms.CONNECTION_POINT):
-            connection = self.point_connection.get(id(location))
-            if connection is not None:
-                return self.junction(connection)
-            owner = self.owner.get(id(location))
-            return self.node_id(owner) if owner is not None else None
-        if id(location) in {id(e) for e in self.equipment}:
+        if location in self.topology.direction:
+            connections = self.topology.connections.get(location)
+            if connections:
+                return self.junction(connections[-1])
+            return self.endpoint(location)
+        if location in self.drawn_equipment:
             return self.node_id(location)
         return None
 
@@ -601,7 +600,7 @@ class _Builder:
             )
         for actuator in self.actuators:
             for target in _many(actuator, "actuates"):
-                if id(target) not in {id(e) for e in self.equipment}:
+                if target not in self.drawn_equipment:
                     continue
                 anchor = self.node_id(target)
                 node = self.node_id(actuator)
@@ -653,17 +652,12 @@ class _Builder:
             junction = self.junctions.get(id(connection))
             if junction is None:
                 continue
-            owners = {
-                id(home(self.owner[id(p)]))
-                for p in _many(connection, "connects_at")
-                if id(p) in self.owner
-            }
             clusters = [
-                home(self.owner[id(p)])
-                for p in _many(connection, "connects_at")
-                if id(p) in self.owner
+                home(owner)
+                for point in self.topology.on_connection.get(connection, ())
+                if (owner := self.point_owner(point)) is not None
             ]
-            cluster = clusters[0] if len(owners) == 1 else root
+            cluster = clusters[0] if len({id(c) for c in clusters}) == 1 else root
             junction_home[junction] = cluster
             cluster.lines.append(
                 f"{junction} "
@@ -713,16 +707,16 @@ class _Builder:
 
     def terminals(self, root: _Cluster) -> None:
         """Add feed and product terminals for unconnected boundary points."""
-        seen: set[int] = set()
+        seen: set[Entity] = set()
         for system in self.systems:
-            for point in _many(system, "has_boundary_connection_point"):
-                if id(point) in seen or id(point) in self.point_connection:
+            for point in self.topology.boundary.get(system, ()):
+                if point in seen or point in self.topology.connections:
                     continue
-                seen.add(id(point))
-                owner = self.owner.get(id(point))
+                seen.add(point)
+                owner = self.point_owner(point)
                 if owner is None:
                     continue
-                inbound = not _is(point, terms.OUTLET_CONNECTION_POINT)
+                inbound = self.topology.direction.get(point) != "out"
                 root.lines.append(self.terminal_node(point))
                 medium = _one(point, "has_medium") or _one(point, "medium")
                 color = _medium_color(medium)

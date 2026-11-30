@@ -106,6 +106,10 @@ def _build_topology(model: Model) -> _Topology:
     return topology
 
 
+def _topology(model: Model) -> _Topology:
+    return _index(model, "topology", _build_topology)
+
+
 def walk(
     start: Entity,
     direction: Direction = "downstream",
@@ -127,7 +131,7 @@ def walk(
             "resolved snapshot instead: model.resolve()[name].walk(...)"
         )
     return _Walk(
-        _index(model, "topology", _build_topology),
+        _topology(model),
         direction,
         through,
         descend=descend,

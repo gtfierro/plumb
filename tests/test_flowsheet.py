@@ -4,8 +4,9 @@ import re
 import shutil
 
 import pytest
+from rdflib import URIRef
 
-from plumb import Flowsheet, Model, connect, flowsheet
+from plumb import Flowsheet, Model, connect, flowsheet, s223, terms223
 from plumb.qudt import quantity_kinds, units
 from plumb.watr import LevelSensor, Pump, Tank, enums
 from plumb.watr.drinking_water import (
@@ -59,6 +60,72 @@ def test_streams_are_lines_between_equipment(plant):
     assert "<B>settled</B>" not in source
     assert "#8c564b" in source  # sludge line colour
     assert "#1f77b4" in source  # water line colour
+
+
+@pytest.mark.parametrize(
+    "removed",
+    [
+        (terms223.HAS_CONNECTION_POINT, terms223.CONNECTS_AT),
+        (terms223.IS_CONNECTION_POINT_OF, terms223.CONNECTS_THROUGH),
+    ],
+    ids=["point-assertions", "equipment-and-connection-assertions"],
+)
+def test_loaded_stream_uses_either_side_of_inverse_predicates(removed):
+    with Model("urn:example:inverse-flowsheet#") as model:
+        damper, fan = s223.Damper("damper"), s223.Fan("fan")
+        connect(damper, fan, name="supply")
+    graph = model.resolve().graph()
+    for predicate in removed:
+        graph.remove((None, URIRef(predicate.iri), None))
+    snapshot = Model.from_graph(graph).resolve()
+
+    assert snapshot["damper"].find_all_next() == [snapshot["fan"]]
+    source = flowsheet(snapshot).source
+    nodes = {}
+    for name in ("damper", "fan"):
+        node = re.search(rf"^  (n\d+) .*>{name}</FONT>", source, re.MULTILINE)
+        assert node is not None
+        nodes[name] = node[1]
+    edge = f"  {nodes['damper']} -> {nodes['fan']} "
+    assert any(
+        line.startswith(edge) and 'tooltip="supply (' in line
+        for line in source.splitlines()
+    )
+
+
+def test_loaded_branch_keeps_point_instrument_and_unconnected_boundary():
+    air = s223.enums.values.Fluid_Air
+    with Model("urn:example:branch-flowsheet#") as model:
+        damper = s223.Equipment("damper")
+        fan = s223.Equipment("fan")
+        other = s223.Equipment("other")
+        outlet = s223.OutletConnectionPoint("outlet", owner=damper, medium=air)
+        inlet = s223.InletConnectionPoint("inlet", owner=fan, medium=air)
+        branch_inlet = s223.InletConnectionPoint(
+            "branch-inlet", owner=other, medium=air
+        )
+        feed = s223.InletConnectionPoint("feed", owner=damper, medium=air)
+        duct = s223.Duct(
+            "branch", connects_at=[outlet, inlet, branch_inlet], medium=air
+        )
+        duct.sensor(
+            "temperature", kind=quantity_kinds.Temperature, unit=units.DEG_C
+        ).has_observation_location = outlet
+        s223.System(
+            "air-system",
+            has_member=[damper, fan, other],
+            has_boundary_connection_point=[feed, inlet],
+        )
+    graph = model.resolve().graph()
+    for predicate in (terms223.HAS_CONNECTION_POINT, terms223.CONNECTS_AT):
+        graph.remove((None, URIRef(predicate.iri), None))
+
+    source = flowsheet(Model.from_graph(graph)).source
+
+    assert source.count('tooltip="branch (Air)"') == 3
+    assert re.search(r'^    j0 \[shape="point"', source, re.MULTILINE)
+    assert "j0 -> " in source and "{rank=same; j0;" in source
+    assert source.count('shape="cds"') == 1 and "<B>feed</B>" in source
 
 
 def test_unit_operations_list_processes_and_objectives(plant):
