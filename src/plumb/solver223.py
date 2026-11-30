@@ -283,256 +283,452 @@ def _solve_component(
     *,
     standalone: set[Entity] | None = None,
 ) -> _ComponentResult:
-    entities = {_owner(endpoint) for h in handles for endpoint in (h.source, h.target)}
-    entities.update(standalone or ())
-    enum_values = _relevant_media(entities, handles)
-    registry = Registry.for_entities(entities, values=enum_values)
-    enum_ids = {value.iri: index for index, value in enumerate(enum_values)}
-    by_id = {index: value for index, value in enumerate(enum_values)}
-    solver = z3.Solver()
-    points: list[_Point] = []
-    labels: dict[str, str] = {}
+    return _ComponentSolver(handles, standalone=standalone).solve()
 
-    def tracked(expr: z3.BoolRef, label: str, message: str) -> None:
-        token = z3.Bool(f"track_{len(labels)}")
-        labels[token.decl().name()] = f"{label}: {message}"
-        solver.assert_and_track(expr, token)
 
-    incident: dict[Entity, dict[str, int]] = {
-        entity: {
-            "in": sum(_owner(h.target) is entity for h in handles),
-            "out": sum(_owner(h.source) is entity for h in handles),
+class _ComponentSolver:
+    """Finite-domain Z3 encoder and optimizer for one connected component.
+
+    Each component solves independently in four stages:
+    1. Allocate candidate points per equipment and encode SHACL port/layout
+       shapes plus medium domains.
+    2. Link ``paired_with`` and ``maps_to`` point relationships.
+    3. Encode connection-handle endpoint choices, single-use occupancy, and
+       attached-property ``ofMedium`` compatibility.
+    4. Minimize active points, then medium-affinity mismatches, then block the
+       observable outcome tuple to verify uniqueness modulo interchangeable
+       points.
+    """
+
+    def __init__(
+        self,
+        handles: list[ConnectionHandle],
+        *,
+        standalone: set[Entity] | None = None,
+    ) -> None:
+        self.handles = handles
+        self.entities: set[Entity] = {
+            _owner(endpoint) for h in handles for endpoint in (h.source, h.target)
         }
-        for entity in entities
-    }
-    # A container's shapes describe its own points, not the parts' points
-    # mapped onto it: an AHU lists only air points, yet its chilled-water
-    # inlet stands for a coil's. The part decides a mapped point's medium.
-    mapped_targets = {
-        _mapped(source)
-        for entity in entities
-        for source in _point_sources(entity)
-        if _mapped(source) is not None
-    }
-    for entity in sorted(entities, key=lambda item: item.name):
-        entity_points = _make_points(entity, incident[entity], enum_values)
-        points.extend(entity_points)
-        authored_groups: dict[PortHandle, list[z3.BoolRef]] = {}
-        for point in entity_points:
-            if point.authored is not None and isinstance(point.active, z3.BoolRef):
-                authored_groups.setdefault(point.authored, []).append(point.active)
-        for authored, alternatives in authored_groups.items():
-            if len(alternatives) > 1:
-                solver.add(
-                    z3.PbEq([(alternative, 1) for alternative in alternatives], 1)
-                )
-        for point in entity_points:
-            solver.add(point.medium >= 0, point.medium < len(enum_values))
-            if point.existing is not None:
-                solver.add(point.active)
-            stated = _stated_medium(point)
-            if stated is not None:
-                # An explicit medium overrides the class's medium domain: a
-                # Fan's shapes mention only air, but a declared power inlet
-                # may carry electricity.
-                if stated.iri in enum_ids:
-                    tracked(
-                        point.medium == enum_ids[stated.iri],
-                        point.name,
-                        ("explicit medium " if point.authored else "medium ")
-                        + _local(stated.iri),
-                    )
-                continue
-            if (point.authored or point.existing) in mapped_targets:
-                continue
-            roots = _point_roots(point)
-            if roots:
-                tracked(
-                    z3.Implies(
-                        point.active,
-                        _medium_in_roots(point.medium, roots, enum_values, enum_ids),
-                    ),
-                    point.name,
-                    f"{point.cls.__name__} medium must be one of "
-                    + ", ".join(sorted(_local(root) for root in roots)),
-                )
-        for slot_index, slot in enumerate(_all_slots(type(entity))):
-            tracked(
-                _slot_expr(entity_points, slot, enum_values, enum_ids),
-                entity.name,
-                f"required connection-point slot {slot_index}",
-            )
-        maximum_ports = type(entity)._shape_max_ports
-        if maximum_ports is not None:
-            tracked(
-                z3.Sum([z3.If(point.active, 1, 0) for point in entity_points])
-                <= maximum_ports,
-                entity.name,
-                "shape maximum connection-point count",
-            )
-        for constraint_index, constraint in enumerate(_all_constraints(type(entity))):
-            if _contains_opaque(constraint):
-                # Unknown branches change or/xone meaning; validate the whole
-                # expression with SHACL instead of asserting a partial tree.
-                continue
-            tracked(
-                _constraint_expr(entity_points, constraint, enum_values, enum_ids),
-                entity.name,
-                f"boolean connection layout {constraint_index}",
-            )
+        self.entities.update(standalone or ())
+        self.media = _relevant_media(self.entities, handles)
+        self.registry = Registry.for_entities(self.entities, values=self.media)
+        self.enum_ids = {value.iri: index for index, value in enumerate(self.media)}
+        self.by_id = {index: value for index, value in enumerate(self.media)}
+        self.solver = z3.Solver()
+        self.points: list[_Point] = []
+        self.labels: dict[str, str] = {}
+        self.point_selections: dict[tuple[int, int], z3.BoolRef] = {}
+        self.intent_mediums: dict[int, z3.ArithRef] = {}
+        # Cache SHACL slot expansion per equipment class for the duration of
+        # this solve so medium-domain and affinity loops avoid repeating it.
+        self._slots_by_cls: dict[type[Entity], list[CPSlot]] = {}
 
-    by_authored = {
-        point.authored: point for point in points if point.authored is not None
-    }
-    by_existing = {
-        point.existing: point for point in points if point.existing is not None
-    }
-    for point in points:
-        paired = None
-        if point.authored is not None:
-            paired = point.authored.paired_with
-            other = by_authored.get(paired)
-        elif point.existing is not None:
-            paired = getattr(point.existing, "paired_with", None)
-            other = by_existing.get(paired)
-        else:
-            other = None
-        if paired is not None and other is not None:
-            solver.add(point.medium == other.medium)
-    # A port and the container's point it maps to carry the same medium and
-    # face the same way: an inlet stands for the container's inlet.
-    alternatives: dict[Entity | PortHandle, list[_Point]] = {}
-    for point in points:
-        key = point.authored if point.authored is not None else point.existing
-        if key is not None:
-            alternatives.setdefault(key, []).append(point)
-    for source, sides in alternatives.items():
-        targets = alternatives.get(_mapped(source))
-        if not targets:
-            continue
-        tracked(
-            sides[0].medium == targets[0].medium,
-            sides[0].name,
-            f"maps to {targets[0].name}, so they carry the same medium",
-        )
-        for side in sides:
-            for target in targets:
-                if _direction_of(side.cls) != _direction_of(target.cls):
-                    tracked(
-                        z3.Not(z3.And(side.active, target.active)),
-                        side.name,
-                        f"maps to {target.name}, so they face the same way",
-                    )
+    def tracked(self, expr: z3.BoolRef, label: str, message: str) -> None:
+        token = z3.Bool(f"track_{len(self.labels)}")
+        self.labels[token.decl().name()] = f"{label}: {message}"
+        self.solver.assert_and_track(expr, token)
 
-    point_index_by_obj = {point: idx for idx, point in enumerate(points)}
-    point_selections: dict[tuple[int, int], z3.BoolRef] = {}
-    uses_by_point: dict[int, list[z3.BoolRef]] = {}
-    intent_mediums: dict[int, z3.ArithRef] = {}
-    for handle in handles:
-        intent_medium = z3.Int(f"intent_{handle.identifier}_medium")
-        intent_mediums[handle.identifier] = intent_medium
-        solver.add(intent_medium >= 0, intent_medium < len(enum_values))
-        if handle.medium is not None:
-            tracked(
-                intent_medium == enum_ids[handle.medium.iri],
-                handle.name,
-                f"explicit medium {_local(handle.medium.iri)}",
-            )
-        source_candidates = _eligible(points, handle.source, "out")
-        target_candidates = _eligible(points, handle.target, "in")
-        for side, candidates in (
-            ("source", source_candidates),
-            ("target", target_candidates),
-        ):
-            choices: list[z3.BoolRef] = []
-            for point in candidates:
-                idx = point_index_by_obj[point]
-                key = (handle.identifier, idx)
-                selected = z3.Bool(f"intent_{handle.identifier}_{side}_{len(choices)}")
-                point_selections[key] = selected
-                uses_by_point.setdefault(idx, []).append(selected)
-                choices.append(selected)
-                solver.add(z3.Implies(selected, point.active))
-                solver.add(z3.Implies(selected, point.medium == intent_medium))
-            tracked(
-                z3.PbEq([(choice, 1) for choice in choices], 1)
-                if choices
-                else z3.BoolVal(False),
-                handle.name,
-                f"exactly one {side} connection point",
-            )
+    def _entity_slots(self, cls: type[Entity]) -> list[CPSlot]:
+        slots = self._slots_by_cls.get(cls)
+        if slots is None:
+            slots = self._slots_by_cls[cls] = _all_slots(cls) + _constraint_slots(cls)
+        return slots
 
-    for index, point in enumerate(points):
-        uses = uses_by_point.get(index)
-        bound = (
-            point.existing is not None
-            and getattr(point.existing, "connection") is not None
-        )
-        if uses:
-            solver.add(z3.PbLe([(use, 1) for use in uses], 0 if bound else 1))
+    def _roots_for(self, point: _Point) -> set[str]:
+        registry = point.owner.meta.registry
+        return {
+            root
+            for slot in self._entity_slots(type(point.owner))
+            if point.cls.meta.is_a(registry.resolve(slot.cp_class))
+            for root in _slot_roots(slot)
+        }
 
-    for host, variable, active, properties in _property_hosts(
-        points, handles, intent_mediums
-    ):
-        for prop in properties:
-            stated = _of_medium(prop)
-            if stated is None:
-                continue
-            compatible = [
-                enum_ids[value.iri]
-                for value in enum_values
-                if value.compatible_with(stated)
+    def _medium_in_roots(
+        self, variable: z3.ArithRef, roots: Iterable[str]
+    ) -> z3.BoolRef:
+        roots = tuple(roots)
+        if not roots:
+            return z3.BoolVal(True)
+        return z3.Or(
+            [
+                variable == self.enum_ids[value.iri]
+                for value in _matching_media(roots, self.media)
             ]
-            tracked(
-                z3.Implies(active, z3.Or([variable == item for item in compatible])),
-                prop.name,
-                f"ofMedium {_local(stated.iri)} must be compatible with the "
-                f"medium of {host}",
+        )
+
+    def _slot_expr(self, points: list[_Point], slot: CPSlot) -> z3.BoolRef:
+        slot_cls = points[0].owner.meta.registry.resolve(slot.cp_class)
+        matching = [
+            z3.And(
+                point.active,
+                self._medium_in_roots(point.medium, _slot_roots(slot)),
+            )
+            for point in points
+            if point.cls.meta.is_a(slot_cls)
+            and (
+                slot.label is None
+                or point.authored is not None
+                and point.authored.label == slot.label
+                or point.existing is not None
+                and point.existing.label == slot.label
+            )
+        ]
+        count = (
+            z3.Sum([z3.If(item, 1, 0) for item in matching])
+            if matching
+            else z3.IntVal(0)
+        )
+        terms_list = [count >= slot.min_count]
+        if slot.max_count is not None:
+            terms_list.append(count <= slot.max_count)
+        return z3.And(terms_list)
+
+    def _constraint_expr(
+        self, points: list[_Point], constraint: CPConstraint
+    ) -> z3.BoolRef:
+        if constraint.operator == "slot":
+            assert constraint.slot is not None
+            return self._slot_expr(points, constraint.slot)
+        children = [
+            self._constraint_expr(points, child) for child in constraint.children
+        ]
+        if constraint.operator == "and":
+            return z3.And(children)
+        if constraint.operator == "or":
+            return z3.Or(children)
+        if constraint.operator == "xone":
+            return z3.PbEq([(child, 1) for child in children], 1)
+        raise ValueError("validation-only connection constraints cannot be solved")
+
+    def solve(self) -> _ComponentResult:
+        self._add_entity_constraints()
+        self._add_point_relations()
+        self._add_connection_intents()
+
+        if self.solver.check() == z3.unsat:
+            core = tuple(str(item) for item in self.solver.unsat_core())
+            messages = tuple(self.labels.get(item, item) for item in core)
+            return _ComponentResult(
+                ResolutionReport(
+                    "unsatisfiable",
+                    (
+                        ResolutionIssue(
+                            "connection constraints are inconsistent", messages
+                        ),
+                    ),
+                ),
+                None,
             )
 
-    if solver.check() == z3.unsat:
-        core = tuple(str(item) for item in solver.unsat_core())
-        messages = tuple(labels.get(item, item) for item in core)
+        # Lexicographic minimization: prefer fewer materialized points first,
+        # then fewer medium switches on equipment whose ports share domains.
+        # Both optima are locked as hard equalities before the uniqueness probe
+        # so the solver compares only equally preferred assignments.
+        self._minimize_active()
+        self._minimize_expression(self._medium_affinity_penalty())
+        assert self.solver.check() == z3.sat
+        assignment = self.solver.model()
+        ambiguity = self._check_uniqueness(assignment)
+        if ambiguity is not None:
+            return ambiguity
         return _ComponentResult(
-            ResolutionReport(
-                "unsatisfiable",
-                (ResolutionIssue("connection constraints are inconsistent", messages),),
-            ),
-            None,
+            ResolutionReport("complete"), self._extract_plan(assignment)
         )
 
-    # Minimize point count before affinity. Lock both optima so the uniqueness
-    # check compares only equally preferred solutions.
-    _minimize_active(solver, points)
-    _minimize_expression(
-        solver,
-        _medium_affinity_penalty(entities, points, enum_values, enum_ids),
-    )
-    assert solver.check() == z3.sat
-    assignment = solver.model()
-    observables = _observable_expressions(
-        entities, points, handles, point_selections, intent_mediums
-    )
-    values = [assignment.eval(expr, model_completion=True) for expr in observables]
-    # Block this observable result and search for an equally preferred alternative.
-    # Ignore differences in inactive candidates or interchangeable point identities.
-    solver.push()
-    solver.add(z3.Or([expr != value for expr, value in zip(observables, values)]))
-    ambiguous = solver.check() == z3.sat
-    differences: tuple[str, ...] = ()
-    if ambiguous:
-        alternate = solver.model()
-        differences = tuple(
-            f"{expr}={value}/{alternate.eval(expr, model_completion=True)}"
-            for expr, value in zip(observables, values)
-            if not z3.is_true(
-                z3.simplify(value == alternate.eval(expr, model_completion=True))
+    def _add_entity_constraints(self) -> None:
+        incident: dict[Entity, dict[str, int]] = {
+            entity: {
+                "in": sum(_owner(h.target) is entity for h in self.handles),
+                "out": sum(_owner(h.source) is entity for h in self.handles),
+            }
+            for entity in self.entities
+        }
+        # A container's shapes describe its own points, not the parts' points
+        # mapped onto it: an AHU lists only air points, yet its chilled-water
+        # inlet stands for a coil's. The part decides a mapped point's medium.
+        mapped_targets = {
+            _mapped(source)
+            for entity in self.entities
+            for source in _point_sources(entity)
+            if _mapped(source) is not None
+        }
+        for entity in sorted(self.entities, key=lambda item: item.name):
+            entity_points = _make_points(
+                entity, incident[entity], self._entity_slots(type(entity))
             )
+            self.points.extend(entity_points)
+            authored_groups: dict[PortHandle, list[z3.BoolRef]] = {}
+            for point in entity_points:
+                if point.authored is not None and isinstance(point.active, z3.BoolRef):
+                    authored_groups.setdefault(point.authored, []).append(point.active)
+            for alternatives in authored_groups.values():
+                if len(alternatives) > 1:
+                    self.solver.add(z3.PbEq([(alt, 1) for alt in alternatives], 1))
+            for point in entity_points:
+                self.solver.add(point.medium >= 0, point.medium < len(self.media))
+                if point.existing is not None:
+                    self.solver.add(point.active)
+                stated = _stated_medium(point)
+                if stated is not None:
+                    # An explicit medium overrides the class's medium domain:
+                    # a Fan's shapes mention only air, but a declared power
+                    # inlet may carry electricity.
+                    if stated.iri in self.enum_ids:
+                        self.tracked(
+                            point.medium == self.enum_ids[stated.iri],
+                            point.name,
+                            ("explicit medium " if point.authored else "medium ")
+                            + _local(stated.iri),
+                        )
+                    continue
+                if (point.authored or point.existing) in mapped_targets:
+                    continue
+                roots = self._roots_for(point)
+                if roots:
+                    self.tracked(
+                        z3.Implies(
+                            point.active, self._medium_in_roots(point.medium, roots)
+                        ),
+                        point.name,
+                        f"{point.cls.__name__} medium must be one of "
+                        + ", ".join(sorted(_local(root) for root in roots)),
+                    )
+            for slot_index, slot in enumerate(_all_slots(type(entity))):
+                self.tracked(
+                    self._slot_expr(entity_points, slot),
+                    entity.name,
+                    f"required connection-point slot {slot_index}",
+                )
+            maximum_ports = type(entity)._shape_max_ports
+            if maximum_ports is not None:
+                self.tracked(
+                    z3.Sum([z3.If(point.active, 1, 0) for point in entity_points])
+                    <= maximum_ports,
+                    entity.name,
+                    "shape maximum connection-point count",
+                )
+            for constraint_index, constraint in enumerate(
+                _all_constraints(type(entity))
+            ):
+                if _contains_opaque(constraint):
+                    # Unknown branches change or/xone meaning; validate the
+                    # whole expression with SHACL instead of asserting a
+                    # partial tree.
+                    continue
+                self.tracked(
+                    self._constraint_expr(entity_points, constraint),
+                    entity.name,
+                    f"boolean connection layout {constraint_index}",
+                )
+
+    def _add_point_relations(self) -> None:
+        by_authored = {
+            point.authored: point for point in self.points if point.authored is not None
+        }
+        by_existing = {
+            point.existing: point for point in self.points if point.existing is not None
+        }
+        for point in self.points:
+            if point.authored is not None:
+                paired = point.authored.paired_with
+                other = by_authored.get(paired)
+            elif point.existing is not None:
+                paired = getattr(point.existing, "paired_with", None)
+                other = by_existing.get(paired)
+            else:
+                paired, other = None, None
+            if paired is not None and other is not None:
+                self.solver.add(point.medium == other.medium)
+        # A port and the container's point it maps to carry the same medium and
+        # face the same way: an inlet stands for the container's inlet.
+        alternatives: dict[Entity | PortHandle, list[_Point]] = {}
+        for point in self.points:
+            key = point.authored if point.authored is not None else point.existing
+            if key is not None:
+                alternatives.setdefault(key, []).append(point)
+        for source, sides in alternatives.items():
+            targets = alternatives.get(_mapped(source))
+            if not targets:
+                continue
+            self.tracked(
+                sides[0].medium == targets[0].medium,
+                sides[0].name,
+                f"maps to {targets[0].name}, so they carry the same medium",
+            )
+            for side in sides:
+                for target in targets:
+                    if _direction_of(side.cls) != _direction_of(target.cls):
+                        self.tracked(
+                            z3.Not(z3.And(side.active, target.active)),
+                            side.name,
+                            f"maps to {target.name}, so they face the same way",
+                        )
+
+    def _add_connection_intents(self) -> None:
+        point_index_by_obj = {point: idx for idx, point in enumerate(self.points)}
+        uses_by_point: dict[int, list[z3.BoolRef]] = {}
+        for handle in self.handles:
+            intent_medium = z3.Int(f"intent_{handle.identifier}_medium")
+            self.intent_mediums[handle.identifier] = intent_medium
+            self.solver.add(intent_medium >= 0, intent_medium < len(self.media))
+            if handle.medium is not None:
+                self.tracked(
+                    intent_medium == self.enum_ids[handle.medium.iri],
+                    handle.name,
+                    f"explicit medium {_local(handle.medium.iri)}",
+                )
+            for side, endpoint, direction in (
+                ("source", handle.source, "out"),
+                ("target", handle.target, "in"),
+            ):
+                candidates = _eligible(self.points, endpoint, direction)
+                choices: list[z3.BoolRef] = []
+                for point in candidates:
+                    idx = point_index_by_obj[point]
+                    selected = z3.Bool(
+                        f"intent_{handle.identifier}_{side}_{len(choices)}"
+                    )
+                    self.point_selections[(handle.identifier, idx)] = selected
+                    uses_by_point.setdefault(idx, []).append(selected)
+                    choices.append(selected)
+                    self.solver.add(z3.Implies(selected, point.active))
+                    self.solver.add(z3.Implies(selected, point.medium == intent_medium))
+                self.tracked(
+                    z3.PbEq([(choice, 1) for choice in choices], 1)
+                    if choices
+                    else z3.BoolVal(False),
+                    handle.name,
+                    f"exactly one {side} connection point",
+                )
+
+        for index, point in enumerate(self.points):
+            uses = uses_by_point.get(index)
+            bound = (
+                point.existing is not None
+                and getattr(point.existing, "connection") is not None
+            )
+            if uses:
+                self.solver.add(z3.PbLe([(use, 1) for use in uses], 0 if bound else 1))
+
+        for host, variable, active, properties in _property_hosts(
+            self.points, self.handles, self.intent_mediums
+        ):
+            for prop in properties:
+                stated = _of_medium(prop)
+                if stated is None:
+                    continue
+                compatible = [
+                    self.enum_ids[value.iri]
+                    for value in self.media
+                    if value.compatible_with(stated)
+                ]
+                self.tracked(
+                    z3.Implies(
+                        active, z3.Or([variable == item for item in compatible])
+                    ),
+                    prop.name,
+                    f"ofMedium {_local(stated.iri)} must be compatible with the "
+                    f"medium of {host}",
+                )
+
+    def _possible_medium_ids(self, point: _Point) -> set[int]:
+        stated = _stated_medium(point)
+        if stated is not None and stated.iri in self.enum_ids:
+            return {self.enum_ids[stated.iri]}
+        return {
+            self.enum_ids[value.iri]
+            for value in _matching_media(self._roots_for(point), self.media)
+        }
+
+    def _medium_affinity_penalty(self) -> z3.ArithRef:
+        """Penalty for differing media on ports with overlapping permissions.
+
+        This is a preference, not a physical preservation rule. Hard
+        constraints come from SHACL domains and endpoints; the objective ranks
+        otherwise-valid assignments by medium coherence per piece of equipment.
+        """
+        # Precompute allowed medium sets once per point instead of inside the
+        # O(k^2) pairwise loop.
+        allowed = {point: self._possible_medium_ids(point) for point in self.points}
+        penalties: list[z3.ArithRef] = []
+        for entity in self.entities:
+            owned = [point for point in self.points if point.owner is entity]
+            for index, left in enumerate(owned):
+                left_media = allowed[left]
+                for right in owned[index + 1 :]:
+                    if not (left_media & allowed[right]):
+                        continue
+                    penalties.append(
+                        z3.If(
+                            z3.And(
+                                left.active, right.active, left.medium != right.medium
+                            ),
+                            1,
+                            0,
+                        )
+                    )
+        return z3.Sum(penalties) if penalties else z3.IntVal(0)
+
+    def _minimize_active(self) -> None:
+        candidates = [point.active for point in self.points if point.existing is None]
+        if candidates:
+            self._minimize_expression(
+                z3.Sum([z3.If(active, 1, 0) for active in candidates])
+            )
+
+    def _minimize_expression(self, expression: z3.ArithRef) -> None:
+        """Constrain an integer objective to its minimum using the core solver.
+
+        Probes strictly tighter bounds under push/pop and commits the optimum
+        as an equality so subsequent optimization and uniqueness queries keep it.
+        """
+        while self.solver.check() == z3.sat:
+            evaluated = z3.simplify(
+                self.solver.model().eval(expression, model_completion=True)
+            )
+            value = evaluated.as_long()
+            self.solver.push()
+            self.solver.add(expression < value)
+            if self.solver.check() == z3.unsat:
+                self.solver.pop()
+                self.solver.add(expression == value)
+                return
+            self.solver.pop()
+            self.solver.add(expression < value)
+
+    def _check_uniqueness(self, assignment: z3.ModelRef) -> _ComponentResult | None:
+        observables = _observable_expressions(
+            self.entities,
+            self.points,
+            self.handles,
+            self.point_selections,
+            self.intent_mediums,
         )
-    solver.pop()
-    if ambiguous:
-        names = ", ".join(handle.name for handle in handles) or ", ".join(
-            sorted(entity.name for entity in entities)
+        values = [assignment.eval(expr, model_completion=True) for expr in observables]
+        # Block this observable tuple and search for an equally preferred
+        # alternative; differences in inactive candidates or interchangeable
+        # point identities are intentionally excluded from observables.
+        self.solver.push()
+        self.solver.add(
+            z3.Or([expr != value for expr, value in zip(observables, values)])
+        )
+        ambiguous = self.solver.check() == z3.sat
+        differences: tuple[str, ...] = ()
+        if ambiguous:
+            alternate = self.solver.model()
+            differences = tuple(
+                f"{expr}={value}/{alternate.eval(expr, model_completion=True)}"
+                for expr, value in zip(observables, values)
+                if not z3.is_true(
+                    z3.simplify(value == alternate.eval(expr, model_completion=True))
+                )
+            )
+        self.solver.pop()
+        if not ambiguous:
+            return None
+        names = ", ".join(handle.name for handle in self.handles) or ", ".join(
+            sorted(entity.name for entity in self.entities)
         )
         return _ComponentResult(
             ResolutionReport(
@@ -548,18 +744,64 @@ def _solve_component(
             ),
             None,
         )
-    return _ComponentResult(
-        ResolutionReport("complete"),
-        _extract_plan(
-            handles,
-            points,
-            point_selections,
-            intent_mediums,
-            assignment,
-            by_id,
-            registry,
-        ),
-    )
+
+    def _extract_plan(self, model: z3.ModelRef) -> _Plan:
+        results: dict[int, _PointResult] = {}
+        materialized: list[_PointResult] = []
+        for index, point in enumerate(self.points):
+            if z3.is_true(model.eval(point.active, model_completion=True)):
+                result = _PointResult(
+                    point.owner,
+                    point.cls,
+                    point.name,
+                    self.by_id[
+                        model.eval(point.medium, model_completion=True).as_long()
+                    ],
+                    point.existing,
+                    point.authored,
+                )
+                results[index] = result
+                materialized.append(result)
+        intent_results: list[_IntentResult] = []
+        for handle in self.handles:
+            selected = [
+                index
+                for index in results
+                if z3.is_true(
+                    model.eval(
+                        self.point_selections.get(
+                            (handle.identifier, index), z3.BoolVal(False)
+                        ),
+                        model_completion=True,
+                    )
+                )
+            ]
+            source_owner = _owner(handle.source)
+            target_owner = _owner(handle.target)
+            source_index = next(
+                index for index in selected if self.points[index].owner is source_owner
+            )
+            target_index = next(
+                index for index in selected if self.points[index].owner is target_owner
+            )
+            medium = self.by_id[
+                model.eval(
+                    self.intent_mediums[handle.identifier], model_completion=True
+                ).as_long()
+            ]
+            connection_class = handle.connection_class or _connection_class(
+                self.registry, medium
+            )
+            intent_results.append(
+                _IntentResult(
+                    handle,
+                    results[source_index],
+                    results[target_index],
+                    medium,
+                    connection_class,
+                )
+            )
+        return _Plan(tuple(materialized), tuple(intent_results))
 
 
 def _property_hosts(
@@ -638,7 +880,7 @@ def _relevant_media(
 
 
 def _make_points(
-    entity: Entity, incident: dict[str, int], media: list[EnumValue]
+    entity: Entity, incident: dict[str, int], slots: list[CPSlot]
 ) -> list[_Point]:
     registry = entity.meta.registry
     points: list[_Point] = []
@@ -674,7 +916,6 @@ def _make_points(
                     authored=port,
                 )
             )
-    slots = _all_slots(type(entity)) + _constraint_slots(type(entity))
     classes: dict[type[Entity], int] = {}
     # Slots of one class add up: an inlet for water and another for
     # electricity need two inlets. A slot whose maximum is 0 forbids points.
@@ -727,59 +968,6 @@ def _make_points(
     return points
 
 
-def _slot_expr(
-    points: list[_Point],
-    slot: CPSlot,
-    media: list[EnumValue],
-    enum_ids: dict[str, int],
-) -> z3.BoolRef:
-    slot_cls = points[0].owner.meta.registry.resolve(slot.cp_class)
-    matching = [
-        z3.And(
-            point.active,
-            _medium_in_roots(point.medium, _slot_roots(slot), media, enum_ids),
-        )
-        for point in points
-        if point.cls.meta.is_a(slot_cls)
-        and (
-            slot.label is None
-            or point.authored is not None
-            and point.authored.label == slot.label
-            or point.existing is not None
-            and point.existing.label == slot.label
-        )
-    ]
-    count = (
-        z3.Sum([z3.If(item, 1, 0) for item in matching]) if matching else z3.IntVal(0)
-    )
-    terms = [count >= slot.min_count]
-    if slot.max_count is not None:
-        terms.append(count <= slot.max_count)
-    return z3.And(terms)
-
-
-def _constraint_expr(
-    points: list[_Point],
-    constraint: CPConstraint,
-    media: list[EnumValue],
-    enum_ids: dict[str, int],
-) -> z3.BoolRef:
-    if constraint.operator == "slot":
-        assert constraint.slot is not None
-        return _slot_expr(points, constraint.slot, media, enum_ids)
-    children = [
-        _constraint_expr(points, child, media, enum_ids)
-        for child in constraint.children
-    ]
-    if constraint.operator == "and":
-        return z3.And(children)
-    if constraint.operator == "or":
-        return z3.Or(children)
-    if constraint.operator == "xone":
-        return z3.PbEq([(child, 1) for child in children], 1)
-    raise ValueError("validation-only connection constraints cannot be solved")
-
-
 def _eligible(
     points: list[_Point], endpoint: Entity | PortHandle | PointGroupRef, direction: str
 ) -> list[_Point]:
@@ -803,43 +991,6 @@ def _eligible(
     ]
 
 
-def _medium_affinity_penalty(
-    entities: set[Entity],
-    points: list[_Point],
-    media: list[EnumValue],
-    enum_ids: dict[str, int],
-) -> z3.ArithRef:
-    """Penalty for differing media on ports with overlapping permissions.
-
-    This is a preference, not a physical preservation rule. Hard constraints
-    come from SHACL domains and connection endpoints; the objective ranks
-    otherwise-valid assignments by how coherently they use the media that an
-    equipment/entity kind permits.
-    """
-    penalties: list[z3.ArithRef] = []
-    for entity in entities:
-        owned = [point for point in points if point.owner is entity]
-        for index, left in enumerate(owned):
-            for right in owned[index + 1 :]:
-                if not (
-                    _possible_medium_ids(left, media, enum_ids)
-                    & _possible_medium_ids(right, media, enum_ids)
-                ):
-                    continue
-                penalties.append(
-                    z3.If(
-                        z3.And(
-                            left.active,
-                            right.active,
-                            left.medium != right.medium,
-                        ),
-                        1,
-                        0,
-                    )
-                )
-    return z3.Sum(penalties) if penalties else z3.IntVal(0)
-
-
 def _point_roots(point: _Point | _PointResult) -> set[str]:
     registry = point.owner.meta.registry
     return {
@@ -859,19 +1010,6 @@ def _stated_medium(point: _Point | _PointResult) -> EnumValue | None:
     return None
 
 
-def _possible_medium_ids(
-    point: _Point,
-    media: list[EnumValue],
-    enum_ids: dict[str, int],
-) -> set[int]:
-    stated = _stated_medium(point)
-    if stated is not None and stated.iri in enum_ids:
-        return {enum_ids[stated.iri]}
-    return {
-        enum_ids[value.iri] for value in _matching_media(_point_roots(point), media)
-    }
-
-
 def _matching_media(
     roots: Iterable[str], media: Iterable[EnumValue]
 ) -> tuple[EnumValue, ...]:
@@ -880,45 +1018,6 @@ def _matching_media(
     return tuple(
         value for value in media if not roots or any(value.is_a(root) for root in roots)
     )
-
-
-def _medium_in_roots(
-    variable: z3.ArithRef,
-    roots: Iterable[str],
-    media: list[EnumValue],
-    enum_ids: dict[str, int],
-) -> z3.BoolRef:
-    roots = tuple(roots)
-    if not roots:
-        return z3.BoolVal(True)
-    return z3.Or(
-        [variable == enum_ids[value.iri] for value in _matching_media(roots, media)]
-    )
-
-
-def _minimize_active(solver: z3.Solver, points: list[_Point]) -> None:
-    candidates = [point.active for point in points if point.existing is None]
-    if not candidates:
-        return
-    total = z3.Sum([z3.If(active, 1, 0) for active in candidates])
-    _minimize_expression(solver, total)
-
-
-def _minimize_expression(solver: z3.Solver, expression: z3.ArithRef) -> None:
-    """Constrain an integer objective to its minimum using the core solver."""
-    # Probe stricter bounds under push/pop; commit the optimum when no better
-    # assignment exists so subsequent queries retain it.
-    while solver.check() == z3.sat:
-        evaluated = z3.simplify(solver.model().eval(expression, model_completion=True))
-        value = evaluated.as_long()
-        solver.push()
-        solver.add(expression < value)
-        if solver.check() == z3.unsat:
-            solver.pop()
-            solver.add(expression == value)
-            return
-        solver.pop()
-        solver.add(expression < value)
 
 
 def _observable_expressions(
@@ -991,69 +1090,6 @@ def _selection_group(point: _Point) -> tuple[str, str]:
             return ("shape", f"{type(existing).__name__} {medium.iri} {label}")
         return ("existing", existing.name)
     return ("generated", point.cls.__name__)
-
-
-def _extract_plan(
-    handles: list[ConnectionHandle],
-    points: list[_Point],
-    selections: dict[tuple[int, int], z3.BoolRef],
-    intent_mediums: dict[int, z3.ArithRef],
-    model: z3.ModelRef,
-    by_id: dict[int, EnumValue],
-    registry: Registry,
-) -> _Plan:
-    results: dict[int, _PointResult] = {}
-    materialized: list[_PointResult] = []
-    for index, point in enumerate(points):
-        if z3.is_true(model.eval(point.active, model_completion=True)):
-            result = _PointResult(
-                point.owner,
-                point.cls,
-                point.name,
-                by_id[model.eval(point.medium, model_completion=True).as_long()],
-                point.existing,
-                point.authored,
-            )
-            results[index] = result
-            materialized.append(result)
-    intent_results: list[_IntentResult] = []
-    for handle in handles:
-        selected = [
-            index
-            for index in results
-            if z3.is_true(
-                model.eval(
-                    selections.get((handle.identifier, index), z3.BoolVal(False)),
-                    model_completion=True,
-                )
-            )
-        ]
-        source_owner = _owner(handle.source)
-        target_owner = _owner(handle.target)
-        source_index = next(
-            index for index in selected if points[index].owner is source_owner
-        )
-        target_index = next(
-            index for index in selected if points[index].owner is target_owner
-        )
-        medium = by_id[
-            model.eval(
-                intent_mediums[handle.identifier], model_completion=True
-            ).as_long()
-        ]
-        connection_class = handle.connection_class or _connection_class(
-            registry, medium
-        )
-        intent_results.append(
-            _IntentResult(
-                handle,
-                results[source_index],
-                results[target_index],
-                medium,
-                connection_class,
-            )
-        )
-    return _Plan(tuple(materialized), tuple(intent_results))
 
 
 def _connection_class(registry: Registry, medium: EnumValue) -> type[Entity]:
