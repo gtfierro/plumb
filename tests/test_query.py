@@ -2,7 +2,7 @@
 
 import pytest
 import toy
-from rdflib import RDF, RDFS, XSD, Graph, Literal, Namespace, URIRef
+from rdflib import OWL, RDF, RDFS, XSD, Graph, Literal, Namespace, URIRef
 
 from plumb import Model, ModelingError, connect
 
@@ -156,6 +156,7 @@ def test_loaded_relationship_edits_and_new_objects_write_through():
     assert (EX.fan, TOY.feeds, extra_iri) in graph
     assert (extra_iri, TOY.fedBy, EX.fan) in graph
     assert (EX.fan, TOY.feeds, EX.pump) not in graph
+    assert (None, OWL.imports, None) not in graph
 
 
 def test_failed_new_object_construction_rolls_back_graph_triples():
@@ -272,3 +273,167 @@ def test_graph_backed_model_rejects_uncommitted_solver_intentions():
 
     with pytest.raises(ModelingError, match="cannot yet be added"):
         connect(model["pump"], model["tank"])
+
+
+@pytest.mark.parametrize(
+    ("existing_headers", "expected_header", "declares_brick"),
+    [
+        (("urn:custom:model",), "urn:custom:model", True),
+        (("urn:custom:model",), "urn:custom:model", False),
+        ((), "urn:example", False),
+        (("urn:custom:first", "urn:custom:second"), "urn:example", True),
+        (("urn:custom:first", "urn:example"), "urn:example", True),
+    ],
+)
+def test_loaded_model_imports_new_entity_ontologies(
+    existing_headers, expected_header, declares_brick, tmp_path
+):
+    from plumb import brick, watr
+    from plumb.s223.enums import values
+
+    source = Graph()
+    source.add((EX.fan, RDF.type, URIRef(brick.Equipment.meta.iri)))
+    source.add((EX.fan, RDFS.label, Literal("Soufflante", lang="fr")))
+    source.add((EX.fan, EX.unmodeled, Literal("original")))
+    brick_iri = URIRef(brick.ONTOLOGY.iri)
+    watr_iri = URIRef(watr.ONTOLOGY.iri)
+    header = URIRef(expected_header)
+    for original_header in map(URIRef, existing_headers):
+        source.add((original_header, RDF.type, OWL.Ontology))
+        if declares_brick:
+            source.add((original_header, OWL.imports, brick_iri))
+            source.add((original_header, OWL.imports, EX.customVocabulary))
+    original = set(source)
+
+    registries = None if declares_brick else brick.REGISTRY
+    model = Model.from_graph(source, registries=registries)
+    before = model.resolve()
+    assert set(before.graph()) == original
+    assert set(source) == original
+
+    comment = (EX.fan, RDFS.comment, Literal("Existing fan"))
+    model["fan"].comment = "Existing fan"
+    assert set(source) == original | {comment}
+
+    with pytest.raises(ModelingError):
+        watr.Pump("pump", has_role=[values.Fluid_Air], model=model)
+    assert set(source) == original | {comment}
+
+    watr.Pump("pump", model=model)
+
+    assert original | {comment} <= set(source)
+    assert set(before.graph()) == original
+    assert set(source.subjects(OWL.imports, watr_iri)) == {header}
+    assert (header, RDF.type, OWL.Ontology) in source
+    assert (watr_iri, OWL.versionInfo, Literal(watr.ONTOLOGY.version)) in source
+    if declares_brick:
+        assert (brick_iri, OWL.versionInfo, None) not in source
+    else:
+        assert (header, OWL.imports, brick_iri) in source
+
+    path = tmp_path / "pump.ttl"
+    model.save(path)
+    reloaded = Model.from_graph(path)
+    assert isinstance(reloaded["fan"], brick.Equipment)
+    assert isinstance(reloaded["pump"], watr.Pump)
+
+
+def test_auto_discovery_checks_incompatible_inferred_class_identities():
+    from plumb import brick, watr
+
+    header = URIRef("urn:custom:model")
+    source = Graph()
+    source.add((header, RDF.type, OWL.Ontology))
+    for ontology in (brick.ONTOLOGY, watr.ONTOLOGY):
+        source.add((header, OWL.imports, URIRef(ontology.iri)))
+    source.add((EX.fan, RDF.type, URIRef(brick.Equipment.meta.iri)))
+    original = set(source)
+    shapes = Graph().parse(
+        data="""
+            @prefix ex: <urn:example#> .
+            @prefix brick: <https://brickschema.org/schema/Brick#> .
+            @prefix qudt: <http://qudt.org/schema/qudt/> .
+            @prefix sh: <http://www.w3.org/ns/shacl#> .
+            @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+            ex:Shape a sh:NodeShape ;
+                sh:targetClass brick:Equipment ;
+                sh:rule [
+                    a sh:TripleRule ;
+                    sh:subject sh:this ;
+                    sh:predicate rdf:type ;
+                    sh:object qudt:Concept
+                ] .
+        """,
+        format="turtle",
+    )
+
+    assert isinstance(Model.from_graph(source)["fan"], brick.Equipment)
+    with pytest.raises(
+        ValueError, match="incompatible imported class identity.*Concept"
+    ):
+        Model.from_graph(source, infer=True, shapes=shapes)
+    assert set(source) == original
+
+
+def test_loaded_model_imports_new_vocabulary_term(tmp_path):
+    from plumb import s223
+    from plumb.qudt import ONTOLOGY, quantity_kinds
+
+    source = Graph()
+    header = URIRef("urn:custom:model")
+    source.add((header, RDF.type, OWL.Ontology))
+    source.add((header, OWL.imports, URIRef(s223.ONTOLOGY.iri)))
+    source.add((EX.pressure, RDF.type, URIRef(s223.QuantifiableProperty.meta.iri)))
+    original = set(source)
+    model = Model.from_graph(source)
+    pressure = model["pressure"]
+    assert isinstance(pressure, s223.QuantifiableProperty)
+
+    pressure.has_quantity_kind = quantity_kinds.Pressure
+
+    kind = URIRef("http://qudt.org/schema/qudt/hasQuantityKind")
+    assert set(source) == original | {
+        (header, OWL.imports, URIRef(ONTOLOGY.iri)),
+        (EX.pressure, kind, URIRef(quantity_kinds.Pressure.iri)),
+    }
+    path = tmp_path / "pressure.ttl"
+    model.save(path)
+    reloaded = Model.from_graph(path)
+    assert isinstance(restored := reloaded["pressure"], s223.QuantifiableProperty)
+    assert restored.has_quantity_kind is quantity_kinds.Pressure
+
+
+def test_loaded_model_imports_new_class_used_as_property_value():
+    from plumb import s223, watr
+    from plumb.core import ClassInfo, OntologyInfo, Registry
+
+    ontology = OntologyInfo("Treatment extension", "urn:treatment", "1")
+    registry = Registry(ontology)
+
+    class ExtensionProcess(watr.Process):
+        _classinfo = ClassInfo("urn:treatment#Process", ontology, registry)
+
+    source = Graph()
+    header = URIRef("urn:custom:model")
+    dependency = URIRef(ontology.iri)
+    source.add((header, RDF.type, OWL.Ontology))
+    source.add((header, OWL.imports, URIRef(watr.ONTOLOGY.iri)))
+    source.add((header, OWL.imports, URIRef(s223.ONTOLOGY.iri)))
+    source.add((dependency, OWL.versionInfo, Literal("1", datatype=XSD.string)))
+    source.add((EX.tank, RDF.type, URIRef(watr.Tank.meta.iri)))
+    original = set(source)
+    model = Model.from_graph(source)
+    tank = model["tank"]
+    assert isinstance(tank, watr.Tank)
+
+    tank.has_process.add(ExtensionProcess)
+
+    predicate = URIRef("https://watermetadata.org/ontology/watr#hasProcess")
+    assert set(source) == original | {
+        (header, OWL.imports, dependency),
+        (EX.tank, predicate, URIRef(ExtensionProcess.meta.iri)),
+    }
+    restored = Model.from_graph(source, registries=[watr.REGISTRY, registry])["tank"]
+    assert isinstance(restored, watr.Tank)
+    assert list(restored.has_process) == [ExtensionProcess]

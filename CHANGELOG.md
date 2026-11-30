@@ -30,6 +30,9 @@ the version is below 1.0, minor releases may change the public API.
 
 ### Fixed
 
+- Adding entities or vocabulary references to a loaded model records new
+  ontology imports and available versions, so mixed Brick and WaTr models
+  can be saved and reloaded with automatic registry selection.
 - Editing a comment or an inverse relationship on a loaded model preserves
   language tags, literal datatypes, and other RDF on the affected entities.
 

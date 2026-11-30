@@ -107,6 +107,7 @@ class Model:
         # Selected schemas belong to the model, even if every hydrated entity
         # uses an imported canonical class rather than a local extension class.
         self._loaded_registries: tuple[Registry, ...] = ()
+        self._loaded_dependencies: dict[str, str | None] = {}
         self._managed_triples: dict[str, set[tuple[Any, Any, Any]]] = {}
 
     # -- ambient binding --------------------------------------------------
@@ -213,24 +214,74 @@ class Model:
         graph = self._loaded_graph
         if graph is None:
             return
+        dependencies: dict[str, str | None] = {}
         for entity, predicate in edits:
             iri = entity._iri
             managed = self._managed_triples.get(iri, set())
             node = URIRef(predicate) if predicate is not None else None
             old = {triple for triple in managed if node is None or triple[1] == node}
-            new = set(self._entity_triples(entity, predicate))
+            new = set(self._entity_triples(entity, predicate, dependencies))
             for triple in old - new:
                 graph.remove(triple)
             for triple in new - old:
                 graph.add(triple)
             self._managed_triples[iri] = (managed - old) | new
 
+        if dependencies:
+            self._write_loaded_imports(graph, dependencies)
+
+    def _write_loaded_imports(
+        self, graph: rdflib.Graph, dependencies: dict[str, str | None]
+    ) -> None:
+        known = set(map(_ontology_key, self._loaded_dependencies))
+        for iri, version in dependencies.items():
+            _record_dependency(self._loaded_dependencies, iri, version)
+        new_keys = set(map(_ontology_key, dependencies)) - known
+        if not new_keys:
+            return
+
+        header = URIRef(self.ontology_iri)
+        declared = {
+            _ontology_key(str(dependency))
+            for subject in graph.subjects(RDF.type, OWL.Ontology)
+            for dependency in graph.objects(subject, OWL.imports)
+            if isinstance(dependency, URIRef)
+        }
+        declared.add(_ontology_key(self.ontology_iri))
+        if not new_keys - declared:
+            return
+
+        graph.add((header, RDF.type, OWL.Ontology))
+        _write_imports(
+            graph,
+            header,
+            {
+                iri: version
+                for iri, version in self._loaded_dependencies.items()
+                if _ontology_key(iri) not in declared
+            },
+        )
+
+    def _initialize_loaded_dependencies(self, graph: rdflib.Graph) -> None:
+        """Record the import destination and vocabularies present at hydration."""
+        headers = set(graph.subjects(RDF.type, OWL.Ontology))
+        if len(headers) == 1 and isinstance(only := next(iter(headers)), URIRef):
+            self.ontology_iri = str(only)
+        for entity in self.entities:
+            _collect_class_dependencies(type(entity), self._loaded_dependencies)
+            for spec, value in entity._property_values():
+                _collect_value_dependency(spec.kind, value, self._loaded_dependencies)
+
     def _entity_triples(
-        self, entity: Entity, predicate: str | None
+        self,
+        entity: Entity,
+        predicate: str | None,
+        dependencies: dict[str, str | None],
     ) -> Iterator[tuple[Any, Any, Any]]:
-        """Yield managed RDF for the requested predicate or the entire entity."""
+        """Yield managed RDF and collect the vocabularies it uses."""
         subject = URIRef(entity._iri)
         if predicate is None or predicate == str(RDF.type):
+            _collect_class_dependencies(type(entity), dependencies)
             yield subject, RDF.type, URIRef(entity._classinfo_effective().iri)
         if predicate is None or predicate == str(RDFS.label):
             yield subject, RDFS.label, Literal(entity.label)
@@ -239,6 +290,7 @@ class Model:
         ):
             yield subject, RDFS.comment, Literal(entity.comment)
         for spec, value in entity._property_values(predicate):
+            _collect_value_dependency(spec.kind, value, dependencies)
             yield subject, URIRef(spec.predicate), _property_node(spec.kind, value)
 
     def _assert_accepts_connections(self) -> None:
@@ -418,8 +470,9 @@ class Model:
         When ``infer`` is true,
         shifty applies SHACL-AF rules before objects and their relationships
         are materialized; the rules come from ``shapes`` or, by default, the
-        selected packages' bundled shapes, as in :meth:`validate`. Mutating generated attributes writes through to the
-        graph; RDF outside the generated object projection is preserved.
+        selected packages' bundled shapes, as in :meth:`validate`. Edits to
+        generated attributes write through to the graph and record any newly
+        used ontology imports. RDF outside the edited attributes is preserved.
         Unknown RDF classes remain in :meth:`graph` but are not exposed as
         Python objects.
         """
@@ -486,48 +539,15 @@ class Model:
         valid, and keeps the serializer trivial.
         """
         g = rdflib.Graph()
-        imports = set(self.imports)
-        ontology_versions: dict[str, str] = {}
+        dependencies: dict[str, str | None] = dict.fromkeys(self.imports)
         for entity in self.entities:
-            subject = URIRef(entity._iri)
-            info = entity._classinfo_effective()
-            ontology = info.ontology
-            dependency = ontology.iri or ontology.source
-            if dependency:
-                imports.add(dependency)
-            if ontology.iri and ontology.version:
-                ontology_versions[ontology.iri] = ontology.version
-            for base in type(entity).__mro__:
-                base_info = base.__dict__.get("_classinfo")
-                if base_info is not None and base_info.ontology.iri:
-                    imports.add(base_info.ontology.iri)
-                    if base_info.ontology.version:
-                        ontology_versions[base_info.ontology.iri] = (
-                            base_info.ontology.version
-                        )
-            g.add((subject, RDF.type, URIRef(info.iri)))
-            g.add((subject, RDFS.label, Literal(entity.label)))
-            if entity.comment is not None:
-                g.add((subject, RDFS.comment, Literal(entity.comment)))
-            for spec, value in entity._property_values():
-                dependency = getattr(value, "ontology_iri", None)
-                if dependency:
-                    imports.add(dependency)
-                    vocabulary = getattr(value, "_registry", None)
-                    if vocabulary is not None and vocabulary.ontology.version:
-                        ontology_versions[dependency] = vocabulary.ontology.version
-                g.add(
-                    (subject, URIRef(spec.predicate), _property_node(spec.kind, value))
-                )
+            for triple in self._entity_triples(entity, None, dependencies):
+                g.add(triple)
         ontology_subject = URIRef(self.ontology_iri)
         g.add((ontology_subject, RDF.type, OWL.Ontology))
         if self.name is not None:
             g.add((ontology_subject, RDFS.label, Literal(self.name)))
-        for dependency in sorted(imports):
-            if dependency != self.ontology_iri:
-                g.add((ontology_subject, OWL.imports, URIRef(dependency)))
-                if version := ontology_versions.get(dependency):
-                    g.add((URIRef(dependency), OWL.versionInfo, Literal(version)))
+        _write_imports(g, ontology_subject, dependencies)
         _bind_prefixes(g, {"": self.namespace, **self.prefixes})
         return g
 
@@ -787,6 +807,54 @@ def _copy_collections(value: Any) -> Any:
     if isinstance(value, set):
         return set(value)
     return value
+
+
+def _collect_class_dependencies(
+    entity_type: type[Entity], dependencies: dict[str, str | None]
+) -> None:
+    ontology = entity_type._classinfo_effective().ontology
+    if ontology.source and not ontology.iri:
+        dependencies.setdefault(ontology.source, None)
+    for base in entity_type.__mro__:
+        if (info := base.__dict__.get("_classinfo")) is not None and info.ontology.iri:
+            _record_dependency(dependencies, info.ontology.iri, info.ontology.version)
+
+
+def _collect_value_dependency(
+    kind: str, value: Any, dependencies: dict[str, str | None]
+) -> None:
+    if kind == "class":
+        _collect_class_dependencies(value, dependencies)
+    elif iri := getattr(value, "ontology_iri", None):
+        registry = getattr(value, "_registry", None)
+        version = registry.ontology.version if registry is not None else None
+        _record_dependency(dependencies, iri, version)
+
+
+def _record_dependency(
+    dependencies: dict[str, str | None], iri: str, version: str | None
+) -> None:
+    if version is None:
+        dependencies.setdefault(iri, None)
+    else:
+        dependencies[iri] = version
+
+
+def _ontology_key(iri: str) -> str:
+    # ``dw:`` and ``<…/drinking-water>`` name the same ontology.
+    return iri.rstrip("#/")
+
+
+def _write_imports(
+    graph: rdflib.Graph, header: URIRef, dependencies: Mapping[str, str | None]
+) -> None:
+    for iri, version in sorted(dependencies.items()):
+        dependency = URIRef(iri)
+        if _ontology_key(iri) == _ontology_key(str(header)):
+            continue
+        graph.add((header, OWL.imports, dependency))
+        if version and (dependency, OWL.versionInfo, None) not in graph:
+            graph.add((dependency, OWL.versionInfo, Literal(version)))
 
 
 def _property_node(kind: str, value: Any) -> URIRef | Literal:

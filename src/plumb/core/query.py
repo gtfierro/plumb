@@ -16,6 +16,7 @@ from rdflib import RDF, RDFS, OWL, Literal, URIRef
 from .entity import Entity
 from .errors import ModelingError
 from .meta import PropertySpec, Registry
+from .model import _ontology_key
 from .terms import TermValue
 from .traversal import matches as matches
 
@@ -46,9 +47,9 @@ def load_graph(
     )
     if not registry_list:
         raise ValueError("at least one generated package registry is required")
-    # Resolve the selected symbol set before inference can mutate the input.
-    # Canonical classes cannot know their future extension terms and enums.
-    symbols = Registry.compose(registry_list)
+    # Explicit registries describe one schema and must agree in full.
+    symbols = Registry.compose(registry_list) if registries is not None else None
+    inferred = None
     if infer:
         import shifty
 
@@ -62,6 +63,16 @@ def load_graph(
                 registry_list,
             )
         inferred = shifty.infer(graph, shapes).graph()
+    if symbols is None and len(registry_list) == 1:
+        symbols = registry_list[0]
+    if symbols is None:
+        # Independently installed packages can define unrelated foreign terms.
+        # Check all projected symbols before applying inference to the input.
+        projected = graph + inferred if inferred is not None else graph
+        symbols = Registry.compose(
+            registry_list, _symbol_iris=_used_symbol_iris(projected, registry_list)
+        )
+    if inferred is not None:
         if isinstance(source, rdflib.Graph):
             graph += inferred
         else:
@@ -147,6 +158,7 @@ def load_graph(
             if domain is None:
                 raise ModelingError("named points require a connection domain")
             domain.restore(entity, strict=strict)
+    model._initialize_loaded_dependencies(graph)
     return model
 
 
@@ -164,9 +176,28 @@ _PACKAGES = (
 )
 
 
-def _ontology_key(iri: str) -> str:
-    # ``dw:`` and ``<…/drinking-water>`` name the same ontology.
-    return iri.rstrip("#/")
+def _used_symbol_iris(
+    graph: rdflib.Graph, registries: tuple[Registry, ...]
+) -> set[str]:
+    """Find used class and enum identities for automatic schema selection."""
+    used: set[str] = set()
+    for subject, node in graph.subject_objects(RDF.type):
+        if not isinstance(subject, URIRef) or not isinstance(node, URIRef):
+            continue
+        iri = str(node)
+        used.add(iri)
+        for registry in registries:
+            entity_type = registry.by_iri.get(iri)
+            if entity_type is None:
+                continue
+            for spec in entity_type._effective_specs().values():
+                if spec.kind in {"class", "enum"}:
+                    used.update(
+                        str(value)
+                        for value in graph.objects(subject, URIRef(spec.predicate))
+                        if isinstance(value, URIRef)
+                    )
+    return used
 
 
 def _discover_registries(graph: rdflib.Graph) -> tuple[Registry, ...]:
@@ -405,7 +436,7 @@ def _infer_namespace(
         elif "/" in iri:
             namespaces[iri.rsplit("/", 1)[0] + "/"] += 1
     if namespaces:
-        return namespaces.most_common(1)[0][0]
+        return min(namespaces, key=lambda value: (-namespaces[value], value))
     return "urn:plumb:loaded#"
 
 

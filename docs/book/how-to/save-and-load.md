@@ -99,12 +99,16 @@ matches the graph's `owl:imports` against the installed packages:
 
 | Package | Imports it matches |
 | --- | --- |
-| `plumb.s223`, `plumb.watr`, `plumb.qudt` | the ontology's IRI |
+| `plumb.brick`, `plumb.s223`, `plumb.watr`, `plumb.qudt` | the ontology's IRI |
 | `plumb.watr.drinking_water`, `.asm2d`, `.seawater_ro`, `plumb.s223.hvac` | the extension's IRI |
 
 A domain package's registry includes its base classes, so when a graph
 imports both WaTr and drinking water, the drinking-water registry is used and
 covers both.
+
+When automatically selected packages overlap, Plumb checks class and enum
+identities used by the data it loads. Passing several registries explicitly
+asks Plumb to check that their full symbol sets are compatible.
 
 The imported version must match the installed package, so a file saved by a
 different ontology release is not read with the wrong classes:
@@ -203,9 +207,22 @@ with model:
 model.save("plant-updated.ttl")
 ```
 
-Only the triples behind generated attributes change; everything else in the
-graph stays. A graph passed to `from_graph()` is updated in place. Edits
-made through rdflib after loading are not seen by the objects.
+Edits update the triples behind the generated attributes. A graph passed to
+`from_graph()` is updated in place, and existing RDF outside the edited
+attributes is preserved. Edits made through rdflib after loading are not seen
+by the objects.
+
+When an edit introduces a vocabulary through a new entity or a property
+value, Plumb adds an `owl:imports` entry and records its version when
+available. Adding a WaTr pump to a Brick model lets `from_graph()` find
+both packages when you reload it. Existing imports and version statements
+are preserved.
+
+If the graph has a single ontology header with an IRI, imports go on that
+header. Otherwise, Plumb uses the namespace-derived ontology IRI described above.
+When recording a new vocabulary, Plumb also records any missing imports for
+the loaded objects. Loading or editing within an already-used vocabulary
+leaves the imports as supplied.
 
 A loaded model has no resolution step, so `connect()` and `model.system()`
 do not work on it. Edit the concrete pipes and points instead:

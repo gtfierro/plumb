@@ -318,16 +318,23 @@ class Registry:
         self.by_name[cls.__name__] = cls
         self.by_iri[info.iri] = cls
 
-    def include(self, dependency: Registry) -> None:
+    def include(
+        self, dependency: Registry, *, _symbol_iris: set[str] | None = None
+    ) -> None:
         """Include a dependency's symbols and policy without changing its classes."""
         # Validate shared identities before updating indexes. Reuse class
         # objects; dependency classes must remain unchanged.
         combined = dict(self.by_iri)
         for iri, cls in dependency.by_iri.items():
+            if _symbol_iris is not None and iri not in _symbol_iris:
+                continue
             combined[iri] = (
                 _select_class(combined[iri], cls) if iri in combined else cls
             )
-        for iri, value in dependency.enums_by_iri.items():
+        enums = dependency.enums_by_iri
+        if _symbol_iris is not None:
+            enums = {iri: enums[iri] for iri in _symbol_iris if iri in enums}
+        for iri, value in enums.items():
             if iri in self.enums_by_iri and self.enums_by_iri[iri] is not value:
                 raise ValueError(f"incompatible imported enum identity {iri}")
         if (
@@ -338,7 +345,7 @@ class Registry:
             raise ValueError("incompatible imported domain capabilities")
         self.by_name.update(dependency.by_name)
         self.by_iri = combined
-        self.enums_by_iri.update(dependency.enums_by_iri)
+        self.enums_by_iri.update(enums)
         self.terms_by_iri.update(dependency.terms_by_iri)
         self._domain = self._domain or dependency._domain
         self.containment.rules.extend(
@@ -351,7 +358,9 @@ class Registry:
             self._dependencies += (dependency,)
 
     @classmethod
-    def compose(cls, registries: Iterable[Registry]) -> Registry:
+    def compose(
+        cls, registries: Iterable[Registry], *, _symbol_iris: set[str] | None = None
+    ) -> Registry:
         """Select compatible symbols and policy, dependencies before extensions."""
         # Apply dependencies before extensions; sort roots to remove input-order
         # dependence from policy selection.
@@ -372,7 +381,7 @@ class Registry:
             return ordered[0]
         combined = cls(OntologyInfo("Selected schemas", ""))
         for registry in ordered:
-            combined.include(registry)
+            combined.include(registry, _symbol_iris=_symbol_iris)
         return combined
 
     @classmethod
