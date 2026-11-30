@@ -20,6 +20,8 @@ from typing import (
     overload,
 )
 
+from rdflib import RDFS
+
 from . import containment as _containment
 from .errors import ModelingError, RangeError
 from .meta import (
@@ -400,7 +402,7 @@ class Entity:
     def label(self, value: str) -> None:
         self._model._assert_mutable()
         self._label = value
-        self._model._touch(self)
+        self._model._touch((self, str(RDFS.label)))
 
     @property
     def comment(self) -> str | None:
@@ -411,7 +413,7 @@ class Entity:
     def comment(self, value: str | None) -> None:
         self._model._assert_mutable()
         self._comment = value
-        self._model._touch(self)
+        self._model._touch((self, str(RDFS.comment)))
 
     # -- containment ------------------------------------------------------
 
@@ -1042,9 +1044,13 @@ class Entity:
                 f"{', '.join(missing)}"
             )
 
-    def _property_values(self) -> Iterator[tuple[PropertySpec, Any]]:
+    def _property_values(
+        self, predicate: str | None = None
+    ) -> Iterator[tuple[PropertySpec, Any]]:
         """Yield (spec, value) pairs for serialization of generated properties."""
         for spec in self._effective_specs().values():
+            if predicate is not None and spec.predicate != predicate:
+                continue
             if spec.kind in {"object", "class"} and spec.max_count != 1:
                 for target in self._store_for(spec):
                     yield spec, target

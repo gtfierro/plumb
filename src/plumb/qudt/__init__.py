@@ -147,7 +147,8 @@ def _create_quantity(
         from rdflib import Literal, URIRef
 
         prop._data["has_value"] = Literal(value, datatype=URIRef(datatype))
-        prop.meta.model._touch(prop)
+        spec = type(prop)._effective_specs()["has_value"]
+        prop.meta.model._touch((prop, spec.predicate))
     if of is not None:
         _attach_property(prop, of)
     return cast(PropertyT, prop)
@@ -156,7 +157,7 @@ def _create_quantity(
 def _attach_property(prop: Entity, of: Entity | ConnectionHandle | PortHandle) -> None:
     if isinstance(of, PortHandle):
         of._properties.append(prop)
-        of._model._touch(of.owner)
+        of._model._touch()
     else:
         getattr(of, "has_property").add(prop)
 

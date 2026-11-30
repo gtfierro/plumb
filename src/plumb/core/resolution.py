@@ -63,7 +63,7 @@ class PortHandle:
         if self._fixed_medium and value != self._medium:
             raise ModelingError(f"{self.owner.name}.{self.name} medium is fixed")
         self._medium = value
-        self._model._touch(self.owner)
+        self._model._touch()
 
     @property
     def paired_with(self) -> PortHandle | None:
@@ -76,7 +76,7 @@ class PortHandle:
         self._model._assert_mutable()
         self._paired_with = other
         other._paired_with = self
-        self._model._touch(self.owner, other.owner)
+        self._model._touch()
         return self
 
     @property
@@ -97,13 +97,8 @@ class PortHandle:
             from .lifecycle import require_domain
 
             require_domain(self.owner).check_mapping(self, value)
-        previous = self._maps_to
         self._maps_to = value
-        owners = [self.owner]
-        for target in (previous, value):
-            if target is not None:
-                owners.append(endpoint_owner(target))
-        self._model._touch(*owners)
+        self._model._touch()
 
     def quantity(
         self,
@@ -230,7 +225,7 @@ class ConnectionHandle:
     def medium(self, value: EnumValue | None) -> None:
         self._model._assert_mutable()
         self._medium = value
-        self._model._touch(self.source, self.target)
+        self._model._touch()
 
     @property
     def connection_class(self) -> type[Entity] | None:
@@ -240,7 +235,7 @@ class ConnectionHandle:
     def connection_class(self, value: type[Entity] | None) -> None:
         self._model._assert_mutable()
         self._connection_class = value
-        self._model._touch(self.source, self.target)
+        self._model._touch()
 
     @property
     def label(self) -> str:
@@ -250,7 +245,7 @@ class ConnectionHandle:
     def label(self, value: str) -> None:
         self._model._assert_mutable()
         self._label = value
-        self._model._touch(self.source, self.target)
+        self._model._touch()
 
     @property
     def comment(self) -> str | None:
@@ -260,7 +255,7 @@ class ConnectionHandle:
     def comment(self, value: str | None) -> None:
         self._model._assert_mutable()
         self._comment = value
-        self._model._touch(self.source, self.target)
+        self._model._touch()
 
     def __getattr__(self, name: str) -> Any:
         """Expose generated Connection properties as staged values."""
@@ -391,7 +386,7 @@ class ConnectionHandle:
     def _stage(self, name: str, value: Any) -> None:
         self._model._assert_mutable()
         self._assignments[name] = value
-        self._model._touch(self.source, self.target)
+        self._model._touch()
 
     def __repr__(self) -> str:
         return (

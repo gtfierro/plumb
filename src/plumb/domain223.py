@@ -117,7 +117,7 @@ class _S223Domain:
                     raise ValueError("boundary port must belong to the same Model")
                 if entity not in point._boundary_systems:
                     point._boundary_systems.append(entity)
-                    entity._model._touch(entity, point.owner)
+                    entity._model._touch()
             else:
                 boundary_points.add(point)
 

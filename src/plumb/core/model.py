@@ -184,7 +184,7 @@ class Model:
         self.entities.append(entity)
         self._by_name[entity.name] = entity
         self._by_iri[entity._iri] = entity
-        self._touch(entity)
+        self._touch((entity, None))
 
     def _bind_loaded(self, entity: Entity, iri: str, name: str) -> None:
         """Index an entity hydrated from an existing graph without minting an IRI."""
@@ -200,74 +200,46 @@ class Model:
         self._by_name[candidate] = entity
         self._by_iri[iri] = entity
 
-    def _unbind(self, entity: Entity) -> None:
-        """Remove a partially constructed entity (failed __init__)."""
-        self.entities.remove(entity)
-        del self._by_name[entity.name]
-        del self._by_iri[entity._iri]
-        self._touch(entity)
-
     def _assert_mutable(self) -> None:
         if self._frozen:
             raise ModelingError("resolved model snapshots are immutable")
 
-    def _touch(self, *entities: object) -> None:
-        """Invalidate cached resolution after an authored mutation."""
+    def _touch(self, *edits: tuple[Entity, str | None]) -> None:
+        """Invalidate resolution and write through edited RDF predicates."""
         self._assert_mutable()
         self._revision += 1
         self._resolved_cache = None
         self._traversal_indexes = {}
-        if self._loaded_graph is not None:
-            self._sync_loaded_graph(*entities)
-
-    def _sync_loaded_graph(self, *objects: object) -> None:
-        """Replace touched objects' managed triples, preserving all other RDF."""
-        if self._loaded_graph is None:  # pragma: no cover - caller invariant
+        graph = self._loaded_graph
+        if graph is None:
             return
-        from .entity import Entity as EntityBase
+        for entity, predicate in edits:
+            iri = entity._iri
+            managed = self._managed_triples.get(iri, set())
+            node = URIRef(predicate) if predicate is not None else None
+            old = {triple for triple in managed if node is None or triple[1] == node}
+            new = set(self._entity_triples(entity, predicate))
+            for triple in old - new:
+                graph.remove(triple)
+            for triple in new - old:
+                graph.add(triple)
+            self._managed_triples[iri] = (managed - old) | new
 
-        touched: dict[str, Entity] = {}
-        for obj in objects:
-            entity = getattr(obj, "owner", obj)
-            if isinstance(entity, EntityBase):
-                touched[entity._iri] = entity
-        for iri, entity in touched.items():
-            # Replace only managed triples; preserve RDF outside the projection.
-            for triple in self._managed_triples.get(iri, ()):
-                self._loaded_graph.remove(triple)
-            current: set[tuple[Any, Any, Any]] = set()
-            if self._by_iri.get(iri) is entity:
-                current.update(self._entity_triples(entity))
-                for triple in current:
-                    self._loaded_graph.add(triple)
-                self._managed_triples[iri] = current
-            else:
-                self._managed_triples.pop(iri, None)
-
-    def _entity_triples(self, entity: Entity) -> Iterator[tuple[Any, Any, Any]]:
-        """Yield the RDF projection controlled by one generated object."""
+    def _entity_triples(
+        self, entity: Entity, predicate: str | None
+    ) -> Iterator[tuple[Any, Any, Any]]:
+        """Yield managed RDF for the requested predicate or the entire entity."""
         subject = URIRef(entity._iri)
-        yield subject, RDF.type, URIRef(entity._classinfo_effective().iri)
-        yield subject, RDFS.label, Literal(entity.label)
-        if entity.comment is not None:
+        if predicate is None or predicate == str(RDF.type):
+            yield subject, RDF.type, URIRef(entity._classinfo_effective().iri)
+        if predicate is None or predicate == str(RDFS.label):
+            yield subject, RDFS.label, Literal(entity.label)
+        if entity.comment is not None and (
+            predicate is None or predicate == str(RDFS.comment)
+        ):
             yield subject, RDFS.comment, Literal(entity.comment)
-        for spec, value in entity._property_values():
-            if spec.kind == "class":
-                obj = URIRef(value.meta.iri)
-            elif spec.kind == "object":
-                obj = URIRef(value.iri if hasattr(value, "iri") else value._iri)
-            elif spec.kind in {"enum", "term"}:
-                obj = URIRef(value.iri)
-            elif spec.kind == "value":
-                if hasattr(value, "_iri"):
-                    obj = URIRef(value._iri)
-                elif hasattr(value, "iri"):
-                    obj = URIRef(value.iri)
-                else:
-                    obj = Literal(value)
-            else:
-                obj = Literal(value)
-            yield subject, URIRef(spec.predicate), obj
+        for spec, value in entity._property_values(predicate):
+            yield subject, URIRef(spec.predicate), _property_node(spec.kind, value)
 
     def _assert_accepts_connections(self) -> None:
         """Deferred connections need an authored, mutable model."""
@@ -319,7 +291,7 @@ class Model:
         self._next_intent_id += 1
         self._connection_intents.append(handle)
         self._reserved_names.add(reserved)
-        self._touch(source, target)
+        self._touch()
         return handle
 
     def _defer_port(
@@ -361,7 +333,7 @@ class Model:
         )
         self._port_intents.append(port)
         self._reserved_names.add(name)
-        self._touch(owner)
+        self._touch()
         return port
 
     def _auto_name(self, cls: type[Entity]) -> str:
@@ -544,22 +516,9 @@ class Model:
                     vocabulary = getattr(value, "_registry", None)
                     if vocabulary is not None and vocabulary.ontology.version:
                         ontology_versions[dependency] = vocabulary.ontology.version
-                if spec.kind == "class":
-                    obj = URIRef(value.meta.iri)
-                elif spec.kind == "object":
-                    obj = URIRef(value.iri if hasattr(value, "iri") else value._iri)
-                elif spec.kind in {"enum", "term"}:
-                    obj = URIRef(value.iri)
-                elif spec.kind == "value":
-                    if hasattr(value, "_iri"):
-                        obj = URIRef(value._iri)
-                    elif hasattr(value, "iri"):
-                        obj = URIRef(value.iri)
-                    else:
-                        obj = Literal(value)
-                else:
-                    obj = Literal(value)
-                g.add((subject, URIRef(spec.predicate), obj))
+                g.add(
+                    (subject, URIRef(spec.predicate), _property_node(spec.kind, value))
+                )
         ontology_subject = URIRef(self.ontology_iri)
         g.add((ontology_subject, RDF.type, OWL.Ontology))
         if self.name is not None:
@@ -828,3 +787,18 @@ def _copy_collections(value: Any) -> Any:
     if isinstance(value, set):
         return set(value)
     return value
+
+
+def _property_node(kind: str, value: Any) -> URIRef | Literal:
+    if kind == "class":
+        return URIRef(value.meta.iri)
+    if kind == "object":
+        return URIRef(value.iri if hasattr(value, "iri") else value._iri)
+    if kind in {"enum", "term"}:
+        return URIRef(value.iri)
+    if kind == "value":
+        if hasattr(value, "_iri"):
+            return URIRef(value._iri)
+        if hasattr(value, "iri"):
+            return URIRef(value.iri)
+    return Literal(value)

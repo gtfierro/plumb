@@ -62,16 +62,19 @@ class RelSet(Generic[T]):
             check_values(owner, spec.name, proposed)
         added = [item for item in proposed if item not in self._items]
         removed = [item for item in self._items if item not in proposed]
+        edits = [(owner, spec.predicate)]
         if spec.kind == "object":
             for item in added:
                 _check_inverse(owner, spec, item)
             for item in removed:
-                _unlink_inverse(owner, spec, item)
+                if edit := _unlink_inverse(owner, spec, item):
+                    edits.append(edit)
             for item in added:
-                _link_inverse(owner, spec, item)
+                if edit := _link_inverse(owner, spec, item):
+                    edits.append(edit)
         self._items[:] = proposed
         if added or removed:
-            owner._model._touch(owner, *added, *removed)
+            owner._model._touch(*edits)
 
     def add(self, *items: T) -> None:
         """Link target entities atomically. Duplicates are ignored."""
@@ -163,12 +166,13 @@ class RelOne(Generic[T]):
         if value is not None:
             _check_inverse(obj, self.spec, value)
         previous = obj._data.get(self.spec.name)
-        if previous is not None:
-            _unlink_inverse(obj, self.spec, previous)
+        edits = [(obj, self.spec.predicate)]
+        if previous is not None and (edit := _unlink_inverse(obj, self.spec, previous)):
+            edits.append(edit)
         obj._data[self.spec.name] = value
-        if value is not None:
-            _link_inverse(obj, self.spec, value)
-        obj._model._touch(obj, previous, value)
+        if value is not None and (edit := _link_inverse(obj, self.spec, value)):
+            edits.append(edit)
+        obj._model._touch(*edits)
 
 
 class TermOne(Generic[V]):
@@ -218,7 +222,7 @@ class TermOne(Generic[V]):
                 f"of {allowed}, got {value!r}"
             )
         obj._data[self.spec.name] = value
-        obj._model._touch(obj)
+        obj._model._touch((obj, self.spec.predicate))
 
 
 class ValueOne(Generic[V]):
@@ -254,7 +258,7 @@ class ValueOne(Generic[V]):
         obj._model._assert_mutable()
         _check_scalar(obj, self.spec, value)
         obj._data[self.spec.name] = value
-        obj._model._touch(obj)
+        obj._model._touch((obj, self.spec.predicate))
 
 
 class EnumOne(Generic[V]):
@@ -290,7 +294,7 @@ class EnumOne(Generic[V]):
         if value is not None:
             _check_enum(obj, self.spec, value)
         obj._data[self.spec.name] = value
-        obj._model._touch(obj)
+        obj._model._touch((obj, self.spec.predicate))
 
 
 class EnumValues(Generic[V]):
@@ -322,7 +326,7 @@ class EnumValues(Generic[V]):
 
             check_values(owner, self._spec.name, values)
         owner._data[self._spec.name] = values
-        owner._model._touch(owner)
+        owner._model._touch((owner, self._spec.predicate))
 
     def add(self, *items: V) -> None:
         """Add one or more enum values. Duplicates are ignored."""
@@ -498,7 +502,7 @@ class Lit(Generic[V]):
                 f"got {type(value).__name__} ({value!r})"
             )
         obj._data[self.spec.name] = value
-        obj._model._touch(obj)
+        obj._model._touch((obj, self.spec.predicate))
 
 
 def _literal_ok(datatype: type | None, value: object) -> bool:
@@ -558,35 +562,41 @@ def _check_inverse(owner: Entity, spec: PropertySpec, target: object) -> None:
         check_values(target, desc.spec.name, values if isinstance(desc, Rel) else owner)
 
 
-def _link_inverse(owner: Entity, spec: PropertySpec, target: object) -> None:
-    """Write a preflighted inverse edge without recursively invoking descriptors."""
-    # Requires _check_inverse() first. Raw writes avoid recursive inverse updates.
+def _link_inverse(
+    owner: Entity, spec: PropertySpec, target: object
+) -> tuple[Entity, str] | None:
+    """Write a preflighted inverse and return its edited predicate."""
     from .entity import Entity
 
     if spec.inverse is None or not isinstance(target, Entity):
-        return
+        return None
     desc = getattr(type(target), spec.inverse, None)
     if isinstance(desc, Rel):
         store = target._store_for(desc.spec)
         if owner not in store._items:
             store._items.append(owner)
-    elif isinstance(desc, RelOne):
+            return target, desc.spec.predicate
+    elif isinstance(desc, RelOne) and target._data.get(desc.spec.name) is not owner:
         target._data[desc.spec.name] = owner
+        return target, desc.spec.predicate
+    return None
 
 
-def _unlink_inverse(owner: Entity, spec: PropertySpec, target: object) -> None:
-    """Remove the mirrored inverse edge, if present."""
-    if spec.inverse is None:
-        return
+def _unlink_inverse(
+    owner: Entity, spec: PropertySpec, target: object
+) -> tuple[Entity, str] | None:
+    """Remove a mirrored inverse edge and return its edited predicate."""
     from .entity import Entity
 
-    if not isinstance(target, Entity):
-        return
+    if spec.inverse is None or not isinstance(target, Entity):
+        return None
     desc = getattr(type(target), spec.inverse, None)
     if isinstance(desc, Rel):
         store = target._store_for(desc.spec)
         if owner in store._items:
             store._items.remove(owner)
-    elif isinstance(desc, RelOne):
-        if target._data.get(desc.spec.name) is owner:
-            target._data[desc.spec.name] = None
+            return target, desc.spec.predicate
+    elif isinstance(desc, RelOne) and target._data.get(desc.spec.name) is owner:
+        target._data[desc.spec.name] = None
+        return target, desc.spec.predicate
+    return None

@@ -2,7 +2,7 @@
 
 import pytest
 import toy
-from rdflib import RDF, RDFS, Graph, Literal, Namespace, URIRef
+from rdflib import RDF, RDFS, XSD, Graph, Literal, Namespace, URIRef
 
 from plumb import Model, ModelingError, connect
 
@@ -64,6 +64,78 @@ def test_loaded_object_edits_write_through_and_preserve_unmodeled_rdf():
     assert (EX.fan, TOY.ratedPower, Literal(9.0)) in graph
     assert (EX.unknown, URIRef("urn:unmodeled"), Literal("kept")) in graph
     assert (EX.fan, RDFS.label, Literal("Changed")) in source
+
+
+def test_loaded_comment_edit_preserves_other_rdf_and_snapshots(tmp_path):
+    source = _graph()
+    source.set((EX.fan, RDFS.label, Literal("Ventilateur", lang="fr")))
+    source.set((EX.fan, TOY.ratedPower, Literal(7.5, datatype=XSD.float)))
+    old_comment = (EX.fan, RDFS.comment, Literal("Ancien", lang="fr"))
+    new_comment = (EX.fan, RDFS.comment, Literal("Retrofitted"))
+    source.add(old_comment)
+    source.add((EX.fan, TOY.hasPart, EX.external))
+    source.add((EX.fan, EX.unmodeled, Literal("kept")))
+    original = set(source)
+    registry = toy.Fan.meta.registry
+    model = Model.from_graph(source, registries=registry, strict=False)
+    before = model.resolve()
+
+    model["fan"].comment = "Retrofitted"
+
+    expected = (original - {old_comment}) | {new_comment}
+    after = model.resolve()
+    assert set(source) == set(after.graph()) == expected
+    assert set(before.graph()) == original
+    assert before["fan"].comment == "Ancien"
+    assert after["fan"].comment == "Retrofitted"
+
+    path = tmp_path / "edited.ttl"
+    model.save(path)
+    reloaded = Model.from_graph(path, registries=registry, strict=False)
+    assert reloaded["fan"].comment == "Retrofitted"
+    assert set(reloaded.graph()) == expected
+
+
+def test_loaded_brick_inverse_edits_preserve_other_rdf_and_snapshots(tmp_path):
+    from plumb.brick import Equipment
+
+    brick = Namespace("https://brickschema.org/schema/Brick#")
+    source = Graph()
+    for subject, label in ((EX.fan, "Soufflante"), (EX.pump, "Pompe")):
+        source.add((subject, RDF.type, URIRef(Equipment.meta.iri)))
+        source.add((subject, RDFS.label, Literal(label, lang="fr")))
+    source.add((EX.fan, brick.feeds, EX.external))
+    original = set(source)
+    registry = Equipment.meta.registry
+    model = Model.from_graph(source, registries=registry, strict=False)
+    fan, pump = model["fan"], model["pump"]
+    assert isinstance(fan, Equipment)
+    assert isinstance(pump, Equipment)
+    before = model.resolve()
+
+    fan.feeds.add(pump)
+
+    added = {(EX.fan, brick.feeds, EX.pump), (EX.pump, brick.isFedBy, EX.fan)}
+    after = model.resolve()
+    assert set(source) == set(after.graph()) == original | added
+    assert set(before.graph()) == original
+    assert list(before["fan"].feeds) == list(before["pump"].is_fed_by) == []
+    assert list(after["fan"].feeds) == [after["pump"]]
+    assert list(after["pump"].is_fed_by) == [after["fan"]]
+
+    path = tmp_path / "linked.ttl"
+    model.save(path)
+    reloaded = Model.from_graph(path, registries=registry, strict=False)
+    assert set(reloaded.graph()) == original | added
+    restored = reloaded.resolve()
+    assert list(restored["fan"].feeds) == [restored["pump"]]
+    assert list(restored["pump"].is_fed_by) == [restored["fan"]]
+
+    pump.is_fed_by.remove(fan)
+
+    assert set(source) == original
+    assert list(fan.feeds) == list(pump.is_fed_by) == []
+    assert set(after.graph()) == original | added
 
 
 def test_loaded_relationship_edits_and_new_objects_write_through():

@@ -24,6 +24,11 @@ the version is below 1.0, minor releases may change the public API.
   Python name than the runtime reads, fails with an `adapter-vocabulary`
   diagnostic instead of making connection constraints validation-only.
 
+### Fixed
+
+- Editing a comment or an inverse relationship on a loaded model preserves
+  language tags, literal datatypes, and other RDF on the affected entities.
+
 ## [0.2.0] - 2026-11-01
 
 ### Added
