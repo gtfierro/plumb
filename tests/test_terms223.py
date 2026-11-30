@@ -88,3 +88,34 @@ def test_declared_attributes_match_the_committed_s223_package():
     for term in terms223.TERMS:
         if isinstance(term, terms223.Predicate):
             assert term.iri in generated.get(term.attribute, set()), term
+
+
+def test_core_modules_have_no_top_level_vocabulary_or_domain_imports():
+    """Enforce strict one-way layering: plumb.core stays vocabulary-agnostic."""
+    forbidden = {
+        "brick",
+        "domain223",
+        "qudt",
+        "s223",
+        "solver223",
+        "terms223",
+        "topology223",
+        "watr",
+    }
+    offenders: list[str] = []
+    for path in sorted((SRC / "core").glob("*.py")):
+        tree = ast.parse(path.read_text())
+        for node in tree.body:
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    parts = set(alias.name.split("."))
+                    if parts & forbidden:
+                        offenders.append(f"{path.name}:{node.lineno}: {alias.name}")
+            elif isinstance(node, ast.ImportFrom):
+                module = node.module or ""
+                names = {alias.name for alias in node.names}
+                if (set(module.split(".")) | names) & forbidden:
+                    offenders.append(
+                        f"{path.name}:{node.lineno}: from {module} import {sorted(names)}"
+                    )
+    assert offenders == [], "plumb.core must not import vocabulary or domain modules"

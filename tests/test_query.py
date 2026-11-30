@@ -634,7 +634,7 @@ def test_loaded_s223_graph_with_one_sided_inverses_exposes_ports_and_solves():
 
 
 def test_loaded_model_binds_readable_prefixes_for_newly_added_vocabularies():
-    from plumb import brick, watr
+    from plumb import brick, s223, watr
 
     source = Graph()
     source.bind("ex", EX)
@@ -643,9 +643,11 @@ def test_loaded_model_binds_readable_prefixes_for_newly_added_vocabularies():
     model = Model.from_graph(source, registries=brick.REGISTRY)
 
     watr.Pump("pump", model=model)
+    s223.Fan("fan", model=model)
     out = model.graph()
     prefixes = {prefix: str(ns) for prefix, ns in out.namespaces()}
     assert prefixes.get("watr") == "https://watermetadata.org/ontology/watr#"
+    assert prefixes.get("s223") == "http://data.ashrae.org/standard223#"
     assert prefixes.get("ex") == str(EX)
 
 
@@ -697,3 +699,31 @@ def test_from_graph_hydrates_typed_blank_nodes_and_preserves_bnode_identity():
     assert not report
     assert report.violations[0].focus is not None
     assert report.violations[0].focus.startswith("_:")
+
+
+def test_from_graph_does_not_import_qudt_for_non_qudt_graphs():
+    import subprocess
+    import sys
+
+    script = """
+import sys
+from rdflib import Graph, Namespace, OWL, RDF, URIRef
+from plumb import Model
+
+EX = Namespace("urn:test/brick-lazy#")
+BRICK = Namespace("https://brickschema.org/schema/Brick#")
+g = Graph()
+g.add((URIRef("urn:test/brick-lazy"), RDF.type, OWL.Ontology))
+g.add((URIRef("urn:test/brick-lazy"), OWL.imports, URIRef("https://brickschema.org/schema/1.4/Brick")))
+g.add((EX.ahu, RDF.type, BRICK.AHU))
+g.add((EX.ahu, BRICK.feeds, EX.external_untyped))
+model = Model.from_graph(g, strict=False)
+assert "ahu" in model._by_name
+assert "plumb.qudt" not in sys.modules
+assert "plumb.qudt.units" not in sys.modules
+assert "plumb.qudt.quantity_kinds" not in sys.modules
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", script], capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stdout + result.stderr

@@ -23,7 +23,6 @@ from urllib.parse import quote
 import rdflib
 from rdflib import BNode, OWL, RDF, RDFS, Literal, URIRef
 
-from .. import terms223
 from .errors import ModelingError
 from .terms import namespace_stem, split_namespace
 
@@ -587,8 +586,24 @@ class Model:
             ontology_subject, dependencies, set(g.subjects(OWL.versionInfo))
         ):
             g.add(triple)
-        _bind_prefixes(g, {"": self.namespace, **self.prefixes})
+        _bind_prefixes(
+            g, {"": self.namespace, **self.prefixes}, preferred=self._domain_prefixes()
+        )
         return g
+
+    def _domain_prefixes(self) -> dict[str, str]:
+        """Collect conventional namespace prefixes advertised by active domains."""
+        prefixes: dict[str, str] = {}
+        seen: set[int] = set()
+        for registry in (
+            *self._loaded_registries,
+            *(entity.meta.registry for entity in self.entities),
+        ):
+            domain = registry._domain
+            if domain is not None and id(domain) not in seen:
+                seen.add(id(domain))
+                prefixes.update(domain.prefixes)
+        return prefixes
 
     def export_ontology(self, destination: str | Path | None = None) -> rdflib.Graph:
         """Return the portable schema graph for generated configurations in this model.
@@ -685,6 +700,7 @@ class Model:
                 graph,
                 {prefix: str(ns) for prefix, ns in self._loaded_namespaces},
                 bind_owl=False,
+                preferred=self._domain_prefixes(),
             )
             return graph
         return self.resolve().graph()
@@ -786,28 +802,23 @@ class _SystemScope:
         self.entity.boundary(*self._boundaries)
 
 
-#: Conventional prefixes for namespaces whose final path segment is not the
-#: name people use for them.
-_WELL_KNOWN_PREFIXES = {
-    terms223.NS: "s223",
-}
-
-
 def _bind_prefixes(
     graph: rdflib.Graph,
     declared: Mapping[str, str],
     *,
     bind_owl: bool = True,
+    preferred: Mapping[str, str] | None = None,
 ) -> None:
     """Bind one stable prefix per namespace used in ``graph``.
 
-    ``declared`` bindings win. Other namespaces take a conventional prefix or
-    one derived from their final path segment (``.../watr#`` -> ``watr``), in
+    ``declared`` bindings win. Other namespaces take a domain-preferred prefix
+    or one derived from their final path segment (``.../watr#`` -> ``watr``), in
     sorted namespace order, so output prefixes depend only on the IRIs used
     and never on the order entities were created.
     """
     if bind_owl:
         graph.bind("owl", OWL, replace=True)
+    preferred_map = preferred or {}
     taken = {prefix for prefix, _ns in graph.namespaces()} | set(declared)
     bound = {str(ns) for _prefix, ns in graph.namespaces()} | set(declared.values())
     # Vocabulary terms appear as predicates and objects; subjects are model
@@ -824,7 +835,7 @@ def _bind_prefixes(
     for prefix, ns in declared.items():
         graph.bind(prefix, ns, replace=True)
     for ns in sorted(used - bound):
-        stem = _WELL_KNOWN_PREFIXES.get(ns) or namespace_stem(ns)
+        stem = preferred_map.get(ns) or namespace_stem(ns)
         prefix, index = stem, 2
         while prefix in taken:
             prefix = f"{stem}{index}"

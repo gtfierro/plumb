@@ -69,6 +69,9 @@ def point_direction(cls: type[Entity]) -> str | None:
 
 
 class _S223Domain:
+    #: Conventional prefix for standard223# whose final path segment is not "s223".
+    prefixes: Mapping[str, str] = {terms.NS: "s223"}
+
     def plan(self, model: Model) -> Plan | None:
         # Return before importing solver223 whenever a model has no deferred
         # intentions so plain/concrete loaded graphs never pay the Z3 import.

@@ -102,18 +102,18 @@ class _PropertyAttachments:
         ``Sensor``. Extra keywords such as ``of_medium`` go to the property.
         """
         from .entity import Entity
-        from .points import endpoint_owner
-        from .resolution import ConnectionHandle
 
         target = _attachment_target(self)
-        anchor = target.source if isinstance(target, ConnectionHandle) else target
-        domain = endpoint_owner(anchor).meta.registry._domain
-        if domain is None:
-            name = target.type if isinstance(target, Entity) else type(target).__name__
-            raise TypeError(
-                f"{name} cannot be a sensor's observation location; use "
-                "equipment, a connection, or a connection point"
+        try:
+            domain = _attachment_domain(target)
+        except TypeError:
+            target_name = (
+                target.type if isinstance(target, Entity) else type(target).__name__
             )
+            raise TypeError(
+                f"{target_name} cannot be a sensor's observation location; use "
+                "equipment, a connection, or a connection point"
+            ) from None
         return domain.sensor(
             target,
             name,

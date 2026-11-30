@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Protocol
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 
 if TYPE_CHECKING:
     from typing import Literal
@@ -40,6 +40,9 @@ class Plan(Protocol):
 
 class Domain(Protocol):
     """Internal vocabulary capabilities exercised by the generic runtime."""
+
+    #: Namespace IRI -> preferred RDF prefix (e.g. ``s223``) for serialization.
+    prefixes: Mapping[str, str]
 
     def plan(self, model: Model) -> Plan | None: ...
     def initialize(self, entity: Entity) -> None: ...

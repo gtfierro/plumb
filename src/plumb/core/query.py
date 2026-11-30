@@ -18,7 +18,7 @@ from .entity import Entity
 from .errors import ModelingError
 from .meta import PropertySpec, Registry
 from .model import _add_triples, _ontology_key
-from .terms import TermValue
+from .terms import TermValue, split_namespace
 from .traversal import matches as matches
 
 if TYPE_CHECKING:
@@ -352,7 +352,7 @@ def _convert_value(
             if value in by_node:
                 return by_node[value]
             if isinstance(value, URIRef):
-                compiled = _reference_terms().get(str(value))
+                compiled = _reference_term(str(value))
                 if compiled is not None:
                     return compiled
             return _bad_value(
@@ -385,9 +385,7 @@ def _convert_value(
 
     if spec.kind == "term":
         if isinstance(value, URIRef):
-            known = registry.terms_by_iri.get(str(value)) or _reference_terms().get(
-                str(value)
-            )
+            known = registry.terms_by_iri.get(str(value)) or _reference_term(str(value))
             if known is not None:
                 return known
             return _term(graph, value)
@@ -438,21 +436,46 @@ def _store_values(
     return 1
 
 
+_QUDT_UNIT_NS = "http://qudt.org/vocab/unit/"
+_QUDT_KIND_NS = "http://qudt.org/vocab/quantitykind/"
+
+
 @lru_cache(maxsize=1)
-def _reference_terms() -> dict[str, TermValue]:
-    """Installed external named individuals, shared rather than hydrated locally."""
-    from plumb.qudt import units, quantity_kinds
+def _qudt_units() -> dict[str, TermValue]:
+    from plumb.qudt import units
+
+    return {
+        term.iri: term for term in vars(units).values() if isinstance(term, TermValue)
+    }
+
+
+@lru_cache(maxsize=1)
+def _qudt_quantity_kinds() -> dict[str, TermValue]:
+    from plumb.qudt import quantity_kinds
 
     return {
         term.iri: term
-        for module in (units, quantity_kinds)
-        for term in vars(module).values()
+        for term in vars(quantity_kinds).values()
         if isinstance(term, TermValue)
     }
 
 
+def _reference_term(iri: str) -> TermValue | None:
+    """Resolve a compiled QUDT individual lazily by namespace.
+
+    Gating imports on the QUDT unit / quantity-kind namespaces keeps loading
+    non-QUDT graphs (e.g. Brick) from importing ~40k lines of generated QUDT
+    constants on every unresolved URIRef.
+    """
+    if iri.startswith(_QUDT_UNIT_NS):
+        return _qudt_units().get(iri)
+    if iri.startswith(_QUDT_KIND_NS):
+        return _qudt_quantity_kinds().get(iri)
+    return None
+
+
 def _term(graph: rdflib.Graph, value: URIRef) -> TermValue:
-    known = _reference_terms().get(str(value))
+    known = _reference_term(str(value))
     if known is not None:
         return known
     return TermValue(
@@ -484,11 +507,9 @@ def _infer_namespace(
             for rdf_type in graph.objects(subject, RDF.type)
         ):
             continue
-        iri = str(subject)
-        if "#" in iri:
-            namespaces[iri.rsplit("#", 1)[0] + "#"] += 1
-        elif "/" in iri:
-            namespaces[iri.rsplit("/", 1)[0] + "/"] += 1
+        ns = split_namespace(str(subject))
+        if ns is not None:
+            namespaces[ns] += 1
     if namespaces:
         return min(namespaces, key=lambda value: (-namespaces[value], value))
     return "urn:plumb:loaded#"
