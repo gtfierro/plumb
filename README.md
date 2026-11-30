@@ -71,10 +71,10 @@ to the example script. See [examples/](examples/) for more scenarios.
 - Documentation: [the learning book](https://gtfierro.github.io/plumb/)
   (tutorials, how-to guides, explanations, and API reference; build it locally
   with `make docs`)
-- Start with [modelling a treatment train](docs/book/tutorials/watr-treatment.md)
-  and [characterizing and instrumenting a plant](docs/book/tutorials/watr-instrumented-plant.md);
-  [an S223 air path](docs/book/tutorials/s223-air-path.md) shows the same API
-  on a 223P building system
+- Start with [Build your first plant model](docs/book/tutorials/first-model.md)
+  and [Add measurements, sensors, and controls](docs/book/tutorials/instrument-and-measure.md);
+  [Model a building HVAC system (S223)](docs/book/tutorials/building-air-and-water.md)
+  shows the same API on a 223P building system
 - Contributor documentation: [docs/index.md](docs/index.md)
 - Design rationale and roadmap: [DESIGN.md](DESIGN.md)
 - Release notes: [CHANGELOG.md](CHANGELOG.md)
@@ -102,9 +102,9 @@ The same `apply_properties(...)` API works on equipment, points, and connections
 Use `subject.quantity(...)` for individual values. `capability=` selects static,
 observable, or actuatable properties; `has_aspect=` supplies their interpretation.
 
-See [domain extensions](docs/book/explanation/domain-extensions.md), the
-[ASM2d tutorial](docs/book/tutorials/domain-configurations.md), and the
-[extension compiler reference](docs/book/reference/extension-compiler.md).
+See [ontologies and domain extensions](docs/book/explanation/ontologies-and-extensions.md),
+[Add measurements, sensors, and controls](docs/book/tutorials/instrument-and-measure.md),
+and the [compiler and extension reference](docs/book/reference/compiler.md).
 Regenerate the supplied domains with
 `make regen`.
 

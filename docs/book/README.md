@@ -1,8 +1,8 @@
 # Plumb learning book
 
 This [Jupyter Book](https://jupyterbook.org/v1/) follows the Diátaxis layout:
-hands-on tutorials, task guides, an explanation of the lifecycle, and an
-API reference rendered from Python docstrings by Sphinx autodoc.
+three progressive tutorials, five capability-focused how-to guides, two
+conceptual explanations, and an API/compiler/class reference.
 
 From the repository root, with Python 3.12 or newer:
 

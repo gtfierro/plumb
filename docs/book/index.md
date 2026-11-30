@@ -8,15 +8,26 @@ mystnb:
 
 # Plumb
 
-Write water and wastewater treatment plant models in Python and get RDF that
-conforms to [WaTr](https://github.com/DataDrivenCPS/water-ontology) and ASHRAE
-223P.
+Plumb lets you describe water treatment plants and building systems in plain,
+typed Python — and export standards-compliant [RDF](https://www.w3.org/RDF/)
+graphs for [WaTr](https://github.com/DataDrivenCPS/water-ontology),
+[ASHRAE 223P](https://open223.info), and [Brick](https://brickschema.org).
 
-A semantic model of a plant is useful to analytics, controls, and digital
-twins, but writing one by hand is slow: every pipe needs connection points on
-both ends, matching media, inverse links, and the right classes, and nothing
-checks the result until a SHACL validator runs. Plumb lets you state what
-the plant is. It fills in the rest and checks it as you go.
+## Why Plumb?
+
+An **ontology** defines a shared vocabulary of equipment, substances, and
+relationships so analytics, controls, and digital twins can read the same
+plant description. Writing those descriptions directly as RDF triples is
+tedious: every single pipe requires connection points on both ends, matching
+fluid types, inverse links, and exact class names — and you only discover
+mistakes after running an external validator.
+
+With Plumb, you state what the plant is in Python. Plumb checks types as you
+write, fills in connection points and pipes using the ontology's own rules,
+validates the result, and draws a flow sheet.
+
+Here is a small drinking-water plant modeled, instrumented, saved, and drawn
+in a dozen lines:
 
 ```{code-cell} python3
 from plumb import Model, connect, flowsheet
@@ -45,62 +56,57 @@ model.save("plant.ttl")
 flowsheet(model)
 ```
 
-## Features
-
-**Typed classes generated from the ontologies.** Every WaTr and 223P class,
-process, medium, and role is a Python class or value, with editor completion,
-type checking, and the ontology's definitions in its docstrings. Required
-properties are required arguments.
-
-**Connections inferred from the shapes.** `connect(a, b)` is enough. A solver
-reads the SHACL shapes to choose connection points, media, and pipe classes,
-and stops to ask when the model is ambiguous rather than guess.
-
-**Validation in Python terms.** `validate()` runs the ontologies' own SHACL
-shapes and rules, and reports each violation against the Python object that
-caused it.
-
-**Quantities, sensors, and actuators.** Values carry QUDT units and quantity
-kinds, checked for dimensional consistency. `.sensor()` and `.actuator()`
-add an instrument and its property in one call.
-
-**Flow sheets.** `flowsheet()` draws any model, authored or loaded, with
-processes, streams, and instruments.
-
-**Load, query, and edit.** `Model.from_graph()` reads saved RDF back as the
-same typed objects, chosen from the file's `owl:imports`. `find_all()`
-selects by class, medium, or role, and `find_all_next()` follows the flow
-downstream, optionally through pipes of one medium only.
-
-**Domain packages.** Reusable equipment layouts and property sets are written
-in SHACL and compiled into Python packages, such as
-`plumb.watr.drinking_water` above.
+Notice what you did *not* have to write: you never created a `Pipe`, never
+instantiated inlet or outlet connection points for the pump, and never wrote
+a single line of Turtle or SPARQL.
 
 ## Install
 
-Plumb needs Python 3.12 or newer. From a checkout of the repository, install
-it and its dependencies with [uv](https://docs.astral.sh/uv/):
+Plumb requires Python 3.12 or newer.
+
+From a checkout of the repository, install with [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync
 ```
 
-To use it from another project, install the package from the repository:
+To install into another project:
 
 ```bash
 pip install git+https://github.com/gtfierro/plumb
 ```
 
-`flowsheet()` renders with [Graphviz](https://graphviz.org/download/); install
-it so `dot` is on your `PATH`. Everything else, including the bundled WaTr,
-S223, and QUDT packages, installs with Plumb.
+The WaTr, ASHRAE 223P (S223), Brick, QUDT, and bundled domain packages all
+ship with Plumb. To render flow sheets with `flowsheet()`, install
+[Graphviz](https://graphviz.org/download/) so `dot` is on your `PATH`.
 
-## Start here
+## Where to go next
 
-1. [Model a treatment train](tutorials/watr-treatment.md)
-2. [Instrument a plant](tutorials/watr-instrumented-plant.md)
-3. [Use a domain package](tutorials/domain-configurations.md)
-4. [An S223 air path](tutorials/s223-air-path.md) builds a 223P building
-   system with the same API.
+This book is organized into four sections by what you want to do:
 
-The how-to guides each cover one task.
+- **Tutorials** — learn by building complete systems step by step, with every
+  term explained as it comes up:
+  1. [Build your first plant model](tutorials/first-model.md) — models,
+     equipment, connections, ambiguity, domain packages, validation, and flow
+     sheets.
+  2. [Add measurements, sensors, and controls](tutorials/instrument-and-measure.md)
+     — physical quantities with QUDT units, reusable property sets, sensors,
+     and actuators.
+  3. [Model a building HVAC system (S223)](tutorials/building-air-and-water.md)
+     — rooms, equipment inside equipment, port mapping (`maps_to`), and
+     walking across containers.
+- **How-to guides** — jump straight to a task when you already know what you
+  want to accomplish:
+  - [Build equipment, connections, and layouts](how-to/build-and-connect.md)
+  - [Quantities, property sets, sensors, and actuators](how-to/measure-and-instrument.md)
+  - [Search, walk, validate, and draw models](how-to/query-and-visualize.md)
+  - [Save, load, and edit existing RDF graphs](how-to/save-load-and-extend.md)
+  - [Write and compile a domain package](how-to/create-a-domain-package.md)
+- **Explanation** — understand how Plumb works under the hood:
+  - [Model lifecycle and connection resolution](explanation/how-plumb-works.md)
+  - [Ontologies, WaTr vocabulary, and domain extensions](explanation/ontologies-and-extensions.md)
+- **Reference** — look up exact signatures, compiler rules, and generated
+  classes:
+  - [Runtime API reference](reference/runtime.rst)
+  - [Compiler and extension reference](reference/compiler.md)
+  - [Class catalog](reference/catalog.md)

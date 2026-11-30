@@ -6,7 +6,7 @@ editors, type checkers, and debuggers see exactly what runs.
 
 The command line, extension annotations, the ontology-to-Python mapping, and
 the naming rules are user documentation, in the book's
-[extension compiler reference](book/reference/extension-compiler.md). This page
+[compiler and extension reference](book/reference/compiler.md). This page
 covers the compiler's internals and regenerating the committed packages.
 
 ## Solver translation boundary

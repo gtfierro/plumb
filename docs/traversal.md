@@ -7,8 +7,8 @@ tree-like view; connections give a directed flow graph, and the two are walked
 by separate methods.
 
 User-facing documentation is in
-[Find objects in a model](book/how-to/find-objects.md). This page
-records the semantics and the decisions behind them.
+[Search, walk, validate, and draw models](book/how-to/query-and-visualize.md).
+This page records the semantics and the decisions behind them.
 
 ## One matching rule
 
@@ -17,12 +17,12 @@ narrower**:
 
 | Where | Given | Matches when |
 |---|---|---|
-| searched type (positional) | a class | `isinstance(entity, cls)` |
+| searched type (positional) | a class | `entity.meta.is_a(cls)` |
 | searched type | a tuple of classes | any of them matches |
-| `object` property filter | a class | some related entity is an instance |
-| `class` property filter | a class | the value is a subclass |
+| `object` property filter | a class | some related entity satisfies `meta.is_a(cls)` |
+| `class` property filter | a class | the value satisfies `meta.is_a(cls)` |
 | `enum` property filter | an `EnumValue` | the value `is_a` it |
-| `type` pseudo-attribute | a class | `issubclass(type(entity), cls)` |
+| `type` pseudo-attribute | a class | `type(entity).meta.is_a(cls)` |
 
 `exact(value)` opts out per value: identity or equality only, and for classes
 the exact class. It is a wrapper rather than an `exact=True` flag so that it

@@ -7,8 +7,8 @@ kernelspec:
 # Class catalog
 
 Every S223 and WaTr class, generated from the installed packages at build
-time. To browse in Python, see
-[Find classes and values](../how-to/find-classes-and-values.md).
+time. To browse classes and enums interactively in Python, see
+[Search, walk, validate, and draw models](../how-to/query-and-visualize.md).
 
 ## Browse the class hierarchy
 

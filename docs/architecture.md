@@ -165,7 +165,7 @@ is deterministic).
   handling, the punned enum-subtree carve-out, scalar `hasValue` recognition,
   CP-slot extraction, and the
   medium-domain extraction, and the mutually-required-cycle demotion
-  documented in [How connections are resolved](book/explanation/connection-resolution.md).
+  documented in [Model lifecycle and connection resolution](book/explanation/how-plumb-works.md).
 
 ## Domain configurations and property schemas
 

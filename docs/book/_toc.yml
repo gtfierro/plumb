@@ -3,38 +3,22 @@ root: index
 parts:
   - caption: Tutorials
     chapters:
-      - file: tutorials/watr-treatment
-      - file: tutorials/watr-instrumented-plant
-      - file: tutorials/domain-configurations
-      - file: tutorials/s223-air-path
-  - caption: "How-to: build a model"
+      - file: tutorials/first-model
+      - file: tutorials/instrument-and-measure
+      - file: tutorials/building-air-and-water
+  - caption: How-to guides
     chapters:
-      - file: how-to/create-objects
-      - file: how-to/connect-equipment
-      - file: how-to/organize-equipment
-      - file: how-to/watr-processes
-      - file: how-to/attach-quantities
-      - file: how-to/define-property-sets
-      - file: how-to/add-sensors-and-actuators
-  - caption: "How-to: check and use a model"
-    chapters:
-      - file: how-to/validate-a-model
-      - file: how-to/draw-a-flowsheet
-      - file: how-to/save-and-load
-      - file: how-to/find-objects
-      - file: how-to/find-classes-and-values
-  - caption: "How-to: extend Plumb"
-    chapters:
-      - file: how-to/generate-domain-api
+      - file: how-to/build-and-connect
+      - file: how-to/measure-and-instrument
+      - file: how-to/query-and-visualize
+      - file: how-to/save-load-and-extend
+      - file: how-to/create-a-domain-package
   - caption: Explanation
     chapters:
-      - file: explanation/watr-vocabulary
-      - file: explanation/lifecycle
-      - file: explanation/connection-resolution
-      - file: explanation/domain-extensions
+      - file: explanation/how-plumb-works
+      - file: explanation/ontologies-and-extensions
   - caption: Reference
     chapters:
       - file: reference/runtime
-      - file: reference/extension-compiler
-      - file: reference/ontologies
+      - file: reference/compiler
       - file: reference/catalog
