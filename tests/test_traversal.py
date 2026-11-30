@@ -508,11 +508,16 @@ _METHODS = {
 
 
 def test_generated_properties_do_not_shadow_find_options_or_methods():
+    from plumb import Entity
+
     names: set[str] = set()
     for package in _PACKAGES:
         for cls in import_module(package).REGISTRY.classes:
             names.update(cls._effective_specs())
 
+    public_entity_attrs = {name for name in dir(Entity) if not name.startswith("_")}
     assert names & OPTION_NAMES == set()
     assert names & _METHODS == set()
+    assert names & public_entity_attrs == set()
     assert _METHODS <= RESERVED
+    assert public_entity_attrs <= RESERVED

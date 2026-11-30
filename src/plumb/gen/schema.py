@@ -27,6 +27,7 @@ from rdflib import OWL, RDF, RDFS, SKOS, XSD, URIRef
 from rdflib.namespace import SH
 
 from .. import terms223
+from ..core.terms import split_namespace
 from . import naming, s223
 from .ir import ClassIR, CPConstraintIR, EnumIR, PropIR, SchemaIR
 from .constraints import (
@@ -336,7 +337,7 @@ def _primary_namespace(classes: dict[str, ClassIR]) -> str:
     """
     counts: dict[str, int] = {}
     for cls in classes.values():
-        ns = _ns(cls.iri)
+        ns = split_namespace(cls.iri) or cls.iri
         counts[ns] = counts.get(ns, 0) + 1
     return max(sorted(counts), key=lambda ns: counts[ns]) if counts else ""
 
@@ -427,14 +428,6 @@ def _attach_prop(cls: ClassIR, ir: PropIR) -> None:
         sorted(set(existing.range_groups) | set(ir.range_groups))
     )
     existing.sources = tuple(sorted(set(existing.sources) | set(ir.sources)))
-
-
-def _ns(iri: str) -> str:
-    """Namespace part of an IRI (through '#' or the last '/')."""
-    for sep in ("#", "/"):
-        if sep in iri:
-            return iri.rsplit(sep, 1)[0] + sep
-    return iri
 
 
 def _prop_ir(

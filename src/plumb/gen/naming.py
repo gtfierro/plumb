@@ -37,6 +37,8 @@ RESERVED = frozenset(
         "describe_ports",
         "apply_properties",
         "quantity",
+        "sensor",
+        "actuator",
         "boundary",
         "port",
         "contents",

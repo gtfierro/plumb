@@ -897,3 +897,21 @@ def test_overlay_sensor_classes_register_only_known_classes():
         if item["target"] == ["TemperatureSensor"]
     )
     assert record["status"] == "missing" and not record["required"]
+
+
+def test_ontology_properties_named_sensor_or_actuator_do_not_shadow_entity_methods():
+    graph = rdflib.Graph().parse(
+        data="""
+            @prefix ex: <urn:reserved#> .
+            @prefix owl: <http://www.w3.org/2002/07/owl#> .
+            @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+            <urn:reserved> a owl:Ontology .
+            ex:Unit a owl:Class .
+            ex:sensor a owl:DatatypeProperty ; rdfs:domain ex:Unit .
+            ex:actuator a owl:DatatypeProperty ; rdfs:domain ex:Unit .
+        """,
+        format="turtle",
+    )
+    source = compile_source(graph, name="Reserved", overlay=None)
+    assert "sensor_: _Lit[str]" in source
+    assert "actuator_: _Lit[str]" in source
