@@ -7,6 +7,8 @@ the version is below 1.0, minor releases may change the public API.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
 ### Added
 
 - `plumb diff --check` exits with status 1 when a constraint present in both
@@ -43,6 +45,9 @@ the version is below 1.0, minor releases may change the public API.
 - `Model.from_graph()` now owns its imported RDF. Use `model.graph()` or
   `model.save()` to retrieve edits and inferred triples. A supplied rdflib
   graph remains independent of the model.
+- Consolidated the learning book (`docs/book/`) into 14 Diátaxis pages built
+  around three progressive tutorials, five capability-grouped how-to guides, two
+  conceptual explanations, and an expanded API/compiler reference.
 
 ### Fixed
 
@@ -175,6 +180,7 @@ First public release.
   media its class's shapes mention, so a `Fan` can have a declared
   electricity inlet. Medium-domain conflicts now appear in unsatisfiable cores.
 
-[Unreleased]: https://github.com/gtfierro/plumb/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/gtfierro/plumb/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/gtfierro/plumb/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/gtfierro/plumb/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/gtfierro/plumb/releases/tag/v0.1.0
