@@ -1,24 +1,30 @@
 """Typed descriptors that back generated attributes.
 
-The basic object/literal descriptors cover the SHACL cardinality matrix:
+Every generated property — whether scalar or multi-valued, entity link, enum,
+vocabulary term, or literal — stores its state in ``entity._data[spec.name]``.
+Scalars store the value (or ``None``); multi-valued properties store a plain
+``list``. Keeping a single storage dict per entity avoids parallel ``_rels`` /
+``_data`` plumbing across snapshots, hydration, rollback, and deferred-link
+resolution, and means a live view (:class:`RelSet` / :class:`EnumValues`) held
+across a rollback never goes stale when ``_data`` is restored.
 
-- :class:`Rel` — object property, unbounded: ``ahu.feeds`` is a
-  :class:`RelSet` you ``.add()`` to.
-- :class:`RelOne` — object property with ``maxCount 1``: plain attribute
-  holding an entity or ``None``.
-- :class:`Lit` — datatype property with ``maxCount 1``: plain attribute
-  holding a Python literal or ``None``.
-
-The descriptors carry a :class:`~plumb.core.meta.PropertySpec` and perform
-runtime range checks that mirror what a static type checker enforces from the
-generated annotations — so users who don't run a checker still get immediate,
-readable errors. Enum, vocabulary-term, and mixed-value descriptors specialize
-the same storage and mutation rules below.
+Descriptors validate ranges, cardinality, and SHACL value constraints
+(``sh:hasValue`` / ``sh:in``) before mutating either side of an inverse pair,
+so failed updates leave the model untouched.
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Generic, Iterable, Iterator, TypeVar, overload
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Generic,
+    Iterable,
+    Iterator,
+    Self,
+    TypeVar,
+    overload,
+)
 
 from .errors import RangeError
 from .meta import PropertySpec
@@ -31,37 +37,80 @@ T = TypeVar("T")
 V = TypeVar("V")
 
 
-class RelSet(Generic[T]):
-    """Live, ordered, duplicate-free set of links from one entity.
+class _ValueSet(Generic[T]):
+    """Live, ordered, duplicate-free view over ``owner._data[spec.name]``.
 
-    Obtained by accessing a :class:`Rel` attribute on an instance
-    (``ahu.feeds``). Mutations write through to the model immediately and
-    keep the inverse property (if one exists) in sync.
+    Views hold no mutable copy of their own: every read delegates to
+    ``owner._data`` and every write validates the complete proposed list
+    before replacing the entry through ``Model._set_item``.
     """
 
-    __slots__ = ("_owner", "_spec", "_items")
+    __slots__ = ("_owner", "_spec")
 
     def __init__(self, owner: Entity, spec: PropertySpec) -> None:
         self._owner = owner
         self._spec = spec
-        self._items: list[T] = []
+
+    def _current(self) -> list[T]:
+        return self._owner._data.get(self._spec.name, [])
+
+    def _replace(self, items: Iterable[T]) -> None:  # pragma: no cover - overridden
+        raise NotImplementedError
+
+    def add(self, *items: T) -> None:
+        """Append values atomically; duplicates are ignored."""
+        self._replace([*self._current(), *items])
+
+    def remove(self, item: T) -> None:
+        """Remove a value; raises ``ValueError`` if absent."""
+        proposed = list(self._current())
+        proposed.remove(item)
+        self._replace(proposed)
+
+    def clear(self) -> None:
+        """Remove every value as one validated update."""
+        self._replace([])
+
+    def __iter__(self) -> Iterator[T]:
+        return iter(list(self._current()))
+
+    def __len__(self) -> int:
+        return len(self._current())
+
+    def __contains__(self, item: object) -> bool:
+        return item in self._current()
+
+    def __repr__(self) -> str:
+        return f"{type(self).__name__}({self._spec.name}={self._current()!r})"
+
+
+class RelSet(_ValueSet[T]):
+    """Live, ordered, duplicate-free set of links from one entity.
+
+    Obtained by accessing a :class:`Rel` attribute on an instance
+    (``ahu.feeds``). Mutations preflight ranges, cardinality, value rules,
+    and inverse edges before writing either side.
+    """
+
+    __slots__ = ()
 
     def _replace(self, items: Iterable[T]) -> None:
         """Validate the complete update before touching either side of an edge."""
         owner, spec = self._owner, self._spec
         owner._model._assert_mutable()
-        # Validate all proposed values and inverse edges before writing either
-        # side. Call _touch() once after the complete update.
+        current = self._current()
         proposed = list(dict.fromkeys(_link_value(spec, item) for item in items))
         for item in proposed:
             owner._check_range(spec, item)
         _check_maximum(owner, spec, len(proposed))
         if spec.has_value_constraints:
             _check_value_constraints(owner, spec, proposed)
-        added = [item for item in proposed if item not in self._items]
-        removed = [item for item in self._items if item not in proposed]
+        added = [item for item in proposed if item not in current]
+        removed = [item for item in current if item not in proposed]
         edits = [(owner, spec.predicate)]
         if spec.kind == "object":
+            # Preflight every inverse target before mutating any of them so a
+            # failure halfway through never leaves asymmetric edges behind.
             for item in added:
                 _check_inverse(owner, spec, item)
             for item in removed:
@@ -70,44 +119,45 @@ class RelSet(Generic[T]):
             for item in added:
                 if edit := _link_inverse(owner, spec, item):
                     edits.append(edit)
-        owner._model._replace_items(self, "_items", proposed)
+        owner._model._set_item(owner, "_data", spec.name, proposed)
         if added or removed:
             owner._model._touch(*edits)
 
-    def add(self, *items: T) -> None:
-        """Link target entities atomically. Duplicates are ignored."""
-        self._replace([*self._items, *items])
 
-    def remove(self, item: T) -> None:
-        """Unlink a target entity and its mirrored inverse edge."""
-        proposed = list(self._items)
-        proposed.remove(item)
-        self._replace(proposed)
+class EnumValues(_ValueSet[V]):
+    """Live, ordered, duplicate-free enum values of one entity property.
 
-    def clear(self) -> None:
-        """Unlink everything as one update."""
-        self._replace([])
-
-    def __iter__(self) -> Iterator[T]:
-        return iter(self._items)
-
-    def __len__(self) -> int:
-        return len(self._items)
-
-    def __contains__(self, item: object) -> bool:
-        return item in self._items
-
-    def __repr__(self) -> str:
-        return f"RelSet({self._spec.name}={list(self._items)!r})"
-
-
-class Rel(Generic[T]):
-    """Descriptor for an unbounded object property.
-
-    Generated code declares ``feeds: Rel[Equipment] = Rel(_P_feeds)``; the
-    annotation gives type checkers ``RelSet[Equipment]`` on read and
-    ``Iterable[Equipment]`` on assignment.
+    Obtained by reading an :class:`EnumSet` attribute (``duct.has_role``).
+    Compares equal to a list or tuple of the same values.
     """
+
+    __slots__ = ()
+
+    def _replace(self, items: Iterable[V]) -> None:
+        owner, spec = self._owner, self._spec
+        owner._model._assert_mutable()
+        current = self._current()
+        proposed = list(dict.fromkeys(items))
+        for value in proposed:
+            _check_enum(owner, spec, value)
+        _check_maximum(owner, spec, len(proposed))
+        if spec.has_value_constraints:
+            _check_value_constraints(owner, spec, proposed)
+        if proposed != current:
+            owner._set_property(spec, proposed)
+
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, EnumValues):
+            return self._current() == other._current()
+        if isinstance(other, (list, tuple)):
+            return self._current() == list(other)
+        return NotImplemented
+
+    __hash__ = None  # type: ignore[assignment]
+
+
+class _Descriptor:
+    """Shared init and attribute-name guard for all property descriptors."""
 
     def __init__(self, spec: PropertySpec) -> None:
         self.spec = spec
@@ -117,6 +167,29 @@ class Rel(Generic[T]):
             raise TypeError(
                 f"attribute {name!r} does not match spec name {self.spec.name!r}"
             )
+
+
+class _ScalarDescriptor(_Descriptor, Generic[V]):
+    """Shared read path for scalar descriptors stored directly in ``_data``."""
+
+    @overload
+    def __get__(self, obj: None, owner: type) -> Self: ...
+    @overload
+    def __get__(self, obj: Entity, owner: type) -> V | None: ...
+
+    def __get__(self, obj: Entity | None, owner: type) -> Self | V | None:
+        if obj is None:
+            return self
+        return obj._data.get(self.spec.name)
+
+
+class Rel(_Descriptor, Generic[T]):
+    """Descriptor for an unbounded object or punned-class property.
+
+    Generated code declares ``feeds: Rel[Equipment] = Rel(_P_feeds)``; the
+    annotation gives type checkers ``RelSet[Equipment]`` on read and
+    ``Iterable[Equipment]`` on assignment.
+    """
 
     @overload
     def __get__(self, obj: None, owner: type) -> Rel[T]: ...
@@ -126,34 +199,15 @@ class Rel(Generic[T]):
     def __get__(self, obj: Entity | None, owner: type) -> Rel[T] | RelSet[T]:
         if obj is None:
             return self
-        return obj._store_for(self.spec)
+        return RelSet(obj, self.spec)
 
     def __set__(self, obj: Entity, value: Iterable[T]) -> None:
-        """Replace the full contents (used by constructor kwargs)."""
-        obj._store_for(self.spec)._replace(_collection(obj, self.spec, value))
+        """Replace the full contents (used by constructor kwargs and assignment)."""
+        RelSet(obj, self.spec)._replace(_collection(obj, self.spec, value))
 
 
-class RelOne(Generic[T]):
-    """Descriptor for an object property with ``maxCount 1``."""
-
-    def __init__(self, spec: PropertySpec) -> None:
-        self.spec = spec
-
-    def __set_name__(self, owner: type, name: str) -> None:
-        if name != self.spec.name:  # pragma: no cover - generator invariant
-            raise TypeError(
-                f"attribute {name!r} does not match spec name {self.spec.name!r}"
-            )
-
-    @overload
-    def __get__(self, obj: None, owner: type) -> RelOne[T]: ...
-    @overload
-    def __get__(self, obj: Entity, owner: type) -> T | None: ...
-
-    def __get__(self, obj: Entity | None, owner: type) -> RelOne[T] | T | None:
-        if obj is None:
-            return self
-        return obj._data.get(self.spec.name)
+class RelOne(_ScalarDescriptor[T]):
+    """Descriptor for an object or punned-class property with ``maxCount 1``."""
 
     def __set__(self, obj: Entity, value: T | None) -> None:
         obj._model._assert_mutable()
@@ -173,27 +227,8 @@ class RelOne(Generic[T]):
         obj._model._touch(*edits)
 
 
-class TermOne(Generic[V]):
+class TermOne(_ScalarDescriptor[V]):
     """Descriptor for a scalar link to a compiled vocabulary individual."""
-
-    def __init__(self, spec: PropertySpec) -> None:
-        self.spec = spec
-
-    def __set_name__(self, owner: type, name: str) -> None:
-        if name != self.spec.name:
-            raise TypeError(
-                f"attribute {name!r} does not match spec name {self.spec.name!r}"
-            )
-
-    @overload
-    def __get__(self, obj: None, owner: type) -> TermOne[V]: ...
-    @overload
-    def __get__(self, obj: Entity, owner: type) -> V | None: ...
-
-    def __get__(self, obj: Entity | None, owner: type) -> TermOne[V] | V | None:
-        if obj is None:
-            return self
-        return obj._data.get(self.spec.name)
 
     def __set__(self, obj: Entity, value: V | None) -> None:
         from .terms import TermValue
@@ -222,21 +257,13 @@ class TermOne(Generic[V]):
         obj._set_property(self.spec, value)
 
 
-class ValueOne(Generic[V]):
-    """Descriptor for one unconstrained RDF value.
+class ValueOne(_ScalarDescriptor[V]):
+    """Descriptor for one unconstrained RDF value (e.g. S223 ``hasValue``).
 
-    S223 ``hasValue`` deliberately permits a simple literal as well as a
-    named RDF resource.
+    Permits either a simple literal or a named RDF resource; when an explicit
+    rdflib ``Literal`` is stored (for example to preserve a specific XSD
+    datatype), reading returns its Python value.
     """
-
-    def __init__(self, spec: PropertySpec) -> None:
-        self.spec = spec
-
-    def __set_name__(self, owner: type, name: str) -> None:
-        if name != self.spec.name:
-            raise TypeError(
-                f"attribute {name!r} does not match spec name {self.spec.name!r}"
-            )
 
     @overload
     def __get__(self, obj: None, owner: type) -> ValueOne[V]: ...
@@ -257,32 +284,8 @@ class ValueOne(Generic[V]):
         obj._set_property(self.spec, value)
 
 
-class EnumOne(Generic[V]):
-    """Descriptor for a scalar enum property (``maxCount 1``).
-
-    Values are :class:`~plumb.core.enums.EnumValue` constants; the range
-    check walks the enumeration hierarchy (a ``Water_ChilledWater`` is
-    accepted wherever a ``Substance_Medium`` is required).
-    """
-
-    def __init__(self, spec: PropertySpec) -> None:
-        self.spec = spec
-
-    def __set_name__(self, owner: type, name: str) -> None:
-        if name != self.spec.name:  # pragma: no cover - generator invariant
-            raise TypeError(
-                f"attribute {name!r} does not match spec name {self.spec.name!r}"
-            )
-
-    @overload
-    def __get__(self, obj: None, owner: type) -> EnumOne[V]: ...
-    @overload
-    def __get__(self, obj: Entity, owner: type) -> V | None: ...
-
-    def __get__(self, obj: Entity | None, owner: type) -> EnumOne[V] | V | None:
-        if obj is None:
-            return self
-        return obj._data.get(self.spec.name)
+class EnumOne(_ScalarDescriptor[V]):
+    """Descriptor for a scalar enum property (``maxCount 1``)."""
 
     def __set__(self, obj: Entity, value: V | None) -> None:
         obj._model._assert_mutable()
@@ -292,95 +295,8 @@ class EnumOne(Generic[V]):
         obj._set_property(self.spec, value)
 
 
-class EnumValues(Generic[V]):
-    """Live, ordered, duplicate-free enum values of one entity property.
-
-    Obtained by reading an :class:`EnumSet` attribute (``duct.has_role``).
-    Like :class:`RelSet`, mutations are range-checked and write through to
-    the model; it compares equal to a list of the same values.
-    """
-
-    __slots__ = ("_owner", "_spec")
-
-    def __init__(self, owner: Entity, spec: PropertySpec) -> None:
-        self._owner = owner
-        self._spec = spec
-
-    def _current(self) -> list[V]:
-        return self._owner._data.get(self._spec.name, [])
-
-    def _replace(self, values: list[V]) -> None:
-        owner = self._owner
-        owner._model._assert_mutable()
-        values = list(dict.fromkeys(values))
-        for value in values:
-            _check_enum(owner, self._spec, value)
-        _check_maximum(owner, self._spec, len(values))
-        if self._spec.has_value_constraints:
-            _check_value_constraints(owner, self._spec, values)
-        owner._set_property(self._spec, values)
-
-    def add(self, *items: V) -> None:
-        """Add one or more enum values. Duplicates are ignored."""
-        self._owner._model._assert_mutable()
-        values = list(self._current())
-        for item in items:
-            _check_enum(self._owner, self._spec, item)
-            if item not in values:
-                values.append(item)
-        if len(values) != len(self._current()):
-            self._replace(values)
-
-    def remove(self, item: V) -> None:
-        """Remove an enum value; raises ValueError if it is absent."""
-        self._owner._model._assert_mutable()
-        values = list(self._current())
-        values.remove(item)
-        self._replace(values)
-
-    def clear(self) -> None:
-        """Remove every value."""
-        self._owner._model._assert_mutable()
-        if self._current():
-            self._replace([])
-
-    def __iter__(self) -> Iterator[V]:
-        return iter(list(self._current()))
-
-    def __len__(self) -> int:
-        return len(self._current())
-
-    def __contains__(self, item: object) -> bool:
-        return item in self._current()
-
-    def __eq__(self, other: object) -> bool:
-        if isinstance(other, EnumValues):
-            return self._current() == other._current()
-        if isinstance(other, (list, tuple)):
-            return self._current() == list(other)
-        return NotImplemented
-
-    __hash__ = None  # type: ignore[assignment]
-
-    def __repr__(self) -> str:
-        return f"EnumValues({self._spec.name}={self._current()!r})"
-
-
-class EnumSet(Generic[V]):
-    """Descriptor for a multi-valued enum property (e.g. 223 ``hasRole``).
-
-    Reads as a live :class:`EnumValues` collection; assignment replaces
-    contents.
-    """
-
-    def __init__(self, spec: PropertySpec) -> None:
-        self.spec = spec
-
-    def __set_name__(self, owner: type, name: str) -> None:
-        if name != self.spec.name:  # pragma: no cover - generator invariant
-            raise TypeError(
-                f"attribute {name!r} does not match spec name {self.spec.name!r}"
-            )
+class EnumSet(_Descriptor, Generic[V]):
+    """Descriptor for a multi-valued enum property (e.g. 223 ``hasRole``)."""
 
     @overload
     def __get__(self, obj: None, owner: type) -> EnumSet[V]: ...
@@ -396,8 +312,23 @@ class EnumSet(Generic[V]):
         EnumValues(obj, self.spec)._replace(_collection(obj, self.spec, value))
 
 
-def _collection(obj: Entity, spec: PropertySpec, value: object) -> list:
-    """The items of a multi-valued assignment; a lone value is an error.
+class Lit(_ScalarDescriptor[V]):
+    """Descriptor for a scalar datatype property (a Python literal)."""
+
+    def __set__(self, obj: Entity, value: V | None) -> None:
+        obj._model._assert_mutable()
+        _check_scalar(obj, self.spec, value)
+        if value is not None and not _literal_ok(self.spec.datatype, value):
+            raise RangeError(
+                f"{type(obj).__name__}.{self.spec.name} expects "
+                f"{self.spec.datatype.__name__ if self.spec.datatype else 'a literal'}, "
+                f"got {type(value).__name__} ({value!r})"
+            )
+        obj._set_property(self.spec, value)
+
+
+def _collection(obj: Entity, spec: PropertySpec, value: object) -> list[Any]:
+    """Extract items for a multi-valued assignment; a lone value is an error.
 
     Enum constants support ``[...]`` hierarchy lookup, so iterating one by
     accident fails with a baffling KeyError rather than a TypeError.
@@ -559,40 +490,6 @@ def _check_maximum(obj: Entity, spec: PropertySpec, count: int) -> None:
         )
 
 
-class Lit(Generic[V]):
-    """Descriptor for a scalar datatype property (a Python literal)."""
-
-    def __init__(self, spec: PropertySpec) -> None:
-        self.spec = spec
-
-    def __set_name__(self, owner: type, name: str) -> None:
-        if name != self.spec.name:  # pragma: no cover - generator invariant
-            raise TypeError(
-                f"attribute {name!r} does not match spec name {self.spec.name!r}"
-            )
-
-    @overload
-    def __get__(self, obj: None, owner: type) -> Lit[V]: ...
-    @overload
-    def __get__(self, obj: Entity, owner: type) -> V | None: ...
-
-    def __get__(self, obj: Entity | None, owner: type) -> Lit[V] | V | None:
-        if obj is None:
-            return self
-        return obj._data.get(self.spec.name)
-
-    def __set__(self, obj: Entity, value: V | None) -> None:
-        obj._model._assert_mutable()
-        _check_scalar(obj, self.spec, value)
-        if value is not None and not _literal_ok(self.spec.datatype, value):
-            raise RangeError(
-                f"{type(obj).__name__}.{self.spec.name} expects "
-                f"{self.spec.datatype.__name__ if self.spec.datatype else 'a literal'}, "
-                f"got {type(value).__name__} ({value!r})"
-            )
-        obj._set_property(self.spec, value)
-
-
 def _literal_ok(datatype: type | None, value: object) -> bool:
     """Check a literal value against the spec's Python datatype.
 
@@ -629,7 +526,7 @@ def _check_inverse(owner: Entity, spec: PropertySpec, target: object) -> None:
         return
     target._check_range(desc.spec, owner)
     if isinstance(desc, Rel):
-        values = list(target._store_for(desc.spec))
+        values = list(target._data.get(desc.spec.name, ()))
         if owner not in values:
             values.append(owner)
     else:
@@ -651,16 +548,21 @@ def _check_inverse(owner: Entity, spec: PropertySpec, target: object) -> None:
 def _link_inverse(
     owner: Entity, spec: PropertySpec, target: object
 ) -> tuple[Entity, str] | None:
-    """Write a preflighted inverse and return its edited predicate."""
+    """Write a preflighted inverse and return its edited predicate.
+
+    Writes a fresh list via ``_set_item`` rather than mutating the existing
+    list in place so undo logging needs only key-level restoration and live
+    iterators over the previous view are never disturbed.
+    """
     from .entity import Entity
 
     if spec.inverse is None or not isinstance(target, Entity):
         return None
     desc = getattr(type(target), spec.inverse, None)
     if isinstance(desc, Rel):
-        store = target._store_for(desc.spec)
-        if owner not in store._items:
-            owner._model._append_item(store, "_items", owner)
+        current = target._data.get(desc.spec.name, ())
+        if owner not in current:
+            owner._model._set_item(target, "_data", desc.spec.name, [*current, owner])
             return target, desc.spec.predicate
     elif isinstance(desc, RelOne) and target._data.get(desc.spec.name) is not owner:
         owner._model._set_item(target, "_data", desc.spec.name, owner)
@@ -678,9 +580,10 @@ def _unlink_inverse(
         return None
     desc = getattr(type(target), spec.inverse, None)
     if isinstance(desc, Rel):
-        store = target._store_for(desc.spec)
-        if owner in store._items:
-            owner._model._remove_item(store, "_items", owner)
+        current = target._data.get(desc.spec.name, ())
+        if owner in current:
+            updated = [item for item in current if item is not owner]
+            owner._model._set_item(target, "_data", desc.spec.name, updated)
             return target, desc.spec.predicate
     elif isinstance(desc, RelOne) and target._data.get(desc.spec.name) is owner:
         owner._model._set_item(target, "_data", desc.spec.name, None)

@@ -7,7 +7,6 @@ from typing import Any
 from .entity import Entity
 from .model import Model
 from .points import PointGroupRef, PointRef
-from .relations import RelSet
 from .resolution import ResolutionExplanation, ResolvedModel
 
 
@@ -39,7 +38,6 @@ class Snapshot:
             copied = object.__new__(type(entity))
             copied.__dict__.update(entity.__dict__)
             copied._data = {}
-            copied._rels = {}
             copied._named_points = {}
             self.model._bind_loaded(copied, entity._iri, entity.name)
             self.entities[entity] = copied
@@ -47,10 +45,6 @@ class Snapshot:
             copied._data = self.copy(entity._data)
             if source._loaded_triples is not None:
                 copied._named_points = self.copy(entity._named_points)
-            for name, store in entity._rels.items():
-                new_store = RelSet(copied, store._spec)
-                new_store._items = self.copy(store._items)
-                copied._rels[name] = new_store
         if source._loaded_triples is not None:
             self.model._loaded_triples = {
                 predicate: triples.copy()

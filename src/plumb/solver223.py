@@ -1260,9 +1260,10 @@ def _place_deferred_links(
 
     for entity in snapshot.entities:
         for name, value in entity._data.items():
-            entity._data[name] = concrete(entity, name, value)
-        for name, store in entity._rels.items():
-            store._items = [concrete(entity, name, item) for item in store._items]
+            if isinstance(value, list):
+                entity._data[name] = [concrete(entity, name, item) for item in value]
+            else:
+                entity._data[name] = concrete(entity, name, value)
 
 
 def _all_slots(cls: type[Entity]) -> list[CPSlot]:

@@ -343,7 +343,6 @@ class Entity(_PropertyAttachments):
             self._label = label if label is not None else name
             self._comment = comment
             self._data: dict[str, Any] = {}
-            self._rels: dict[str, RelSet[Any]] = {}
             self._iri: str = ""  # minted by Model._bind below
             self._model: Model = m
             m._bind(self)
@@ -845,14 +844,6 @@ class Entity(_PropertyAttachments):
         self._model._set_item(self, "_data", spec.name, value)
         self._model._touch((self, spec.predicate))
 
-    def _store_for(self, spec: PropertySpec) -> RelSet[Any]:
-        """The (lazily created) RelSet backing a multi-valued property."""
-        store = self._rels.get(spec.name)
-        if store is None:
-            store = RelSet(self, spec)
-            self._model._set_item(self, "_rels", spec.name, store)
-        return store
-
     def _check_range(self, spec: PropertySpec, value: object) -> None:
         """Runtime mirror of the static range annotation."""
         from .terms import TermValue
@@ -974,7 +965,7 @@ class Entity(_PropertyAttachments):
                     if current is None:
                         setattr(self, name, implied)
                     continue
-                store = self._store_for(spec)
+                store = RelSet(self, spec)
                 if not any(
                     isinstance(value, type) and issubclass(value, implied)
                     for value in store
@@ -987,10 +978,7 @@ class Entity(_PropertyAttachments):
         for spec in self._effective_specs().values():
             if not spec.required:
                 continue
-            if spec.kind in {"object", "class"} and spec.max_count != 1:
-                if len(self._store_for(spec)) < max(1, spec.min_count):
-                    missing.append(spec.name)
-            elif spec.kind == "enum" and spec.max_count != 1:
+            if spec.is_many:
                 if len(self._data.get(spec.name, ())) < max(1, spec.min_count):
                     missing.append(spec.name)
             elif self._data.get(spec.name) is None:
@@ -1009,10 +997,7 @@ class Entity(_PropertyAttachments):
         for spec in self._effective_specs().values():
             if predicate is not None and spec.predicate != predicate:
                 continue
-            if spec.kind in {"object", "class"} and spec.max_count != 1:
-                for target in self._store_for(spec):
-                    yield spec, target
-            elif spec.kind == "enum" and spec.max_count != 1:
+            if spec.is_many:
                 for value in self._data.get(spec.name) or ():
                     yield spec, value
             else:

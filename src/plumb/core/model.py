@@ -170,22 +170,6 @@ class Model:
             self._undo.append(lambda: getattr(owner, attr).pop())
         getattr(owner, attr).append(value)
 
-    def _remove_item(self, owner: object, attr: str, value: Any) -> None:
-        items = getattr(owner, attr)
-        index = items.index(value)
-        if self._undo is not None:
-            self._undo.append(lambda: getattr(owner, attr).insert(index, value))
-        del items[index]
-
-    def _replace_items(self, owner: object, attr: str, values: list) -> None:
-        items = getattr(owner, attr)
-        if self._undo is not None:
-            previous = list(items)
-            self._undo.append(
-                lambda: getattr(owner, attr).__setitem__(slice(None), previous)
-            )
-        items[:] = values
-
     def _edit_triples(
         self,
         triples: _TriplesByPredicate,
@@ -227,8 +211,6 @@ class Model:
         entities = {
             item: (
                 _copy_collections(item._data),
-                dict(item._rels),
-                {key: list(store._items) for key, store in item._rels.items()},
                 item.label,
                 item.comment,
             )
@@ -242,13 +224,10 @@ class Model:
 
         def restore() -> None:
             self.__dict__.update(attributes)
-            for item, (data, relations, values, label, comment) in entities.items():
+            for item, (data, label, comment) in entities.items():
                 item._data = data
-                item._rels = relations
                 item._label = label
                 item._comment = comment
-                for key, items in values.items():
-                    item._rels[key]._items[:] = items
             for port, values in ports.items():
                 port.__dict__.update(values)
             for handle, values in assignments.items():

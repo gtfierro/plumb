@@ -97,7 +97,6 @@ def load_graph(
         entity._label = str(label_node) if label_node is not None else None
         entity._comment = str(comment_node) if comment_node is not None else None
         entity._data = {}
-        entity._rels = {}
         entity._named_points = {}
         name = _local_name(str(subject))
         if entity._label is None:
@@ -384,12 +383,8 @@ def _store_values(
 ) -> int:
     if not values:
         return 0
-    many = spec.max_count != 1 and spec.kind in {"object", "class", "enum"}
-    if many:
-        if spec.kind in {"object", "class"}:
-            entity._store_for(spec)._items.extend(values)
-        else:
-            entity._data[spec.name] = values
+    if spec.is_many:
+        entity._data[spec.name] = list(values)
         return len(values)
     if len(values) > 1 and strict:
         raise ModelingError(

@@ -228,7 +228,7 @@ def test_failed_constructor_unwinds_nested_writes_and_restores_existing_state(lo
         toy.Meter(feeds=feeds(), model=model)
 
     assert tuple(model) == original_entities
-    assert fan.fed_by is inverse
+    assert list(fan.fed_by) == original_links
     assert list(inverse) == original_links
     assert fan.comment == "Original"
     assert model.resolve() is before
