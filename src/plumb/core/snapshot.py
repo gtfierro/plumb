@@ -51,6 +51,13 @@ class Snapshot:
                 for predicate, triples in source._loaded_triples.items()
             }
             self.model._loaded_namespaces = source._loaded_namespaces
+            # Copy managed-triple and dependency tracking so materializing
+            # deferred intents into a loaded snapshot updates owned RDF with
+            # the same precision as live edits (including new ontology imports).
+            self.model._managed_triples = {
+                iri: triples.copy() for iri, triples in source._managed_triples.items()
+            }
+            self.model._loaded_dependencies = dict(source._loaded_dependencies)
 
     def copy(self, value: Any) -> Any:
         """Copy containers and remap entity references into this snapshot."""

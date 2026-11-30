@@ -45,11 +45,12 @@ validate.
 ## Load
 
 `Model.from_graph()` builds objects and owns the imported RDF. Use `graph()`
-to retrieve the RDF after edits. Its connections are already concrete, so
-`resolve()` copies and freezes them without invoking the planner, preserving
-original IRIs, unprojected RDF, and the loaded point projection.
-Deferred `connect()` and `model.system()` are unavailable, but its pipes and
-points are concrete, so it can be searched and walked directly. See
+to retrieve the RDF after edits. Existing connections are already concrete, so
+when no deferred intentions are added, `resolve()`, `graph()`, and `validate()`
+preserve original IRIs, unprojected RDF, and loaded point projections without
+invoking the planner. You can also extend a loaded model with deferred
+`connect()`, `port()`, `model.system()`, and domain configurations; resolution
+materializes the new intentions into a snapshot alongside all original RDF. See
 [Save, load, and edit models](../how-to/save-and-load.md).
 
 The internals are in `docs/architecture.md` in the repository.

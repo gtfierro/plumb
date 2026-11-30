@@ -70,11 +70,9 @@ def point_direction(cls: type[Entity]) -> str | None:
 
 class _S223Domain:
     def plan(self, model: Model) -> Plan | None:
-        # Loaded graphs and models without intentions need no planning.
-        # Return before importing solver223 so those paths do not load Z3.
-        if model._loaded_triples is not None or not (
-            model._connection_intents or model._port_intents
-        ):
+        # Return before importing solver223 whenever a model has no deferred
+        # intentions so plain/concrete loaded graphs never pay the Z3 import.
+        if not (model._connection_intents or model._port_intents):
             return None
         from .solver223 import plan_model
 
@@ -199,9 +197,6 @@ class _S223Domain:
             )
         if endpoint_owner(b).meta.model is not model:
             raise ModelingError("connection endpoints must belong to the same Model")
-        # Refuse before allocating ports, so the error names the connection
-        # rather than a port and a loaded graph is not snapshotted for nothing.
-        model._assert_accepts_connections()
         with model._atomic():
             if _is_equipment(a):
                 a = self._new_port(a, "out", medium)
@@ -228,10 +223,18 @@ class _S223Domain:
             )
 
     def finish_snapshot(self, model: Model) -> None:
-        if model._loaded_triples is not None:
-            return
         from .core import EnumValue
 
+        if model._loaded_triples is not None:
+            # For loaded snapshots, avoid rewriting pre-existing loaded
+            # properties; only refresh named-point references on entities that
+            # still hold deferred PortHandles from newly authored configurations.
+            for entity in model:
+                if entity.meta.registry._domain is not self:
+                    continue
+                if _has_deferred_named_points(entity):
+                    self.restore(entity, strict=True)
+            return
         for entity in model:
             if entity.meta.registry._domain is not self:
                 continue
@@ -539,6 +542,20 @@ class _S223Domain:
 
 
 S223_DOMAIN = _S223Domain()
+
+
+def _has_deferred_named_points(entity: Entity) -> bool:
+    """True if any named-point ref on ``entity`` still wraps an unresolved port."""
+    from .core.resolution import PortHandle
+
+    for ref in entity._named_points.values():
+        if isinstance(ref, PointRef) and isinstance(ref._port, PortHandle):
+            return True
+        if isinstance(ref, PointGroupRef) and any(
+            isinstance(item._port, PortHandle) for item in ref.points
+        ):
+            return True
+    return False
 
 
 def _is_equipment(endpoint: object) -> TypeGuard[Entity]:

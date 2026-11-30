@@ -1177,6 +1177,20 @@ def _materialize(build: Snapshot, plans: tuple[_Plan, ...]) -> None:
                 boundary = intent.source if source_inside else intent.target
                 point = point_entities[(id(boundary.owner), boundary.name)]
                 getattr(system, "has_boundary_connection_point").add(point)
+    # Propagate resolved medium to properties attached to newly materialized
+    # points and connections (matters for loaded snapshots where finish_snapshot
+    # deliberately skips pre-existing loaded entities).
+    if snapshot._loaded_triples is not None:
+        for host in (*authored_points.values(), *connection_entities.values()):
+            medium = getattr(host, terms.HAS_MEDIUM.attribute, None)
+            if medium is None:
+                continue
+            for prop in getattr(host, terms.HAS_PROPERTY.attribute, ()):
+                if (
+                    hasattr(type(prop), terms.OF_MEDIUM.attribute)
+                    and getattr(prop, terms.OF_MEDIUM.attribute) is None
+                ):
+                    setattr(prop, terms.OF_MEDIUM.attribute, medium)
     _place_deferred_links(snapshot, authored_points, connection_entities)
 
 
@@ -1292,11 +1306,20 @@ def _place_deferred_links(
         return value
 
     for entity in snapshot.entities:
-        for name, value in entity._data.items():
+        specs = type(entity)._effective_specs()
+        for name, value in list(entity._data.items()):
             if isinstance(value, list):
-                entity._data[name] = [concrete(entity, name, item) for item in value]
+                updated = [concrete(entity, name, item) for item in value]
+                if any(a is not b for a, b in zip(value, updated)):
+                    entity._data[name] = updated
+                    if snapshot._loaded_triples is not None and name in specs:
+                        snapshot._touch((entity, specs[name].predicate))
             else:
-                entity._data[name] = concrete(entity, name, value)
+                updated = concrete(entity, name, value)
+                if updated is not value:
+                    entity._data[name] = updated
+                    if snapshot._loaded_triples is not None and name in specs:
+                        snapshot._touch((entity, specs[name].predicate))
 
 
 def _all_slots(cls: type[Entity]) -> list[CPSlot]:

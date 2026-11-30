@@ -265,12 +265,22 @@ def test_new_ports_require_one_model(m):
     assert not m._port_intents
 
 
-def test_new_ports_are_refused_on_graph_backed_model(m):
+def test_new_ports_allocate_fresh_ports_on_graph_backed_model(m):
     connect(s223.Chiller("ch"), s223.Pump("p"))
     loaded = Model.from_graph(m.resolve().graph(), registries=s223.REGISTRY)
-    with pytest.raises(ModelingError, match="deferred S223/WaTr connections"):
-        connect(loaded["ch"], loaded["p"], ports="new")
-    assert not loaded._port_intents
+    extra = connect(
+        loaded["ch"],
+        loaded["p"],
+        name="bypass",
+        medium=enums.values.Fluid_Water,
+        ports="new",
+    )
+    assert extra is not None
+    resolved = loaded.resolve()
+    bypass = resolved.connection(extra)
+    assert bypass.medium is enums.values.Fluid_Water
+    assert len(resolved["ch"].ports) > len(loaded["ch"].ports) - 1
+    assert any(p.name == "ch-out-2" for p in resolved["ch"].ports)
 
 
 def test_equipment_medium_accepts_enum_values(m):

@@ -332,19 +332,15 @@ class Model:
             predicate is None or predicate == str(RDFS.comment)
         ):
             yield subject, RDFS.comment, Literal(entity.comment)
+        from .resolution import ConnectionHandle, PortHandle
+
         for spec, value in entity._property_values(predicate):
+            # Deferred handles have no concrete IRI until resolution replaces
+            # them with materialized points/connections in the snapshot.
+            if isinstance(value, (PortHandle, ConnectionHandle)):
+                continue
             _collect_value_dependency(spec.kind, value, dependencies)
             yield subject, URIRef(spec.predicate), _property_node(spec.kind, value)
-
-    def _assert_accepts_connections(self) -> None:
-        """Deferred connections need an authored, mutable model."""
-        self._assert_mutable()
-        if self._loaded_triples is not None:
-            raise ModelingError(
-                "deferred S223/WaTr connections cannot yet be added to a "
-                "graph-backed model; edit its concrete Connection and "
-                "ConnectionPoint objects instead"
-            )
 
     def _defer_connection(
         self,
@@ -359,7 +355,7 @@ class Model:
         from .points import endpoint_owner
         from .resolution import ConnectionHandle
 
-        self._assert_accepts_connections()
+        self._assert_mutable()
         source_owner = endpoint_owner(source)
         target_owner = endpoint_owner(target)
         if source_owner.meta.model is not self or target_owner.meta.model is not self:
@@ -403,11 +399,6 @@ class Model:
         from .resolution import PortHandle
 
         self._assert_mutable()
-        if self._loaded_triples is not None:
-            raise ModelingError(
-                "deferred S223/WaTr ports cannot yet be added to a "
-                "graph-backed model; create a concrete ConnectionPoint instead"
-            )
         directions = (direction,) if isinstance(direction, str) else direction
         if not directions or not set(directions).issubset({"in", "out", "bi"}):
             raise ValueError(
@@ -464,11 +455,7 @@ class Model:
 
     def system(self, name: str, *, label: str | None = None) -> _SystemScope:
         """Collect equipment created in a scope into an S223 System."""
-        if self._loaded_triples is not None:
-            raise ModelingError(
-                "deferred system scopes cannot yet be added to a graph-backed "
-                "model; create a concrete System and edit has_member instead"
-            )
+        self._assert_mutable()
         return _SystemScope(self, name, label=label)
 
     # -- lookup -----------------------------------------------------------
@@ -683,8 +670,14 @@ class Model:
         return snapshot
 
     def graph(self) -> rdflib.Graph:
-        """Return a fresh RDF graph, resolving authored connections as needed."""
-        if self._loaded_triples is not None:
+        """Return a fresh RDF graph, resolving deferred intentions as needed."""
+        # Fast path for concrete loaded models: emit the owned triples directly
+        # without cloning or invoking the planner. When a loaded model has
+        # newly authored deferred intents, resolve() materializes them into an
+        # isolated snapshot whose _loaded_triples preserves all original RDF.
+        if self._loaded_triples is not None and not (
+            self._connection_intents or self._port_intents
+        ):
             graph = rdflib.Graph()
             for prefix, namespace in self._loaded_namespaces:
                 graph.bind(prefix, namespace, replace=True)

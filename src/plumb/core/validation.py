@@ -103,10 +103,12 @@ def validate_model(
     """
     import shifty
 
-    # Resolve authored models before validation. Use the snapshot as a fallback
-    # when a SHACL focus node identifies a derived point or connection.
+    # Resolve models with deferred intentions (authored or extended loaded
+    # graphs) before validation. Concrete loaded graphs validate directly.
     shapes_graph = _resolve_shapes(model, shapes)
-    if model._loaded_triples is not None:
+    if model._loaded_triples is not None and not (
+        model._connection_intents or model._port_intents
+    ):
         data_graph = model.graph()
         fallback = None
     else:

@@ -301,16 +301,57 @@ def test_loaded_graph_can_be_validated_without_authoring_resolution():
     assert report.violations[0].entity is model["fan"]
 
 
-def test_graph_backed_model_rejects_uncommitted_solver_intentions():
-    from plumb.watr import Pump, Tank
+def test_graph_backed_model_resolves_added_connections_and_preserves_rdf():
+    from plumb.qudt import quantity_kinds, units
+    from plumb.watr import Pump, Tank, enums
 
     graph = Graph()
     graph.add((EX.pump, RDF.type, URIRef(Pump.meta.iri)))
     graph.add((EX.tank, RDF.type, URIRef(Tank.meta.iri)))
+    graph.add((EX.tank, EX.customTag, Literal("keep-me")))
     model = Model.from_graph(graph, registries=Pump.meta.registry)
 
-    with pytest.raises(ModelingError, match="cannot yet be added"):
-        connect(model["pump"], model["tank"])
+    handle = connect(model["pump"], model["tank"], medium=enums.values.Fluid_Water)
+    assert handle is not None
+    sensor = handle.sensor(
+        "flow", kind=quantity_kinds.VolumeFlowRate, unit=units.M3_PER_SEC
+    )
+    resolved = model.resolve()
+    pipe = resolved.connection(handle)
+    assert pipe.medium is enums.values.Fluid_Water
+    assert resolved[sensor.name].has_observation_location is pipe
+    assert resolved["pump"].find_next(Tank) is resolved["tank"]
+
+    out = model.graph()
+    assert (EX.tank, EX.customTag, Literal("keep-me")) in out
+    assert (
+        URIRef(resolved[sensor.name].meta.instance_iri),
+        URIRef("http://data.ashrae.org/standard223#hasObservationLocation"),
+        URIRef(pipe.meta.instance_iri),
+    ) in out
+    assert model.validate()
+
+
+def test_graph_backed_model_supports_domain_configs_and_systems():
+    from plumb import s223
+    from plumb.s223 import hvac
+
+    with Model("urn:existing#") as original:
+        s223.Fan("fan")
+    loaded = Model.from_graph(
+        original.graph(), registries=[s223.REGISTRY, hvac.REGISTRY]
+    )
+
+    with loaded.system("coil-loop") as loop:
+        coil = hvac.AirWaterCoolingCoil("coil", model=loaded)
+        connect(loaded["fan"], coil.air_inlet)
+    resolved = loaded.resolve()
+    assert resolved["fan"].find_next(hvac.AirWaterCoolingCoil) is resolved["coil"]
+    assert resolved["coil"].air_inlet.name == "air_inlet"
+    assert resolved.point(coil.air_inlet).owner is resolved["coil"]
+    assert loop.entity is not None
+    assert resolved["coil-loop"].has_boundary_connection_point
+    assert loaded.validate()
 
 
 @pytest.mark.parametrize(
