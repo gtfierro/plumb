@@ -9,13 +9,13 @@ optional UX overlays (``overlays``).
 from __future__ import annotations
 
 from pathlib import Path
-import hashlib
 
 import rdflib
 
 from . import overlays
-from .diagnostics import FILENAME as SUPPORT_FILE, CompilationError, support_report
-from .emit import emit_enums_module, emit_module
+from .artifacts import assemble_package, write_modules
+from .diagnostics import CompilationError
+from .emit import emit_module
 from .schema import SchemaIR, extract
 
 __all__ = [
@@ -62,12 +62,9 @@ def compile_modules(
             )
         from rdflib.compare import to_canonical_graph
 
-        canonical = to_canonical_graph(graph)
-        modules = compile_configurations(canonical, name=name, source=source)
-        modules["_shapes.ttl"] = (
-            "\n".join(sorted(canonical.serialize(format="nt").splitlines())) + "\n"
+        return compile_configurations(
+            to_canonical_graph(graph), name=name, source=source
         )
-        return modules
     from .stable import stable_graph
 
     # Stabilize blank-node labels and triple order before extraction and hashing.
@@ -91,25 +88,12 @@ def compile_modules(
 
         dependency = Symbols.load(resolved.base_module)
         link(ir, dependency, resolved)
-    modules = {"__init__.py": emit_module(ir, bindings, dependency=dependency)}
-    modules[SUPPORT_FILE] = support_report(
+    return assemble_package(
         graph,
-        ir.classes,
+        ir,
+        emit_module(ir, bindings, dependency=dependency),
         bindings=bindings.diagnostics if bindings else (),
-        connections=ir.connection_support,
     )
-    # Keep validation reproducible: generated packages carry the exact graph
-    # that their Python API and solver metadata were compiled from.
-    modules["_shapes.ttl"] = str(graph.serialize(format="turtle"))
-    from .symbols import FILENAME, export_symbols
-
-    modules[FILENAME] = export_symbols(
-        ir, graph_digest=hashlib.sha256(modules["_shapes.ttl"].encode()).hexdigest()
-    )
-    enums_source = emit_enums_module(ir)
-    if enums_source:
-        modules["enums.py"] = enums_source
-    return modules
 
 
 def compile_source(
@@ -136,7 +120,5 @@ def generate(
     """Compile and write a generated package; returns the package __init__."""
     out = Path(out_dir)
     modules = compile_modules(graph, name=name, source=source, overlay=overlay)
-    from .artifacts import write_modules
-
     write_modules(modules, out)
     return out / "__init__.py"

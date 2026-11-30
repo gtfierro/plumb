@@ -116,7 +116,6 @@ def main() -> None:
             built = stage / package
             target = ROOT / "src/plumb" / package
             files = json.loads((built / MANIFEST).read_text())["files"]
-            modules = {filename: (built / filename).read_text() for filename in files}
             if args.check:
                 previous = target / MANIFEST
                 old_files = (
@@ -133,6 +132,10 @@ def main() -> None:
                     ):
                         differences.append(f"{package}/{filename}")
             else:
+                modules = {
+                    filename: (built / filename).read_bytes().decode("utf-8")
+                    for filename in files
+                }
                 write_modules(modules, target)
         if differences:
             raise SystemExit("Generated output differs:\n" + "\n".join(differences))

@@ -18,6 +18,7 @@ from rdflib.namespace import SH
 
 from .. import terms223
 from . import naming
+from .artifacts import assemble_package
 from .constraints import (
     cardinality,
     class_groups,
@@ -31,10 +32,8 @@ from .emit import (
     constant_source,
 )
 from .ir import ClassIR, CPSlotIR, PointIR, PropIR, SchemaIR
-from .symbols import FILENAME, Symbols, export_symbols
+from .symbols import Symbols
 from . import s223 as adapter
-from .diagnostics import FILENAME as SUPPORT_FILE, support_report
-import hashlib
 
 CODEGEN = rdflib.Namespace("https://watermetadata.org/plumb/codegen#")
 _HAS_VALUE = rdflib.URIRef(terms223.HAS_VALUE.iri)
@@ -728,31 +727,26 @@ def compile_configurations(
         )
         for iri in terms
     }
-    shapes = "\n".join(sorted(graph.serialize(format="nt").splitlines())) + "\n"
-    return {
-        "__init__.py": "\n".join(lines) + "\n",
-        SUPPORT_FILE: support_report(
-            graph,
-            ir.classes,
-            quantities=quantity_records,
-            profiles=profiles,
-            connections=[
-                {
-                    "target": item.iri,
-                    "source": point.source,
-                    "path": str(_HAS_CONNECTION_POINT),
-                    "support": "solver",
-                    "projection": asdict(point),
-                    "asserted_directly": True,
-                }
-                for item in configurations
-                for point in item.points
-            ],
-        ),
-        FILENAME: export_symbols(
-            ir, graph_digest=hashlib.sha256(shapes.encode()).hexdigest()
-        ),
-    }
+    ir.connection_support = [
+        {
+            "target": item.iri,
+            "source": point.source,
+            "path": str(_HAS_CONNECTION_POINT),
+            "support": "solver",
+            "projection": asdict(point),
+            "asserted_directly": True,
+        }
+        for item in configurations
+        for point in item.points
+    ]
+    return assemble_package(
+        graph,
+        ir,
+        "\n".join(lines) + "\n",
+        shapes_format="nt",
+        quantities=quantity_records,
+        profiles=profiles,
+    )
 
 
 def _imported_profiles(graph: rdflib.Graph, dependency: Symbols) -> list[ClassIR]:

@@ -1,12 +1,13 @@
 """The ontology and configuration fronts share one effective constraint contract."""
 
+import hashlib
 import importlib
 import inspect
 import json
 import sys
 
 import pytest
-from rdflib import Graph
+from rdflib import Graph, OWL, RDF, URIRef
 
 from plumb import Model, ModelingError
 from plumb.core.errors import RangeError
@@ -56,6 +57,34 @@ def compiler(tmp_path, monkeypatch):
     for name in list(sys.modules):
         if name == "front_base" or name.startswith("front_result_"):
             sys.modules.pop(name, None)
+
+
+@pytest.mark.parametrize("configuration", [False, True])
+def test_package_hashes_the_single_serialized_shape_bundle(
+    compiler, monkeypatch, configuration
+):
+    build, root = compiler
+    ontology = URIRef("urn:extension" if configuration else "urn:front")
+    original = Graph.serialize
+    formats = []
+
+    def serialize(graph, *args, **kwargs):
+        if (ontology, RDF.type, OWL.Ontology) in graph:
+            formats.append(kwargs["format"])
+        return original(graph, *args, **kwargs)
+
+    monkeypatch.setattr(Graph, "serialize", serialize)
+    api = build(
+        'ex:Special a owl:Class ; rdfs:subClassOf ex:Owner ; rdfs:label "Café" .',
+        configuration=configuration,
+    )
+    package = root / api.__name__
+    shapes = (package / "_shapes.ttl").read_bytes()
+    assert "Café".encode() in shapes
+    assert json.loads((package / FILENAME).read_bytes())["graph_sha256"] == (
+        hashlib.sha256(shapes).hexdigest()
+    )
+    assert formats == ["nt" if configuration else "turtle"]
 
 
 @pytest.mark.parametrize("form", ["direct", "node", "and"])

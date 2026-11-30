@@ -109,6 +109,11 @@ constructor emitters. Named points use `ClassIR.points`; quantity-schema renderi
 remains in the configuration compiler. Runtime metadata and symbol exports read
 the same class records.
 
+Shared package assembly serializes the shapes once and records the SHA-256 of
+the emitted UTF-8 bytes in `_symbols.json`. Ontology packages use Turtle and
+configurations use sorted N-Triples, a subset of Turtle. Assembly includes the
+support report and the enumeration module when the package defines one.
+
 Both front ends use the same property refinement and Python descriptor renderer.
 `sh:hasValue` members accumulate, `sh:in` lists intersect (an empty list permits
 no values), and a more specific `sh:defaultValue` replaces an inherited default.
