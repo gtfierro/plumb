@@ -2,9 +2,11 @@
 
 from dataclasses import asdict
 
-from .ir import ClassIR, SchemaIR
+from .ir import ClassIR, SchemaIR, prop_record
 from .overlays import Overlay
 from .symbols import Symbols
+
+_NON_BEHAVIORAL_PROP_FIELDS = frozenset({"label", "definition", "ranges", "sources"})
 
 
 def link(ir: SchemaIR, dependency: Symbols, overlay: Overlay) -> None:
@@ -49,8 +51,10 @@ def link(ir: SchemaIR, dependency: Symbols, overlay: Overlay) -> None:
                 prop
                 for prop in symbol.own_props
                 if prop.predicate not in original_props
-                or _property(asdict(prop))
-                != _property(asdict(original_props[prop.predicate]))
+                or prop_record(prop, drop=_NON_BEHAVIORAL_PROP_FIELDS)
+                != prop_record(
+                    original_props[prop.predicate], drop=_NON_BEHAVIORAL_PROP_FIELDS
+                )
             ]
             symbol.cp_slots = [
                 slot for slot in symbol.cp_slots if slot not in original.cp_slots
@@ -88,27 +92,18 @@ def link(ir: SchemaIR, dependency: Symbols, overlay: Overlay) -> None:
 
 def _projection(symbol: ClassIR) -> dict:
     """Compare behavior rather than documentation, aliases, or source labels."""
-    item = asdict(symbol)
-    properties = {}
-    for prop in item["effective_props"].values():
-        properties[prop["predicate"]] = _property(prop)
     return {
         "parents": sorted(symbol.parent_iris),
         "ancestors": sorted(symbol.ancestor_iris),
-        "properties": properties,
-        "slots": item["cp_slots"],
-        "constraints": _expressions(item["cp_constraints"]),
+        "properties": {
+            prop.predicate: prop_record(prop, drop=_NON_BEHAVIORAL_PROP_FIELDS)
+            for prop in symbol.effective_props.values()
+        },
+        "slots": [asdict(slot) for slot in symbol.cp_slots],
+        "constraints": _expressions([asdict(expr) for expr in symbol.cp_constraints]),
         "abstract": symbol.abstract,
         "defaults": symbol.class_defaults,
         "maximum_ports": symbol.maximum_ports,
-    }
-
-
-def _property(prop: dict) -> dict:
-    return {
-        key: value
-        for key, value in prop.items()
-        if key not in {"label", "definition", "ranges", "sources"}
     }
 
 

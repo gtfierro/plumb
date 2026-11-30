@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Literal
+from dataclasses import asdict, dataclass, field
+from typing import Any, Literal
 
 from rdflib.term import Node
 
@@ -130,3 +130,24 @@ class SchemaIR:
 
     def class_names(self) -> set[str]:
         return {c.name for c in self.classes}
+
+
+_NODE_FIELDS = ("required_values", "default_values", "choices")
+
+
+def prop_record(prop: PropIR, *, drop: frozenset[str] = frozenset()) -> dict[str, Any]:
+    """Serialize a ``PropIR`` into a plain JSON-safe dictionary.
+
+    ``PropIR`` keeps SHACL constant values as live ``rdflib.term.Node`` objects
+    until emission so lexical forms and datatypes survive lowering. Export
+    (``symbols.py``), linking (``linking.py``), and package diffing
+    (``review.py``) all share this helper so they normalize those fields via
+    N3 in one place instead of drifting independently.
+    """
+    record = asdict(prop)
+    for key in drop:
+        record.pop(key, None)
+    for key in _NODE_FIELDS:
+        if key in record and record[key] is not None:
+            record[key] = [value.n3() for value in record[key]]
+    return record

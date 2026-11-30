@@ -17,7 +17,7 @@ from typing import Any
 from rdflib.namespace import SH
 
 from .diagnostics import FILENAME as SUPPORT_FILE, FORMAT as SUPPORT_FORMAT
-from .ir import CPConstraintIR
+from .ir import CPConstraintIR, prop_record
 from .symbols import FILENAME as SYMBOLS_FILE, Symbols
 
 
@@ -138,16 +138,12 @@ def _read(directory: Path) -> tuple[_Facts, _Facts]:
                 else None,
             }
             for prop in symbol.effective_props.values():
-                projection = asdict(prop)
-                for key in ("label", "definition", "sources"):
-                    projection.pop(key)
+                projection = prop_record(
+                    prop, drop=frozenset({"label", "definition", "sources"})
+                )
                 for key in ("required_values", "default_values", "choices"):
-                    values = projection[key]
-                    projection[key] = (
-                        _set(value.n3() for value in values)
-                        if values is not None
-                        else None
-                    )
+                    if projection[key] is not None:
+                        projection[key] = _set(projection[key])
                 for key in ("ranges", "enum_ranges", "term_ranges"):
                     projection[key] = _set(projection[key])
                 projection["range_groups"] = _set(

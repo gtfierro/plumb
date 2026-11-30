@@ -24,7 +24,6 @@ from dataclasses import asdict, replace
 
 import rdflib
 from rdflib import OWL, RDF, RDFS, SKOS, XSD, URIRef
-from rdflib.collection import Collection
 from rdflib.namespace import SH
 
 from .. import terms223
@@ -400,19 +399,18 @@ def _shape_target_classes(
 ) -> list[str]:
     """Classes required of a property's subjects or objects by SHACL.
 
-    Reads node shapes declaring ``target`` (``sh:targetSubjectsOf`` or
-    ``sh:targetObjectsOf``) ``prop`` whose focus nodes must have ``sh:class``
-    C, or satisfy an ``sh:or`` whose every member is an ``sh:class``.
+    Delegates to ``constraints.class_groups`` so ``sh:class``, ``sh:or``,
+    ``sh:and``, and ``sh:node`` targets are interpreted with the same rules
+    used for per-class property shapes.
     """
-    out: set[str] = set()
-    for shape in graph.subjects(target, prop):
-        out.update(_values(graph, shape, (SH["class"],)))
-        for members in graph.objects(shape, SH["or"]):
-            alternatives = list(Collection(graph, members))
-            classes = [graph.value(alt, SH["class"]) for alt in alternatives]
-            if alternatives and all(isinstance(c, URIRef) for c in classes):
-                out.update(str(c) for c in classes)
-    return sorted(out)
+    return sorted(
+        {
+            iri
+            for shape in graph.subjects(target, prop)
+            for group in class_groups(graph, shape)
+            for iri in group
+        }
+    )
 
 
 def _attach_prop(cls: ClassIR, ir: PropIR) -> None:

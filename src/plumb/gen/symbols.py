@@ -16,7 +16,16 @@ from typing import Any
 
 from rdflib.util import from_n3
 
-from .ir import ClassIR, CPConstraintIR, CPSlotIR, EnumIR, PointIR, PropIR, SchemaIR
+from .ir import (
+    ClassIR,
+    CPConstraintIR,
+    CPSlotIR,
+    EnumIR,
+    PointIR,
+    PropIR,
+    SchemaIR,
+    prop_record,
+)
 
 FILENAME = "_symbols.json"
 FORMAT = 3
@@ -194,13 +203,7 @@ def export_symbols(ir: SchemaIR, *, graph_digest: str) -> str:
         item.pop("effective_props")
         item["properties"] = []
         for name in sorted(symbol.effective_props):
-            prop = asdict(symbol.effective_props[name])
-            for key in ("required_values", "default_values", "choices"):
-                prop[key] = (
-                    [value.n3() for value in prop[key]]
-                    if prop[key] is not None
-                    else None
-                )
+            prop = prop_record(symbol.effective_props[name])
             key = hashlib.sha256(json.dumps(prop, sort_keys=True).encode()).hexdigest()
             properties[key] = prop
             item["properties"].append(key)
