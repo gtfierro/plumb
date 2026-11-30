@@ -14,34 +14,58 @@ the version is below 1.0, minor releases may change the public API.
   reports list these enforcement losses separately.
 - `make regen` refuses to publish such losses unless run with
   `REGEN_ARGS=--allow-enforcement-loss`.
+- `Model.from_graph()` now supports deferred `connect()`, `port()`, and
+  `model.system()` authoring on loaded S223/WaTr models, and hydrates typed
+  blank nodes while preserving their blank-node identity across edits,
+  snapshots, and validation.
+- External generated packages can register a `plumb.ontologies` entry point for
+  automatic registry discovery in `Model.from_graph()`.
 
 ### Changed
 
-- Constructing ordinary Brick equipment records only the changes needed for
-  rollback, including inverse links and edits to a loaded RDF graph. This
-  speeds up building models with many entities.
+- Entity construction and compound authoring operations on all models (plain
+  Brick and domain-backed S223/WaTr) share one O(writes) undo-log transaction,
+  recording only the links, names, intents, and loaded RDF triples actually
+  modified.
+- Importing generated packages and auto-discovering registries in
+  `Model.from_graph()` are now lazy: bundled `_shapes.ttl` graphs parse on
+  first validation or export, unrelated ontology packages are not imported
+  during discovery, and QUDT vocabularies load only when referenced.
 - Compiling with the S223 connector requires the vocabulary that the compiler
   and runtime interpret, listed once in `plumb.terms223`: connection and point
   classes, connection and property predicates, `Substance-Medium`, and
   composition terms. A missing term, or a predicate generated under a different
   Python name than the runtime reads, fails with an `adapter-vocabulary`
   diagnostic instead of making connection constraints validation-only.
-
 - A connection handle's `source`, `target`, `name`, and `identifier` are now
   read-only. Both direct assignment and `handle.assign(...)` reject changes to
   these fields. Use `connect()` to choose the endpoints and name.
-
 - `Model.from_graph()` now owns its imported RDF. Use `model.graph()` or
   `model.save()` to retrieve edits and inferred triples. A supplied rdflib
   graph remains independent of the model.
 
 ### Fixed
 
+- Flow sheets, traversal, and loaded S223/WaTr models share one bidirectional
+  connection topology, handling graphs that assert only one side of an inverse
+  pair (`isConnectionPointOf` / `connectsThrough` or `hasConnectionPoint` /
+  `connectsAt`).
 - Adding entities or vocabulary references to a loaded model records new
-  ontology imports and available versions, so mixed Brick and WaTr models
-  can be saved and reloaded with automatic registry selection.
+  ontology imports, available versions, and readable namespace prefixes, so
+  mixed Brick and S223/WaTr models save and reload cleanly.
 - Editing a comment or an inverse relationship on a loaded model preserves
   language tags, literal datatypes, and other RDF on the affected entities.
+- Editing `PortHandle.label` or `PortHandle.roles` invalidates cached
+  resolution and rolls back cleanly inside failed transactions.
+- Standalone `entity.port(...)` declarations resolve with their sensors, roles,
+  and system boundaries even without connections, and `Model.validate()`
+  resolves deferred intentions before collecting shapes so extension packages
+  referenced only on deferred handles or ports are included.
+- Traversal queries, class defaults, and sensor checks follow semantic RDF
+  ancestry (`.meta.is_a()`) rather than Python MRO shortcuts, and multi-parent
+  enum hierarchies resolve connection classes across all parents.
+- Ontology properties named `sensor` or `actuator` are renamed (`sensor_`,
+  `actuator_`) so generated descriptors cannot shadow `Entity` methods.
 
 ## [0.2.0] - 2026-11-01
 
