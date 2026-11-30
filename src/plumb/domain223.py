@@ -130,9 +130,10 @@ class _S223Domain:
                 medium = registry.resolve_enum(slot.medium)
                 # A shape class with enum descendants is a domain, not one
                 # exact value. Leave those points for the solver so adjacent
-                # intentions can select Water, Sludge, etc.
+                # intentions can select Water, Sludge, etc. Check value.parents
+                # (not only primary value.parent) for multi-parent enum DAGs.
                 if any(
-                    value.parent is medium for value in registry.enums_by_iri.values()
+                    medium in value.parents for value in registry.enums_by_iri.values()
                 ):
                     continue
                 already = sum(
@@ -410,7 +411,9 @@ class _S223Domain:
             sensor_class = registry.resolve(chosen) if chosen is not None else base
         elif not (
             isinstance(sensor_class, type)
-            and issubclass(sensor_class, base.meta.canonical)
+            and issubclass(sensor_class, Entity)
+            and hasattr(sensor_class, "_classinfo")
+            and sensor_class.meta.is_a(terms.SENSOR.iri)
         ):
             raise TypeError(
                 f"sensor_class must be a Sensor subclass, got {sensor_class!r}"

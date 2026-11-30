@@ -13,7 +13,7 @@ import re
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any, Generic, Literal, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Generic, Literal, TypeGuard, TypeVar, cast
 
 from .entity import Entity
 from .enums import EnumValue
@@ -63,6 +63,14 @@ def exact(value: T) -> Exact[T]:
 # -- filters ---------------------------------------------------------------
 
 
+def _is_generated_class(value: object) -> TypeGuard[type[Entity]]:
+    return (
+        isinstance(value, type)
+        and issubclass(value, Entity)
+        and hasattr(value, "_classinfo")
+    )
+
+
 def type_matches(entity: object, entity_type: object) -> bool:
     """Apply the searched-type argument of a find method to ``entity``."""
     if entity_type is None:
@@ -71,6 +79,10 @@ def type_matches(entity: object, entity_type: object) -> bool:
         return type(entity) is entity_type.value
     if isinstance(entity_type, tuple):
         return any(type_matches(entity, item) for item in entity_type)
+    # Use semantic RDF ancestry rather than Python isinstance so classes whose
+    # C3 MRO repair dropped an RDF superclass still match queries for it.
+    if isinstance(entity, Entity) and _is_generated_class(entity_type):
+        return entity.meta.is_a(entity_type)
     return isinstance(entity, cast(type, entity_type))
 
 
@@ -144,6 +156,12 @@ def _scalar_matches(value: object, expected: object) -> bool:
         pattern = cast(re.Pattern[str], expected)
         return isinstance(value, str) and pattern.search(value) is not None
     if isinstance(expected, type):
+        if _is_generated_class(expected):
+            if _is_generated_class(value):
+                return value.meta.is_a(expected)
+            if isinstance(value, Entity):
+                return value.meta.is_a(expected)
+            return False
         if isinstance(value, type):
             return issubclass(value, expected)
         return isinstance(value, expected)

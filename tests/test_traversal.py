@@ -60,6 +60,68 @@ def test_exact_class_filter_matches_related_entities_of_that_class(site):
     assert site.find_all(has_point=exact(toy.Point)) == []
 
 
+def test_filters_and_class_defaults_respect_repaired_rdf_ancestry():
+    from plumb.core import ClassInfo, Entity, OntologyInfo, PropertySpec, Registry, Rel
+
+    ontology = OntologyInfo("Repaired", "urn:repaired")
+    registry = Registry(ontology)
+
+    p_has_part = PropertySpec(
+        name="has_part", predicate="urn:repaired#hasPart", kind="object"
+    )
+    p_has_process = PropertySpec(
+        name="has_process",
+        predicate="urn:repaired#hasProcess",
+        kind="class",
+        ranges=("Process",),
+    )
+
+    class Process(Entity):
+        _classinfo = ClassInfo("urn:repaired#Process", ontology, registry)
+
+    class DroppedParent(Entity):
+        _classinfo = ClassInfo(
+            "urn:repaired#DroppedParent",
+            ontology,
+            registry,
+            ancestor_iris=(Process.meta.iri,),
+        )
+
+    # Simulate C3 MRO repair: RepairedChild is semantically a DroppedParent
+    # and Process in RDF without Python-inheriting from DroppedParent.
+    class RepairedChild(Entity):
+        _classinfo = ClassInfo(
+            "urn:repaired#RepairedChild",
+            ontology,
+            registry,
+            ancestor_iris=(DroppedParent.meta.iri, Process.meta.iri),
+        )
+
+    class Unit(Entity):
+        _classinfo = ClassInfo(
+            "urn:repaired#Unit",
+            ontology,
+            registry,
+            properties=(p_has_part, p_has_process),
+            class_defaults=(("has_process", "DroppedParent"),),
+        )
+        has_part: Rel[Entity] = Rel(p_has_part)
+        has_process: Rel[type[Entity]] = Rel(p_has_process)
+
+    assert not issubclass(RepairedChild, DroppedParent)
+    with Model("urn:repaired/site#") as model:
+        child = RepairedChild("child")
+        unit = Unit("unit", has_part=[child], has_process=[RepairedChild])
+
+    assert model.find_all(DroppedParent) == [child]
+    assert model.find_all(exact(DroppedParent)) == []
+    assert model.find_all(type=DroppedParent) == [child]
+    assert model.find_all(has_part=DroppedParent) == [unit]
+    assert model.find_all(has_process=DroppedParent) == [unit]
+    # RepairedChild already satisfies the DroppedParent class default semantically.
+    assert list(unit.has_process) == [RepairedChild]
+
+
 def test_filter_vocabulary(site):
     ahu, fan = site["ahu"], site["fan"]
 

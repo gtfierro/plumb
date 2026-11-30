@@ -959,7 +959,10 @@ class Entity(_PropertyAttachments):
                     continue
                 store = RelSet(self, spec)
                 if not any(
-                    isinstance(value, type) and issubclass(value, implied)
+                    isinstance(value, type)
+                    and issubclass(value, Entity)
+                    and hasattr(value, "_classinfo")
+                    and value.meta.is_a(implied)
                     for value in store
                 ):
                     store.add(implied)
