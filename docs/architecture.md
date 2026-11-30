@@ -188,7 +188,8 @@ compiler separately renders quantity schemas. Symbol exports use those same
 class records.
 
 `core/points.py` supplies descriptors and references for shape-defined ports.
-`core/shape_constraints.py` enforces constructive values on equipment.
+`PropertySpec` carries constructive SHACL value constraints (`sh:hasValue`,
+`sh:defaultValue`, `sh:in`) enforced directly by the property descriptors.
 `core/property_schema.py` validates quantities and atomically creates independent
 properties on equipment, points, or connections. `QuantityAmount` carries an
 explicit unit; compiled QUDT dimension metadata checks compatibility without

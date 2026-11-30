@@ -296,7 +296,6 @@ class Entity(_PropertyAttachments):
 
     meta = _MetaDescriptor()
     _point_declarations: ClassVar[dict[str, Any]] = {}
-    _shape_constraints: ClassVar[tuple[Any, ...]] = ()
     _shape_max_ports: ClassVar[int | None] = None
 
     def __init_subclass__(cls, **kwargs: Any) -> None:
@@ -349,10 +348,10 @@ class Entity(_PropertyAttachments):
             self._model: Model = m
             m._bind(self)
             self._named_points: dict[str, Any] = {}
-            if self._shape_constraints:
-                from .shape_constraints import initial_values
+            if initial := self._initial_specs():
+                from .relations import _initial_values
 
-                props = initial_values(self, props)
+                props = _initial_values(self, props, initial)
             for key, value in props.items():
                 descriptor = getattr(type(self), key, None)
                 if not isinstance(
@@ -827,6 +826,19 @@ class Entity(_PropertyAttachments):
                     specs[spec.name] = spec
         cls._specs_cache = specs  # type: ignore[attr-defined]
         return specs
+
+    @classmethod
+    def _initial_specs(cls) -> tuple[PropertySpec, ...]:
+        """Specs carrying ``sh:hasValue`` or ``sh:defaultValue``, cached per class."""
+        cached = cls.__dict__.get("_initial_specs_cache")
+        if cached is None:
+            cached = tuple(
+                spec
+                for spec in cls._effective_specs().values()
+                if spec.required_values or spec.default_values
+            )
+            cls._initial_specs_cache = cached  # type: ignore[attr-defined]
+        return cached
 
     def _set_property(self, spec: PropertySpec, value: Any) -> None:
         """Write a validated property value and publish its RDF change."""

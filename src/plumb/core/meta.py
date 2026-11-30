@@ -11,7 +11,7 @@ the same data, so hover-docs and runtime introspection can never disagree.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Any, Literal
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -110,6 +110,30 @@ class PropertySpec:
     """True when the value may name a deferred endpoint (a port, declared
     point, or connection handle) that resolution replaces with the concrete
     connection point or connection, e.g. a sensor's observation location."""
+
+    # Constructive SHACL value constraints live directly on PropertySpec rather
+    # than in a parallel per-class table. Because the compiler materializes
+    # narrowed or MRO-repaired PropIRs as own_props on subclasses, normal MRO
+    # lookup via _effective_specs() always yields the exact effective value
+    # rules in O(1) without scanning every cardinality-only property.
+    required_values: tuple[Any, ...] = ()
+    """``sh:hasValue`` members inserted at construction and protected on edit."""
+
+    default_values: tuple[Any, ...] = ()
+    """``sh:defaultValue`` authoring defaults applied only at construction."""
+
+    choices: tuple[Any, ...] | None = None
+    """Finite allowed value set from ``sh:in``, or ``None`` when unrestricted."""
+
+    @property
+    def is_many(self) -> bool:
+        """True when this attribute stores a collection rather than a scalar."""
+        return self.kind in {"object", "class", "enum"} and self.max_count != 1
+
+    @property
+    def has_value_constraints(self) -> bool:
+        """True when mutation must enforce ``sh:hasValue`` or ``sh:in``."""
+        return bool(self.required_values or self.choices is not None)
 
 
 @dataclass(frozen=True)

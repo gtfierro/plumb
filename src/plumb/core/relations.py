@@ -56,10 +56,8 @@ class RelSet(Generic[T]):
         for item in proposed:
             owner._check_range(spec, item)
         _check_maximum(owner, spec, len(proposed))
-        if owner._shape_constraints:
-            from .shape_constraints import check_values
-
-            check_values(owner, spec.name, proposed)
+        if spec.has_value_constraints:
+            _check_value_constraints(owner, spec, proposed)
         added = [item for item in proposed if item not in self._items]
         removed = [item for item in self._items if item not in proposed]
         edits = [(owner, spec.predicate)]
@@ -318,10 +316,8 @@ class EnumValues(Generic[V]):
         for value in values:
             _check_enum(owner, self._spec, value)
         _check_maximum(owner, self._spec, len(values))
-        if owner._shape_constraints:
-            from .shape_constraints import check_values
-
-            check_values(owner, self._spec.name, values)
+        if self._spec.has_value_constraints:
+            _check_value_constraints(owner, self._spec, values)
         owner._set_property(self._spec, values)
 
     def add(self, *items: V) -> None:
@@ -453,10 +449,107 @@ def _check_enum(obj: Entity, spec: PropertySpec, value: object) -> None:
 
 def _check_scalar(obj: Entity, spec: PropertySpec, value: object) -> None:
     _check_maximum(obj, spec, int(value is not None))
-    if obj._shape_constraints:
-        from .shape_constraints import check_values
+    if spec.has_value_constraints:
+        _check_value_constraints(obj, spec, [] if value is None else [value])
 
-        check_values(obj, spec.name, value)
+
+def _check_value_constraints(
+    entity: Entity, spec: PropertySpec, values: list[Any]
+) -> None:
+    """Enforce ``sh:hasValue`` and ``sh:in`` directly from ``spec``.
+
+    Minimum counts are intentionally omitted here: they are enforced at
+    constructor completion and SHACL validation so live edits may briefly
+    remove one endpoint while rerouting a connection.
+    """
+    from .errors import ModelingError
+
+    source = ", ".join(spec.sources)
+    keys = {_value_key(value) for value in values}
+    if any(_value_key(required) not in keys for required in spec.required_values):
+        raise ModelingError(
+            f"{entity.name}.{spec.name}: missing sh:hasValue member ({source})"
+        )
+    if spec.choices is not None:
+        allowed = {_value_key(choice) for choice in spec.choices}
+        if any(_value_key(value) not in allowed for value in values):
+            raise ModelingError(
+                f"{entity.name}.{spec.name}: value is outside sh:in ({source})"
+            )
+
+
+def _initial_values(
+    entity: Entity, supplied: dict[str, Any], specs: tuple[PropertySpec, ...]
+) -> dict[str, Any]:
+    """Merge ``sh:defaultValue`` and ``sh:hasValue`` into constructor kwargs.
+
+    Supplied values replace defaults, while ``sh:hasValue`` members always
+    accumulate on multi-valued properties. Applied only during construction,
+    never during RDF hydration (which must faithfully reflect loaded triples).
+    """
+    values = dict(supplied)
+    for spec in specs:
+        required = [
+            _resolve_spec_value(entity, spec.kind, value)
+            for value in spec.required_values
+        ]
+        current = values.get(spec.name)
+        if current is None and spec.default_values:
+            current = tuple(
+                _resolve_spec_value(entity, spec.kind, value)
+                for value in spec.default_values
+            )
+        if current is None and not required:
+            continue
+        if spec.is_many:
+            current = _collection(entity, spec, () if current is None else current)
+            keys = {_value_key(value) for value in current}
+            for value in required:
+                if _value_key(value) not in keys:
+                    current.append(value)
+                    keys.add(_value_key(value))
+        else:
+            if isinstance(current, tuple):
+                current = current[0] if current else None
+            if current is None and required:
+                current = required[0]
+        if current is not None:
+            values[spec.name] = current
+    return values
+
+
+def _resolve_spec_value(entity: Entity, kind: str, value: Any) -> Any:
+    """Resolve a module-level ``TermValue`` constant into a class or enum."""
+    from .errors import ModelingError
+    from .terms import TermValue
+
+    if isinstance(value, TermValue):
+        registry = entity.meta.registry
+        if kind == "class":
+            try:
+                return registry.by_iri[value.iri]
+            except KeyError:
+                raise ModelingError(
+                    f"{entity.name}: unlinked class default {value.iri}"
+                ) from None
+        if kind == "enum":
+            return registry.resolve_enum(value.iri)
+    return value
+
+
+def _value_key(value: Any) -> Any:
+    """Semantic equality key so TermValue, Entity, EnumValue, and bool compare cleanly."""
+    from .entity import Entity
+
+    if isinstance(value, type) and issubclass(value, Entity):
+        return ("iri", value.meta.iri)
+    if isinstance(value, Entity):
+        return ("iri", value.meta.instance_iri)
+    if hasattr(value, "iri"):
+        return ("iri", value.iri)
+    if isinstance(value, bool):
+        return ("bool", value)
+    return ("literal", value)
 
 
 def _check_maximum(obj: Entity, spec: PropertySpec, count: int) -> None:
@@ -551,10 +644,8 @@ def _check_inverse(owner: Entity, spec: PropertySpec, target: object) -> None:
             )
         values = [owner]
     _check_maximum(target, desc.spec, len(values))
-    if target._shape_constraints:
-        from .shape_constraints import check_values
-
-        check_values(target, desc.spec.name, values if isinstance(desc, Rel) else owner)
+    if desc.spec.has_value_constraints:
+        _check_value_constraints(target, desc.spec, values)
 
 
 def _link_inverse(

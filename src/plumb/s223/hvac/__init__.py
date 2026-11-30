@@ -10,7 +10,6 @@ from plumb.core import (Entity as _EntityBase, ClassInfo as _ClassInfo, CPSlot a
     PropertySchema as _PropertySchema, QuantityDefinition as _QuantityDefinition,
     QuantityAmount as _QuantityAmount, TermValue as _TermValue, EnumValue as _EnumValue, DeferredEndpoint as _DeferredEndpoint)
 from plumb.core.points import PointDeclaration as _PointDeclaration, PointRef as _PointRef, PointGroupRef as _PointGroupRef
-from plumb.core.shape_constraints import ShapeValues as _ShapeValues
 from plumb.qudt import units as _units, quantity_kinds as _kinds
 ONTOLOGY = _OntologyInfo('HVAC', 'https://watermetadata.org/plumb/hvac#', source='ontology/hvac.ttl')
 _REGISTRY = _Registry(ONTOLOGY)

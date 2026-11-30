@@ -56,8 +56,6 @@ _REGISTRY._schema_covers_dependencies = True
 
 from plumb.core import DeferredEndpoint as _DeferredEndpoint
 
-from plumb.core.shape_constraints import ShapeValues as _ShapeValues
-
 from . import enums as enums
 
 _REGISTRY.register_enums(enums)
@@ -231,14 +229,6 @@ class Concept_2(_EntityBase):
 
     type__2: _Rel[_EntityBase] = _Rel(_P_Concept_2_type__2)
     """type__2 (http://www.w3.org/1999/02/22-rdf-syntax-ns#type)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -523,30 +513,6 @@ class Datatype(Concept_2):
 
     vb_name: _Lit[str] = _Lit(_P_Datatype_vb_name)
     """Visual Basic name (http://qudt.org/schema/qudt/vbName)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -656,31 +622,6 @@ class StructuredDatatype(Datatype):
 
     element_datatype: _RelOne[Datatype] = _RelOne(_P_StructuredDatatype_element_datatype)
     """element datatype (http://qudt.org/schema/qudt/elementDatatype)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -777,31 +718,6 @@ class AbstractDatatype(StructuredDatatype):
         parent_iris=('http://qudt.org/schema/qudt/StructuredDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_AbstractQuantityKind_alt_symbol = _PropertySpec(
     name='alt_symbol',
@@ -893,15 +809,6 @@ class AbstractQuantityKind(Concept_2):
 
     symbol: _RelOne[_EntityBase] = _RelOne(_P_AbstractQuantityKind_symbol)
     """symbol (http://qudt.org/schema/qudt/symbol)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/AbstractQuantityKind-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -1102,9 +1009,6 @@ class Actuator(Equipment, _BASE.Actuator):
         parent_iris=('http://data.ashrae.org/standard223#Equipment',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('actuated_by_property', 'b244bc874756dd5dc97be3617, bb12f7647c7a4f02d88af0ad0', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -1208,9 +1112,6 @@ class UnitProcess(Equipment):
 
     has_process: _Rel[type[Process]] = _Rel(_P_UnitProcess_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -1283,9 +1184,6 @@ class Reactor(Tank, UnitProcess):
             _CPSlot(cp_class='OutletConnectionPoint', direction='out', medium='http://data.ashrae.org/standard223#Mix-Fluid', medium_options=(), min_count=1, max_count=None),
         ),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class AerationBasin(Reactor):
     """A basin in a biological treatment train where air or oxygen is transferred into the mixed liquor to sustain the aerobic biomass. Named for the aeration equipment installed, not for the regime it is run in: a swing zone with diffusers that is operated unaerated is still an aeration basin, carrying Role-Anoxic.
@@ -1302,9 +1200,6 @@ class AerationBasin(Reactor):
         parent_iris=('https://watermetadata.org/ontology/watr#Reactor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Aeration'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -1375,9 +1270,6 @@ class Digester(Reactor):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Digestion'), ('has_treatment_objective', 'TreatmentObjective_Stabilization')),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -1447,9 +1339,6 @@ class AerobicDigester(Digester):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Digester', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_AerobicDigestion'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 _P_CoordinateSystem_coordinate_center = _PropertySpec(
     name='coordinate_center',
@@ -1480,14 +1369,6 @@ class CoordinateSystem(Concept_2):
 
     coordinate_center: _Rel[CoordinateCenterKind] = _Rel(_P_CoordinateSystem_coordinate_center)
     """coordinate center (http://qudt.org/schema/qudt/coordinateCenter)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -1549,14 +1430,6 @@ class AerospaceCoordinateSystem(CoordinateSystem):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/CoordinateSystem',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/CoordinateSystem', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2004/02/skos/core#Concept'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class AirHandlingUnit(Equipment, _BASE.AirHandlingUnit):
@@ -1646,9 +1519,6 @@ class SeparationTank(Tank, UnitProcess):
         ),
         class_defaults=(('has_process', 'Process_Separation'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -1718,9 +1588,6 @@ class AirStripper(SeparationTank):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#SeparationTank', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Stripping'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class HeatPump(Equipment, _BASE.HeatPump):
     """A piece of `Equipment` that heats or cools spaces by transferring thermal energy from one thermal environment to another using a reversible refrigeration cycle.
@@ -1770,31 +1637,6 @@ class AlgebraicDatatype(StructuredDatatype):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/StructuredDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class EnumeratedValue_2(_EntityBase):
@@ -1904,9 +1746,6 @@ class Verifiable(Aspect):
 
     wikidata_match: _RelOne[_EntityBase] = _RelOne(_P_Verifiable_wikidata_match)
     """Wikidata match (http://qudt.org/schema/qudt/wikidataMatch)"""
-    _shape_constraints = (
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -2002,12 +1841,6 @@ class EnumeratedValue(EnumeratedValue_2, Verifiable):
 
     symbol: _RelOne[_EntityBase] = _RelOne(_P_EnumeratedValue_symbol)
     """symbol (http://qudt.org/schema/qudt/symbol)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -2062,12 +1895,6 @@ class AlignmentType(EnumeratedValue):
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class AnaerobicDigester(Digester):
     """A container to promote decomposition of organic waste in anaerobic conditions
@@ -2084,9 +1911,6 @@ class AnaerobicDigester(Digester):
         parent_iris=('https://watermetadata.org/ontology/watr#Digester',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Digester', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_AnaerobicDigestion'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 _P_Unit_alt_symbol = _PropertySpec(
@@ -2552,30 +2376,6 @@ class Unit(Concept_2, Verifiable):
 
     unit_for_quantity_kind: _Rel[QuantityKind] = _Rel(_P_Unit_unit_for_quantity_kind)
     """unit for quantity kind (http://qudt.org/schema/qudt/unitForQuantityKind)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier', 'http://qudt.org/schema/qudt/Unit-conversionMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier_sn', 'http://qudt.org/schema/qudt/Unit-conversionMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset', 'http://qudt.org/schema/qudt/Unit-conversionOffset', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset_sn', 'http://qudt.org/schema/qudt/Unit-conversionOffsetSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('factor_unit_scalar', 'http://qudt.org/schema/qudt/Unit-factorUnitScalar', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_dimension_vector', 'http://qudt.org/schema/qudt/Unit-hasDimensionVector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/Unit-hasQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/Unit-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix', 'http://qudt.org/schema/qudt/Unit-prefix', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_denominator', 'http://qudt.org/schema/qudt/Unit-qkdvDenominator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_numerator', 'http://qudt.org/schema/qudt/Unit-qkdvNumerator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scaling_of', 'http://qudt.org/schema/qudt/Unit-scalingOf', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Unit-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Unit-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('ucum_code', 'http://qudt.org/schema/qudt/Unit-ucumCode', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -2716,30 +2516,6 @@ class DimensionlessUnit(Unit):
         parent_iris=('http://qudt.org/schema/qudt/Unit',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Unit', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier', 'http://qudt.org/schema/qudt/Unit-conversionMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier_sn', 'http://qudt.org/schema/qudt/Unit-conversionMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset', 'http://qudt.org/schema/qudt/Unit-conversionOffset', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset_sn', 'http://qudt.org/schema/qudt/Unit-conversionOffsetSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('factor_unit_scalar', 'http://qudt.org/schema/qudt/Unit-factorUnitScalar', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_dimension_vector', 'http://qudt.org/schema/qudt/Unit-hasDimensionVector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/Unit-hasQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/Unit-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix', 'http://qudt.org/schema/qudt/Unit-prefix', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_denominator', 'http://qudt.org/schema/qudt/Unit-qkdvDenominator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_numerator', 'http://qudt.org/schema/qudt/Unit-qkdvNumerator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scaling_of', 'http://qudt.org/schema/qudt/Unit-scalingOf', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Unit-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Unit-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('ucum_code', 'http://qudt.org/schema/qudt/Unit-ucumCode', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class AngleUnit(DimensionlessUnit):
     """Angle unit
@@ -2755,30 +2531,6 @@ class AngleUnit(DimensionlessUnit):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/DimensionlessUnit',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/DimensionlessUnit', 'http://qudt.org/schema/qudt/Unit', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier', 'http://qudt.org/schema/qudt/Unit-conversionMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier_sn', 'http://qudt.org/schema/qudt/Unit-conversionMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset', 'http://qudt.org/schema/qudt/Unit-conversionOffset', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset_sn', 'http://qudt.org/schema/qudt/Unit-conversionOffsetSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('factor_unit_scalar', 'http://qudt.org/schema/qudt/Unit-factorUnitScalar', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_dimension_vector', 'http://qudt.org/schema/qudt/Unit-hasDimensionVector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/Unit-hasQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/Unit-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix', 'http://qudt.org/schema/qudt/Unit-prefix', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_denominator', 'http://qudt.org/schema/qudt/Unit-qkdvDenominator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_numerator', 'http://qudt.org/schema/qudt/Unit-qkdvNumerator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scaling_of', 'http://qudt.org/schema/qudt/Unit-scalingOf', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Unit-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Unit-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('ucum_code', 'http://qudt.org/schema/qudt/Unit-ucumCode', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class Electrode(Equipment):
@@ -2896,34 +2648,6 @@ class Array(StructuredDatatype):
 
     value: _Rel[_EntityBase] = _Rel(_P_Array_value)
     """value (http://qudt.org/schema/qudt/value)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -3043,15 +2767,6 @@ class DataItem(Concept_2):
 
     value: _RelOne[_EntityBase] = _RelOne(_P_DataItem_value)
     """value (http://qudt.org/schema/qudt/value)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -3161,18 +2876,6 @@ class List(DataItem):
 
     quantity_: _RelOne[Quantity] = _RelOne(_P_List_quantity_)
     """quantity (http://qudt.org/schema/qudt/quantity)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_unit', 'http://qudt.org/schema/qudt/MaybeUnitPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('quantity_', 'http://qudt.org/schema/qudt/MaybeQuantityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -3241,18 +2944,6 @@ class Array2DvalueList(List):
         parent_iris=('http://qudt.org/schema/qudt/List',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/DataItem', 'http://qudt.org/schema/qudt/List', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_unit', 'http://qudt.org/schema/qudt/MaybeUnitPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('quantity_', 'http://qudt.org/schema/qudt/MaybeQuantityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class ArrayDataOrder(EnumeratedValue):
     """Array data order
@@ -3268,12 +2959,6 @@ class ArrayDataOrder(EnumeratedValue):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_CompositeDatatype_alignment = _PropertySpec(
@@ -3319,32 +3004,6 @@ class CompositeDatatype(StructuredDatatype):
 
     padding: _RelOne[PaddingType] = _RelOne(_P_CompositeDatatype_padding)
     """padding (http://qudt.org/schema/qudt/padding)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -3445,32 +3104,6 @@ class ArrayType(CompositeDatatype):
         parent_iris=('http://qudt.org/schema/qudt/CompositeDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class AspectClass(_EntityBase):
     """Aspect Class
@@ -3535,34 +3168,6 @@ class AssociativeArray(Array):
         parent_iris=('http://qudt.org/schema/qudt/Array',),
         ancestor_iris=('http://qudt.org/schema/qudt/Array', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_ModalCue_duration = _PropertySpec(
     name='duration',
@@ -3592,13 +3197,6 @@ class ModalCue(EnumeratedValue):
 
     duration: _RelOne[_EntityBase] = _RelOne(_P_ModalCue_duration)
     """duration (http://qudt.org/schema/qudt/duration)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('duration', 'http://qudt.org/schema/qudt/ModalCue-duration', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -3671,14 +3269,6 @@ class AuralCue(ModalCue):
 
     sound: _Lit[str] = _Lit(_P_AuralCue_sound)
     """sound (http://qudt.org/schema/qudt/sound)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('duration', 'http://qudt.org/schema/qudt/ModalCue-duration', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('sound', 'http://qudt.org/schema/qudt/AuralCue-sound', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -3737,12 +3327,6 @@ class AxialOrientationType(EnumeratedValue):
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 ExternalReference = _BASE.ExternalReference
 
@@ -3763,15 +3347,6 @@ class Graph(DataItem):
         parent_iris=('http://qudt.org/schema/qudt/DataItem',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/DataItem', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class Tree(Graph):
     """Tree Type
@@ -3787,15 +3362,6 @@ class Tree(Graph):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Graph',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/DataItem', 'http://qudt.org/schema/qudt/Graph', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_BalancedTree_max_depth = _PropertySpec(
@@ -3827,16 +3393,6 @@ class BalancedTree(Tree):
 
     max_depth: _Lit[int] = _Lit(_P_BalancedTree_max_depth)
     """max depth (http://qudt.org/schema/qudt/maxDepth)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_depth', 'http://qudt.org/schema/qudt/BalancedTree-maxDepth', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -3949,16 +3505,6 @@ class BaseDimensionMagnitude(Concept_2):
 
     vector_magnitude: _Lit[float] = _Lit(_P_BaseDimensionMagnitude_vector_magnitude)
     """vector magnitude (http://qudt.org/schema/qudt/vectorMagnitude)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_base_quantity_kind', 'http://qudt.org/schema/qudt/BaseDimensionMagnitude-hasBaseQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vector_magnitude', 'http://qudt.org/schema/qudt/BaseDimensionMagnitude-vectorMagnitude', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
     def __init__(
         self,
@@ -4074,9 +3620,6 @@ class DewateringUnit(UnitProcess):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_treatment_objective', 'TreatmentObjective_Dewatering'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class BeltFilterPress(DewateringUnit):
     """A dewatering unit that uses a belt system to separate solids from liquids
@@ -4093,9 +3636,6 @@ class BeltFilterPress(DewateringUnit):
         parent_iris=('https://watermetadata.org/ontology/watr#DewateringUnit',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#DewateringUnit', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Filtration'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -4166,9 +3706,6 @@ class Thickener(UnitProcess):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_treatment_objective', 'TreatmentObjective_Thickening'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class BeltThickener(Thickener):
     """A thickener that uses a belt system to separate solids from liquids
@@ -4185,9 +3722,6 @@ class BeltThickener(Thickener):
         parent_iris=('https://watermetadata.org/ontology/watr#Thickener',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Thickener', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Filtration'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -4405,41 +3939,6 @@ class ScalarDatatype(Datatype):
 
     rdfs_datatype: _RelOne[_EntityBase] = _RelOne(_P_ScalarDatatype_rdfs_datatype)
     """rdfs datatype (http://qudt.org/schema/qudt/rdfsDatatype)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -4584,43 +4083,6 @@ class NumericType(ScalarDatatype):
 
     signedness: _RelOne[SignednessType] = _RelOne(_P_NumericType_signedness)
     """signedness (http://qudt.org/schema/qudt/signedness)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -4741,41 +4203,6 @@ class OrdinalType(ScalarDatatype):
         parent_iris=('http://qudt.org/schema/qudt/ScalarDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class IntegerDatatype(NumericType, OrdinalType):
     """Integer Datatype
@@ -4792,43 +4219,6 @@ class IntegerDatatype(NumericType, OrdinalType):
         parent_iris=('http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType'),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class BigIntegerType(IntegerDatatype):
     """Big Integer Type
@@ -4844,43 +4234,6 @@ class BigIntegerType(IntegerDatatype):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/IntegerDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_Prefix_alt_symbol = _PropertySpec(
@@ -4983,19 +4336,6 @@ class Prefix(Concept_2, Verifiable):
 
     ucum_code: _Lit[str] = _Lit(_P_Prefix_ucum_code)
     """ucum code (http://qudt.org/schema/qudt/ucumCode)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix_multiplier', 'http://qudt.org/schema/qudt/Prefix-prefixMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix_multiplier_sn', 'http://qudt.org/schema/qudt/Prefix-prefixMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Prefix-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Prefix-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -5080,19 +4420,6 @@ class BinaryPrefix(Prefix):
         parent_iris=('http://qudt.org/schema/qudt/Prefix',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Prefix', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix_multiplier', 'http://qudt.org/schema/qudt/Prefix-prefixMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix_multiplier_sn', 'http://qudt.org/schema/qudt/Prefix-prefixMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Prefix-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Prefix-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class BinaryTree(Tree):
     """Binary Tree Type
@@ -5108,15 +4435,6 @@ class BinaryTree(Tree):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Tree',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/DataItem', 'http://qudt.org/schema/qudt/Graph', 'http://qudt.org/schema/qudt/Tree', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class Filter_2(Equipment, _BASE.Filter):
@@ -5152,9 +4470,6 @@ class Filter(Filter_2, UnitProcess):
         parent_iris=('http://data.ashrae.org/standard223#Filter', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Filtration'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -5225,9 +4540,6 @@ class BiologicalAeratedFilter(Filter, Reactor):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_BiologicallyActiveFiltration'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 _P_Encoding_bits = _PropertySpec(
     name='bits',
@@ -5271,10 +4583,6 @@ class Encoding(_EntityBase):
 
     bytes: _Lit[int] = _Lit(_P_Encoding_bytes)
     """bytes (http://qudt.org/schema/qudt/bytes)"""
-    _shape_constraints = (
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Encoding-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/Encoding-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -5315,10 +4623,6 @@ class BitEncodingType(Encoding):
         parent_iris=('http://qudt.org/schema/qudt/Encoding',),
         ancestor_iris=('http://qudt.org/schema/qudt/Encoding', 'http://www.w3.org/2004/02/skos/core#Concept'),
     )
-    _shape_constraints = (
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Encoding-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/Encoding-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class Boiler_2(Equipment, _BASE.Boiler):
     """A piece of `Equipment` that uses fuel or electricity to heat water or other fluids and supply steam or hot water for heating, humidification, or other applications.
@@ -5352,9 +4656,6 @@ class Boiler(Boiler_2, UnitProcess):
         parent_iris=('http://data.ashrae.org/standard223#Boiler', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         ancestor_iris=('http://data.ashrae.org/standard223#Boiler', 'http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Combustion'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -5424,10 +4725,6 @@ class BooleanEncodingType(Encoding):
         parent_iris=('http://qudt.org/schema/qudt/Encoding',),
         ancestor_iris=('http://qudt.org/schema/qudt/Encoding', 'http://www.w3.org/2004/02/skos/core#Concept'),
     )
-    _shape_constraints = (
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Encoding-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/Encoding-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_BooleanType_encoding = _PropertySpec(
     name='encoding',
@@ -5459,41 +4756,6 @@ class BooleanType(OrdinalType):
 
     encoding: _RelOne[BooleanEncodingType] = _RelOne(_P_BooleanType_encoding)
     """encoding (http://qudt.org/schema/qudt/encoding)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/BooleanType-encoding, http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -5610,12 +4872,6 @@ class BooleanTypeEnumeratedValue(EnumeratedValue):
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class ButterflyValve(Valve_2):
     """A quarter-turn rotary valve used to isolate, start, stop, or regulate the flow of fluids
@@ -5648,10 +4904,6 @@ class ByteEncodingType(Encoding):
         parent_iris=('http://qudt.org/schema/qudt/Encoding',),
         ancestor_iris=('http://qudt.org/schema/qudt/Encoding', 'http://www.w3.org/2004/02/skos/core#Concept'),
     )
-    _shape_constraints = (
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Encoding-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/Encoding-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_CardinalityType_literal = _PropertySpec(
     name='literal',
@@ -5683,13 +4935,6 @@ class CardinalityType(EnumeratedValue):
 
     literal: _Lit[str] = _Lit(_P_CardinalityType_literal)
     """literal (http://www.linkedmodel.org/schema/dtype#literal)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('literal', 'http://qudt.org/schema/qudt/CardinalityType-literal', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -5786,33 +5031,6 @@ class Tuple(CompositeDatatype):
 
     length: _Lit[int] = _Lit(_P_Tuple_length)
     """length (http://qudt.org/schema/qudt/length)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -5917,33 +5135,6 @@ class Coordinates(Tuple):
         parent_iris=('http://qudt.org/schema/qudt/Tuple',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Tuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class CartesianCoordinates(Coordinates):
     """Cartesian Coordinate Type
@@ -5959,33 +5150,6 @@ class CartesianCoordinates(Coordinates):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Coordinates',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Coordinates', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Tuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class CartesianCoordinatesType(CompositeDatatype):
@@ -6003,32 +5167,6 @@ class CartesianCoordinatesType(CompositeDatatype):
         parent_iris=('http://qudt.org/schema/qudt/CompositeDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class CartridgeFiltrationUnit(Filter):
     """A filter system using a cartridge to remove contaminants from fluids
@@ -6044,9 +5182,6 @@ class CartridgeFiltrationUnit(Filter):
         definition='A filter system using a cartridge to remove contaminants from fluids',
         parent_iris=('https://watermetadata.org/ontology/watr#Filter',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#UnitProcess'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class Cathode(Electrode):
@@ -6080,9 +5215,6 @@ class CentrifugalDewateringUnit(DewateringUnit):
         parent_iris=('https://watermetadata.org/ontology/watr#DewateringUnit',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#DewateringUnit', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Centrifugation'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -6153,9 +5285,6 @@ class CentrifugalThickener(Thickener):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Thickener', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Centrifugation'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -6224,10 +5353,6 @@ class CharEncodingType(Encoding):
         parent_iris=('http://qudt.org/schema/qudt/Encoding',),
         ancestor_iris=('http://qudt.org/schema/qudt/Encoding', 'http://www.w3.org/2004/02/skos/core#Concept'),
     )
-    _shape_constraints = (
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Encoding-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/Encoding-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class CharacterType(OrdinalType):
     """Character Type
@@ -6243,41 +5368,6 @@ class CharacterType(OrdinalType):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/OrdinalType',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class CheckValve(Valve_2):
@@ -6428,9 +5518,6 @@ class DisinfectionUnit(Reactor):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_treatment_objective', 'TreatmentObjective_Disinfection'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class ChlorinationUnit(DisinfectionUnit):
     """A unit that uses chlorine or chlorine compounds for disinfection.
@@ -6447,9 +5534,6 @@ class ChlorinationUnit(DisinfectionUnit):
         parent_iris=('https://watermetadata.org/ontology/watr#DisinfectionUnit',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#DisinfectionUnit', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Chlorination'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -6547,16 +5631,6 @@ class Citation(Concept_2):
 
     url: _Lit[str] = _Lit(_P_Citation_url)
     """url (http://qudt.org/schema/qudt/url)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/Citation-description, http://qudt.org/schema/qudt/Concept-description', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('url', 'http://qudt.org/schema/qudt/Citation-url', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -6620,9 +5694,6 @@ class SedimentationTank(SeparationTank):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#SeparationTank', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Settling'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class Clarifier(SedimentationTank):
     """A sedimentation tank operated for its clarified overflow, which passes to the next stage of treatment
@@ -6645,9 +5716,6 @@ class Clarifier(SedimentationTank):
             )),
         ),
         class_defaults=(('has_treatment_objective', 'TreatmentObjective_Clarification'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 _P_Class_achieves_treatment_objective = _PropertySpec(
@@ -6751,9 +5819,6 @@ class CoagulationBasin(Reactor):
         parent_iris=('https://watermetadata.org/ontology/watr#Reactor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Coagulation'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -6879,9 +5944,6 @@ class Cogenerator(UnitProcess):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Cogeneration'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -6950,31 +6012,6 @@ class Collection(StructuredDatatype):
         parent_iris=('http://qudt.org/schema/qudt/StructuredDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class VisualCue(ModalCue):
     """Visual Cue
@@ -6990,13 +6027,6 @@ class VisualCue(ModalCue):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/ModalCue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/ModalCue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('duration', 'http://qudt.org/schema/qudt/ModalCue-duration', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_ColorCue_rgb_code = _PropertySpec(
@@ -7030,14 +6060,6 @@ class ColorCue(VisualCue):
 
     rgb_code: _Lit[str] = _Lit(_P_ColorCue_rgb_code)
     """rgb code (http://qudt.org/schema/qudt/rgbCode)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('duration', 'http://qudt.org/schema/qudt/ModalCue-duration', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rgb_code', 'http://qudt.org/schema/qudt/ColorCue-rgbCode', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -7120,10 +6142,6 @@ class Comment(Verifiable):
 
     rationale: _Rel[_EntityBase] = _Rel(_P_Comment_rationale)
     """rationale (http://qudt.org/schema/qudt/rationale)"""
-    _shape_constraints = (
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/Comment-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -7204,32 +6222,6 @@ class CompositeDataStructure(CompositeDatatype):
 
     field: _Rel[DataSetElement] = _Rel(_P_CompositeDataStructure_field)
     """field (http://qudt.org/schema/qudt/field)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -7396,35 +6388,6 @@ class Table(StructuredDatatype):
 
     rows: _Lit[int] = _Lit(_P_Table_rows)
     """rows (http://qudt.org/schema/qudt/rows)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('by_row', 'http://qudt.org/schema/qudt/Table-byRow', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('columns', 'http://qudt.org/schema/qudt/Table-columns', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/Table-dimensionality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rows', 'http://qudt.org/schema/qudt/Table-rows', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -7531,35 +6494,6 @@ class CompositeTable(Table):
         parent_iris=('http://qudt.org/schema/qudt/Table',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Table', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('by_row', 'http://qudt.org/schema/qudt/Table-byRow', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('columns', 'http://qudt.org/schema/qudt/Table-columns', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/Table-dimensionality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rows', 'http://qudt.org/schema/qudt/Table-rows', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class Function_2(Concept_2):
     """Function
@@ -7576,14 +6510,6 @@ class Function_2(Concept_2):
         parent_iris=('http://qudt.org/schema/qudt/Concept',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class CompositionFunction(Function_2):
     """Composition function
@@ -7599,14 +6525,6 @@ class CompositionFunction(Function_2):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Function',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Function', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 _P_CompositionTree_function = _PropertySpec(
@@ -7641,16 +6559,6 @@ class CompositionTree(Tree):
 
     function: _RelOne[CompositionFunction] = _RelOne(_P_CompositionTree_function)
     """function (http://qudt.org/schema/qudt/function)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('function', 'http://qudt.org/schema/qudt/CompositionTree-compositionFunction', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -7831,11 +6739,6 @@ class Sensor(Equipment, _BASE.Sensor):
 
     has_measurement_range: _Rel[_BASE.QuantifiableProperty] = _Rel(_P_Sensor_has_measurement_range)
     """The `hasMeasurementRange` relation is used to link to a numerical `Property` whose value indicates the expected range of variation that can physically be measured, e.g. by a sensor. (https://watermetadata.org/ontology/watr#hasMeasurementRange)"""
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
     def __init__(
         self,
@@ -7918,11 +6821,6 @@ class ConcentrationSensor_2(Sensor, _BASE.ConcentrationSensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bba2526521d93118bfa382b7e, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class ConcentrationSensor(ConcentrationSensor_2):
     """A sensor used to measure the concentration of specific substances (e.g., Total Dissolved Solids)
@@ -7938,11 +6836,6 @@ class ConcentrationSensor(ConcentrationSensor_2):
         definition='A sensor used to measure the concentration of specific substances (e.g., Total Dissolved Solids)',
         parent_iris=('http://data.ashrae.org/standard223#ConcentrationSensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#ConcentrationSensor', 'http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bba2526521d93118bfa382b7e, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 class HeatExchanger(Equipment):
@@ -7976,9 +6869,6 @@ class Condenser(HeatExchanger, UnitProcess):
         parent_iris=('https://watermetadata.org/ontology/watr#HeatExchanger', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#HeatExchanger', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Condensation'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -8063,11 +6953,6 @@ class ConductivitySensor(Sensor):
         definition='A sensor used to measure the electrical conductivity of a solution',
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 Conductor = _BASE.Conductor
@@ -8195,16 +7080,6 @@ class Quantifiable(Aspect):
 
     value_sn: _RelOne[_EntityBase] = _RelOne(_P_Quantifiable_value_sn)
     """value scientific (http://qudt.org/schema/qudt/valueSN)"""
-    _shape_constraints = (
-        _ShapeValues('data_encoding', 'http://qudt.org/schema/qudt/Quantifiable-dataEncoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/Quantifiable-datatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_unit', 'http://qudt.org/schema/qudt/Quantifiable-hasUnit', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('relative_standard_uncertainty', 'http://qudt.org/schema/qudt/Quantifiable-relativeStandardUncertainty', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('standard_uncertainty', 'http://qudt.org/schema/qudt/Quantifiable-standardUncertainty', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('standard_uncertainty_sn', 'http://qudt.org/schema/qudt/Quantifiable-standardUncertaintySN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/Quantifiable-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('value_sn', 'http://qudt.org/schema/qudt/Quantifiable-valueSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -8256,23 +7131,6 @@ class QuantityValue(Concept_2, Quantifiable, Verifiable):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Quantifiable', 'http://qudt.org/schema/qudt/Verifiable'),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Quantifiable', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('data_encoding', 'http://qudt.org/schema/qudt/Quantifiable-dataEncoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/Quantifiable-datatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_unit', 'http://qudt.org/schema/qudt/Quantifiable-hasUnit', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('relative_standard_uncertainty', 'http://qudt.org/schema/qudt/Quantifiable-relativeStandardUncertainty', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('standard_uncertainty', 'http://qudt.org/schema/qudt/Quantifiable-standardUncertainty', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('standard_uncertainty_sn', 'http://qudt.org/schema/qudt/Quantifiable-standardUncertaintySN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/Quantifiable-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('value_sn', 'http://qudt.org/schema/qudt/Quantifiable-valueSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
     def __init__(
@@ -8374,24 +7232,6 @@ class ConstantValue(QuantityValue):
 
     exact_constant: _Lit[bool] = _Lit(_P_ConstantValue_exact_constant)
     """exact constant (http://qudt.org/schema/qudt/exactConstant)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('data_encoding', 'http://qudt.org/schema/qudt/Quantifiable-dataEncoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/Quantifiable-datatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('exact_constant', 'http://qudt.org/schema/qudt/ConstantValue-exactConstant', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_unit', 'http://qudt.org/schema/qudt/Quantifiable-hasUnit', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('relative_standard_uncertainty', 'http://qudt.org/schema/qudt/Quantifiable-relativeStandardUncertainty', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('standard_uncertainty', 'http://qudt.org/schema/qudt/Quantifiable-standardUncertainty', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('standard_uncertainty_sn', 'http://qudt.org/schema/qudt/Quantifiable-standardUncertaintySN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/Quantifiable-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('value_sn', 'http://qudt.org/schema/qudt/Quantifiable-valueSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -8495,30 +7335,6 @@ class ContextualUnit(Unit):
 
     broader: _Rel[Unit] = _Rel(_P_ContextualUnit_broader)
     """Relates a concept to a concept that is more general in meaning. (http://www.w3.org/2004/02/skos/core#broader)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier', 'http://qudt.org/schema/qudt/Unit-conversionMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier_sn', 'http://qudt.org/schema/qudt/Unit-conversionMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset', 'http://qudt.org/schema/qudt/Unit-conversionOffset', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset_sn', 'http://qudt.org/schema/qudt/Unit-conversionOffsetSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('factor_unit_scalar', 'http://qudt.org/schema/qudt/Unit-factorUnitScalar', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_dimension_vector', 'http://qudt.org/schema/qudt/Unit-hasDimensionVector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/Unit-hasQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/Unit-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix', 'http://qudt.org/schema/qudt/Unit-prefix', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_denominator', 'http://qudt.org/schema/qudt/Unit-qkdvDenominator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_numerator', 'http://qudt.org/schema/qudt/Unit-qkdvNumerator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scaling_of', 'http://qudt.org/schema/qudt/Unit-scalingOf', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Unit-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Unit-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('ucum_code', 'http://qudt.org/schema/qudt/Unit-ucumCode', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -8661,9 +7477,6 @@ class ContinuouslyStirredTankReactor(Reactor):
         parent_iris=('https://watermetadata.org/ontology/watr#Reactor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class Controller_2(Equipment, _BASE.Controller):
     """A piece of `Equipment` that regulates the normal operation of other `Equipment` by executing one or more `Function`s.
@@ -8784,17 +7597,6 @@ class Scale(Concept_2, Verifiable):
 
     scale_type: _RelOne[ScaleType] = _RelOne(_P_Scale_scale_type)
     """scale type (http://qudt.org/schema/qudt/scaleType)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('data_structure', 'http://qudt.org/schema/qudt/Scale-dataStructure', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scale_type', 'http://qudt.org/schema/qudt/Scale-scaleType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -8873,17 +7675,6 @@ class NominalScale(Scale):
         parent_iris=('http://qudt.org/schema/qudt/Scale',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Scale', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('data_structure', 'http://qudt.org/schema/qudt/Scale-dataStructure', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scale_type', 'http://qudt.org/schema/qudt/Scale-scaleType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class CoordinateCenterKind(EnumeratedValue, NominalScale):
     """Coordinate Center Kind
@@ -8899,19 +7690,6 @@ class CoordinateCenterKind(EnumeratedValue, NominalScale):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/NominalScale'),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/NominalScale', 'http://qudt.org/schema/qudt/Scale', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation, http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('data_structure', 'http://qudt.org/schema/qudt/Scale-dataStructure', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/Concept-description, http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scale_type', 'http://qudt.org/schema/qudt/Scale-scaleType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
     def __init__(
@@ -9024,33 +7802,6 @@ class TupleMember(CompositeDatatype):
 
     order_in_structure: _RelOne[_EntityBase] = _RelOne(_P_TupleMember_order_in_structure)
     """order in structure (http://qudt.org/schema/qudt/orderInStructure)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/TupleMember-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('order_in_structure', 'http://qudt.org/schema/qudt/TupleMember-orderInStructure', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -9153,33 +7904,6 @@ class CoordinateMember(TupleMember):
         parent_iris=('http://qudt.org/schema/qudt/TupleMember',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/TupleMember', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/TupleMember-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('order_in_structure', 'http://qudt.org/schema/qudt/TupleMember-orderInStructure', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class N_Tuple(Tuple):
     """N-Tuple Type
@@ -9196,33 +7920,6 @@ class N_Tuple(Tuple):
         parent_iris=('http://qudt.org/schema/qudt/Tuple',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Tuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_TwoTuple_element_type_count = _PropertySpec(
     name='element_type_count',
@@ -9231,6 +7928,7 @@ _P_TwoTuple_element_type_count = _PropertySpec(
     label='element type count',
     sources=('http://qudt.org/schema/qudt/Tuple-elementTypeCount', 'http://qudt.org/schema/qudt/TwoTuple-elementTypeCount'),
     datatype=int,
+    required_values=(2,),
 )
 
 class TwoTuple(N_Tuple):
@@ -9252,34 +7950,6 @@ class TwoTuple(N_Tuple):
 
     element_type_count: _Lit[int] = _Lit(_P_TwoTuple_element_type_count)
     """element type count (http://qudt.org/schema/qudt/elementTypeCount)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType, http://qudt.org/schema/qudt/TwoTuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_type_count', 'http://qudt.org/schema/qudt/Tuple-elementTypeCount, http://qudt.org/schema/qudt/TwoTuple-elementTypeCount', required=(2,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -9384,34 +8054,6 @@ class Coordinates_2D(CartesianCoordinates, TwoTuple):
         parent_iris=('http://qudt.org/schema/qudt/CartesianCoordinates', 'http://qudt.org/schema/qudt/TwoTuple'),
         ancestor_iris=('http://qudt.org/schema/qudt/CartesianCoordinates', 'http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Coordinates', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/N-Tuple', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Tuple', 'http://qudt.org/schema/qudt/TwoTuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType, http://qudt.org/schema/qudt/TwoTuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_type_count', 'http://qudt.org/schema/qudt/Tuple-elementTypeCount, http://qudt.org/schema/qudt/TwoTuple-elementTypeCount', required=(2,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class Coordinates_2D_DoublePrecision(Coordinates_2D):
     """Coordinates-2D-Double precision
@@ -9427,34 +8069,6 @@ class Coordinates_2D_DoublePrecision(Coordinates_2D):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Coordinates-2D',),
         ancestor_iris=('http://qudt.org/schema/qudt/CartesianCoordinates', 'http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Coordinates', 'http://qudt.org/schema/qudt/Coordinates-2D', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/N-Tuple', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Tuple', 'http://qudt.org/schema/qudt/TwoTuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType, http://qudt.org/schema/qudt/TwoTuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_type_count', 'http://qudt.org/schema/qudt/Tuple-elementTypeCount, http://qudt.org/schema/qudt/TwoTuple-elementTypeCount', required=(2,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class Coordinates_2D_SinglePrecision(Coordinates_2D):
@@ -9472,34 +8086,6 @@ class Coordinates_2D_SinglePrecision(Coordinates_2D):
         parent_iris=('http://qudt.org/schema/qudt/Coordinates-2D',),
         ancestor_iris=('http://qudt.org/schema/qudt/CartesianCoordinates', 'http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Coordinates', 'http://qudt.org/schema/qudt/Coordinates-2D', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/N-Tuple', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Tuple', 'http://qudt.org/schema/qudt/TwoTuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType, http://qudt.org/schema/qudt/TwoTuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_type_count', 'http://qudt.org/schema/qudt/Tuple-elementTypeCount, http://qudt.org/schema/qudt/TwoTuple-elementTypeCount', required=(2,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_ThreeTuple_element_type_count = _PropertySpec(
     name='element_type_count',
@@ -9508,6 +8094,7 @@ _P_ThreeTuple_element_type_count = _PropertySpec(
     label='element type count',
     sources=('http://qudt.org/schema/qudt/ThreeTuple-elementTypeCount', 'http://qudt.org/schema/qudt/Tuple-elementTypeCount'),
     datatype=int,
+    required_values=(3,),
 )
 
 class ThreeTuple(N_Tuple):
@@ -9529,34 +8116,6 @@ class ThreeTuple(N_Tuple):
 
     element_type_count: _Lit[int] = _Lit(_P_ThreeTuple_element_type_count)
     """element type count (http://qudt.org/schema/qudt/elementTypeCount)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/ThreeTuple-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_type_count', 'http://qudt.org/schema/qudt/ThreeTuple-elementTypeCount, http://qudt.org/schema/qudt/Tuple-elementTypeCount', required=(3,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -9661,34 +8220,6 @@ class Coordinates_3D(CartesianCoordinates, ThreeTuple):
         parent_iris=('http://qudt.org/schema/qudt/CartesianCoordinates', 'http://qudt.org/schema/qudt/ThreeTuple'),
         ancestor_iris=('http://qudt.org/schema/qudt/CartesianCoordinates', 'http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Coordinates', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/N-Tuple', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/ThreeTuple', 'http://qudt.org/schema/qudt/Tuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/ThreeTuple-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_type_count', 'http://qudt.org/schema/qudt/ThreeTuple-elementTypeCount, http://qudt.org/schema/qudt/Tuple-elementTypeCount', required=(3,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class Coordinates_3D_DoublePrecision(Coordinates_3D):
     """3D Coordinates (Double Precision)
@@ -9704,34 +8235,6 @@ class Coordinates_3D_DoublePrecision(Coordinates_3D):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Coordinates-3D',),
         ancestor_iris=('http://qudt.org/schema/qudt/CartesianCoordinates', 'http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Coordinates', 'http://qudt.org/schema/qudt/Coordinates-3D', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/N-Tuple', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/ThreeTuple', 'http://qudt.org/schema/qudt/Tuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/ThreeTuple-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_type_count', 'http://qudt.org/schema/qudt/ThreeTuple-elementTypeCount, http://qudt.org/schema/qudt/Tuple-elementTypeCount', required=(3,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class Coordinates_3D_SinglePrecision(Coordinates_3D):
@@ -9749,34 +8252,6 @@ class Coordinates_3D_SinglePrecision(Coordinates_3D):
         parent_iris=('http://qudt.org/schema/qudt/Coordinates-3D',),
         ancestor_iris=('http://qudt.org/schema/qudt/CartesianCoordinates', 'http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Coordinates', 'http://qudt.org/schema/qudt/Coordinates-3D', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/N-Tuple', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/ThreeTuple', 'http://qudt.org/schema/qudt/Tuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/ThreeTuple-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_type_count', 'http://qudt.org/schema/qudt/ThreeTuple-elementTypeCount, http://qudt.org/schema/qudt/Tuple-elementTypeCount', required=(3,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class Coordinates_3D_Type(CartesianCoordinatesType, ThreeTuple):
     """3D Coordinate Type
@@ -9792,34 +8267,6 @@ class Coordinates_3D_Type(CartesianCoordinatesType, ThreeTuple):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/CartesianCoordinatesType', 'http://qudt.org/schema/qudt/ThreeTuple'),
         ancestor_iris=('http://qudt.org/schema/qudt/CartesianCoordinatesType', 'http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/N-Tuple', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/ThreeTuple', 'http://qudt.org/schema/qudt/Tuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/ThreeTuple-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_type_count', 'http://qudt.org/schema/qudt/ThreeTuple-elementTypeCount, http://qudt.org/schema/qudt/Tuple-elementTypeCount', required=(3,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class CopyMachine(Equipment, _BASE.CopyMachine):
@@ -9855,11 +8302,6 @@ class LightSensor(Sensor, _BASE.LightSensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156, bfd71067e4cb2fb6356addde6', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class CorrelatedColorTemperatureSensor(LightSensor, _BASE.CorrelatedColorTemperatureSensor):
     """A `LightSensor` that `observes` a `QuantifiableObservableProperty` that represents a correlated color temperature (CCT) of a
@@ -9878,11 +8320,6 @@ class CorrelatedColorTemperatureSensor(LightSensor, _BASE.CorrelatedColorTempera
         parent_iris=('http://data.ashrae.org/standard223#LightSensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#LightSensor', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'b2bfe92825acb8fe865aca6a5, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156, bfd71067e4cb2fb6356addde6', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class CountingUnit(DimensionlessUnit):
     """Counting Unit
@@ -9898,30 +8335,6 @@ class CountingUnit(DimensionlessUnit):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/DimensionlessUnit',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/DimensionlessUnit', 'http://qudt.org/schema/qudt/Unit', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier', 'http://qudt.org/schema/qudt/Unit-conversionMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier_sn', 'http://qudt.org/schema/qudt/Unit-conversionMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset', 'http://qudt.org/schema/qudt/Unit-conversionOffset', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset_sn', 'http://qudt.org/schema/qudt/Unit-conversionOffsetSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('factor_unit_scalar', 'http://qudt.org/schema/qudt/Unit-factorUnitScalar', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_dimension_vector', 'http://qudt.org/schema/qudt/Unit-hasDimensionVector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/Unit-hasQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/Unit-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix', 'http://qudt.org/schema/qudt/Unit-prefix', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_denominator', 'http://qudt.org/schema/qudt/Unit-qkdvDenominator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_numerator', 'http://qudt.org/schema/qudt/Unit-qkdvNumerator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scaling_of', 'http://qudt.org/schema/qudt/Unit-scalingOf', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Unit-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Unit-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('ucum_code', 'http://qudt.org/schema/qudt/Unit-ucumCode', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class Crystallizer(UnitProcess):
@@ -9939,9 +8352,6 @@ class Crystallizer(UnitProcess):
         parent_iris=('http://data.ashrae.org/standard223#Equipment', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Crystallization'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -10048,30 +8458,6 @@ class CurrencyUnit(DimensionlessUnit):
 
     currency_number: _Lit[str] = _Lit(_P_CurrencyUnit_currency_number)
     """currency number (http://qudt.org/schema/qudt/currencyNumber)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier', 'http://qudt.org/schema/qudt/Unit-conversionMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier_sn', 'http://qudt.org/schema/qudt/Unit-conversionMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset', 'http://qudt.org/schema/qudt/Unit-conversionOffset', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset_sn', 'http://qudt.org/schema/qudt/Unit-conversionOffsetSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('factor_unit_scalar', 'http://qudt.org/schema/qudt/Unit-factorUnitScalar', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_dimension_vector', 'http://qudt.org/schema/qudt/Unit-hasDimensionVector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/Unit-hasQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/Unit-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix', 'http://qudt.org/schema/qudt/Unit-prefix', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_denominator', 'http://qudt.org/schema/qudt/Unit-qkdvDenominator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_numerator', 'http://qudt.org/schema/qudt/Unit-qkdvNumerator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scaling_of', 'http://qudt.org/schema/qudt/Unit-scalingOf', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Unit-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Unit-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('ucum_code', 'http://qudt.org/schema/qudt/Unit-ucumCode', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -10311,11 +8697,6 @@ class DataEncoding(Aspect):
 
     encoding: _RelOne[Encoding] = _RelOne(_P_DataEncoding_encoding)
     """encoding (http://qudt.org/schema/qudt/encoding)"""
-    _shape_constraints = (
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/DataEncoding-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/DataEncoding-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/DataEncoding-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -10402,37 +8783,6 @@ class DataSetElement(DataItem, Tuple):
 
     optional: _Lit[bool] = _Lit(_P_DataSetElement_optional)
     """optional (http://qudt.org/schema/qudt/optional)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_label', 'http://qudt.org/schema/qudt/DataSetElement-elementLabel', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/DataSetElement-quantityKind', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('optional', 'http://qudt.org/schema/qudt/DataSetElement-optional', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -10596,43 +8946,6 @@ class StringType(ScalarDatatype):
 
     member_datatype: _Rel[CharacterType] = _Rel(_P_StringType_member_datatype)
     """member datatype (http://qudt.org/schema/qudt/memberDatatype)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_byte_string', 'http://qudt.org/schema/qudt/StringType-isByteString', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_length', 'http://qudt.org/schema/qudt/StringType-maxLength', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -10772,43 +9085,6 @@ class DateTimeStringType(StringType):
 
     encoding: _RelOne[DateTimeStringEncodingType] = _RelOne(_P_DateTimeStringType_encoding)
     """encoding (http://qudt.org/schema/qudt/encoding)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/DateTimeStringType-encoding, http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_byte_string', 'http://qudt.org/schema/qudt/StringType-isByteString', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_length', 'http://qudt.org/schema/qudt/StringType-maxLength', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -10933,43 +9209,6 @@ class DateStringType(DateTimeStringType):
         parent_iris=('http://qudt.org/schema/qudt/DateTimeStringType',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/DateTimeStringType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/StringType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/DateTimeStringType-encoding, http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_byte_string', 'http://qudt.org/schema/qudt/StringType-isByteString', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_length', 'http://qudt.org/schema/qudt/StringType-maxLength', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class StringEncodingType(Encoding):
     """String Encoding Type
@@ -10985,10 +9224,6 @@ class StringEncodingType(Encoding):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Encoding',),
         ancestor_iris=('http://qudt.org/schema/qudt/Encoding', 'http://www.w3.org/2004/02/skos/core#Concept'),
-    )
-    _shape_constraints = (
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Encoding-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/Encoding-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_DateTimeStringEncodingType_allowed_pattern = _PropertySpec(
@@ -11021,11 +9256,6 @@ class DateTimeStringEncodingType(StringEncodingType):
 
     allowed_pattern: _Lit[str] = _Lit(_P_DateTimeStringEncodingType_allowed_pattern)
     """allowed pattern (http://qudt.org/schema/qudt/allowedPattern)"""
-    _shape_constraints = (
-        _ShapeValues('allowed_pattern', 'http://qudt.org/schema/qudt/DateTimeStringEncodingType-allowedPattern', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Encoding-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/Encoding-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -11068,19 +9298,6 @@ class DecimalPrefix(Prefix):
         parent_iris=('http://qudt.org/schema/qudt/Prefix',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Prefix', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix_multiplier', 'http://qudt.org/schema/qudt/Prefix-prefixMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix_multiplier_sn', 'http://qudt.org/schema/qudt/Prefix-prefixMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Prefix-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Prefix-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class DerivedCodeList(CodeList):
     """Derived Code List
@@ -11113,30 +9330,6 @@ class DerivedUnit(Unit):
         parent_iris=('http://qudt.org/schema/qudt/Unit',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Unit', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier', 'http://qudt.org/schema/qudt/Unit-conversionMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier_sn', 'http://qudt.org/schema/qudt/Unit-conversionMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset', 'http://qudt.org/schema/qudt/Unit-conversionOffset', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset_sn', 'http://qudt.org/schema/qudt/Unit-conversionOffsetSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('factor_unit_scalar', 'http://qudt.org/schema/qudt/Unit-factorUnitScalar', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_dimension_vector', 'http://qudt.org/schema/qudt/Unit-hasDimensionVector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/Unit-hasQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/Unit-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix', 'http://qudt.org/schema/qudt/Unit-prefix', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_denominator', 'http://qudt.org/schema/qudt/Unit-qkdvDenominator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_numerator', 'http://qudt.org/schema/qudt/Unit-qkdvNumerator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scaling_of', 'http://qudt.org/schema/qudt/Unit-scalingOf', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Unit-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Unit-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('ucum_code', 'http://qudt.org/schema/qudt/Unit-ucumCode', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class Map(Collection):
     """Map Type
@@ -11153,31 +9346,6 @@ class Map(Collection):
         parent_iris=('http://qudt.org/schema/qudt/Collection',),
         ancestor_iris=('http://qudt.org/schema/qudt/Collection', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class Dictionary(Map):
     """Dictionary Type
@@ -11193,31 +9361,6 @@ class Dictionary(Map):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Map',),
         ancestor_iris=('http://qudt.org/schema/qudt/Collection', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/Map', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_DigitalCurrencyUnit_blockchain_network = _PropertySpec(
@@ -11290,34 +9433,6 @@ class DigitalCurrencyUnit(CurrencyUnit):
 
     has_dti_code: _Lit[str] = _Lit(_P_DigitalCurrencyUnit_has_dti_code)
     """ISO 24165 Digital Token Identifier (12-character alphanumeric). (http://qudt.org/schema/qudt/hasDTICode)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('blockchain_network', 'b6ab65813b636daf64e586da9', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier', 'http://qudt.org/schema/qudt/Unit-conversionMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier_sn', 'http://qudt.org/schema/qudt/Unit-conversionMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset', 'http://qudt.org/schema/qudt/Unit-conversionOffset', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset_sn', 'http://qudt.org/schema/qudt/Unit-conversionOffsetSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('currency_code', 'bf3bcdb9104eb27cd149dd92d, http://qudt.org/schema/qudt/CurrencyUnit-currencyCode', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('currency_exponent', 'b0902c6900b0bbca66b064a52, http://qudt.org/schema/qudt/CurrencyUnit-currencyExponent', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('factor_unit_scalar', 'http://qudt.org/schema/qudt/Unit-factorUnitScalar', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_dimension_vector', 'http://qudt.org/schema/qudt/Unit-hasDimensionVector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_dti_code', 'b6cbf031159a278b4c0cfbcd6', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/Unit-hasQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/Unit-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix', 'http://qudt.org/schema/qudt/Unit-prefix', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_denominator', 'http://qudt.org/schema/qudt/Unit-qkdvDenominator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_numerator', 'http://qudt.org/schema/qudt/Unit-qkdvNumerator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scaling_of', 'http://qudt.org/schema/qudt/Unit-scalingOf', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Unit-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Unit-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('ucum_code', 'http://qudt.org/schema/qudt/Unit-ucumCode', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -11468,31 +9583,6 @@ class DimensionalDatatype(StructuredDatatype):
         parent_iris=('http://qudt.org/schema/qudt/StructuredDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class Discipline(Concept_2):
     """Discipline
@@ -11508,14 +9598,6 @@ class Discipline(Concept_2):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Concept',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class Discipline_2(Dimension):
@@ -11563,13 +9645,6 @@ class DiscreteState(EnumeratedValue):
 
     inverted: _Lit[bool] = _Lit(_P_DiscreteState_inverted)
     """inverted (http://qudt.org/schema/qudt/inverted)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('inverted', 'http://qudt.org/schema/qudt/DiscreteState-inverted', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -11643,9 +9718,6 @@ class DissolvedAirFlotationThickener(Thickener):
         parent_iris=('https://watermetadata.org/ontology/watr#Thickener',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Thickener', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Flotation'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -11750,43 +9822,6 @@ class DoublePrecisionType(NumericType):
         parent_iris=('http://qudt.org/schema/qudt/NumericType',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class Drain(Valve_2, _BASE.Drain):
     """A `Valve` that allows, regulates, or stops the flow of water from a `Sink`, `Shower`, `Bathtub`, or other plumbing service equipment into a plumbing drainage system that typically carries the mixture to a sewer system or septic tank.
@@ -11858,11 +9893,6 @@ class DuvSensor(LightSensor, _BASE.DuvSensor):
         parent_iris=('http://data.ashrae.org/standard223#LightSensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#LightSensor', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'b311bd280cfc5df87193290b8, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156, bfd71067e4cb2fb6356addde6', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 EM = _BASE.EM
 
@@ -11881,14 +9911,6 @@ class TrajectoryCoordinateSystem(AerospaceCoordinateSystem):
         parent_iris=('http://qudt.org/schema/qudt/AerospaceCoordinateSystem',),
         ancestor_iris=('http://qudt.org/schema/qudt/AerospaceCoordinateSystem', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/CoordinateSystem', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2004/02/skos/core#Concept'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class EarthCoordinateSystem(TrajectoryCoordinateSystem):
     """Earth Coordinate System Type
@@ -11905,14 +9927,6 @@ class EarthCoordinateSystem(TrajectoryCoordinateSystem):
         parent_iris=('http://qudt.org/schema/qudt/TrajectoryCoordinateSystem',),
         ancestor_iris=('http://qudt.org/schema/qudt/AerospaceCoordinateSystem', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/CoordinateSystem', 'http://qudt.org/schema/qudt/TrajectoryCoordinateSystem', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2004/02/skos/core#Concept'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class EfficiencySensor(Sensor):
     """A sensor used to measure the efficiency of a system or equipment
@@ -11928,11 +9942,6 @@ class EfficiencySensor(Sensor):
         definition='A sensor used to measure the efficiency of a system or equipment',
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 class ElectricClothesDryer(Equipment, _BASE.ElectricClothesDryer):
@@ -11984,11 +9993,6 @@ class ElectricCurrentSensor(Sensor, _BASE.ElectricCurrentSensor):
         definition='A `Sensor` that `observes` a `QuantifiableObservableProperty` that represents a measure of electric current.',
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, be50f6020cf881de854cd1c39, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 class ElectricEnergyConverter(Equipment, _BASE.ElectricEnergyConverter):
@@ -12146,9 +10150,6 @@ class ElectricallyConductingMembrane(Filter):
         parent_iris=('https://watermetadata.org/ontology/watr#Filter',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#UnitProcess'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class ElectricityBreaker(Equipment, _BASE.ElectricityBreaker):
     """A piece of `Equipment` that automatically opens an electric circuit automatically at a predetermined overcurrent, so as to prevent damage to the circuit, the equipment connected to the circuit, and the building containing the circuit.
@@ -12219,9 +10220,6 @@ class ElectroDialyticCrystallizer(UnitProcess):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Crystallization'), ('has_process', 'Process_Electrodialysis')),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -12290,9 +10288,6 @@ class ElectrocoagulationUnit(Reactor):
         parent_iris=('http://data.ashrae.org/standard223#Equipment', 'https://watermetadata.org/ontology/watr#Reactor'),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Electrocoagulation'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -12363,9 +10358,6 @@ class ElectrodialysisUnit(UnitProcess):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Electrodialysis'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -12434,9 +10426,6 @@ class Electrolyzer(UnitProcess):
         parent_iris=('http://data.ashrae.org/standard223#Equipment', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Electrolysis'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -12556,12 +10545,6 @@ class EndianType(EnumeratedValue):
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_EngineeringValueTupleMember_element_datatype = _PropertySpec(
     name='element_datatype',
@@ -12593,33 +10576,6 @@ class EngineeringValueTupleMember(TupleMember):
 
     element_datatype: _RelOne[RealSinglePrecisionType] = _RelOne(_P_EngineeringValueTupleMember_element_datatype)
     """element datatype (http://qudt.org/schema/qudt/elementDatatype)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/EngineeringValueTupleMember-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/TupleMember-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('order_in_structure', 'http://qudt.org/schema/qudt/TupleMember-orderInStructure', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -12759,16 +10715,6 @@ class EnumeratedQuantity(Concept_2):
 
     enumeration: _RelOne[Enumeration] = _RelOne(_P_EnumeratedQuantity_enumeration)
     """enumeration (http://qudt.org/schema/qudt/enumeration)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('enumerated_value', 'http://qudt.org/schema/qudt/EnumeratedQuantity-enumeratedValue', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('enumeration', 'http://qudt.org/schema/qudt/EnumeratedQuantity-enumeration', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -12914,35 +10860,6 @@ class Enumeration(Enumeration_2, StructuredDatatype):
 
     value_2: _Rel[EnumeratedValue] = _Rel(_P_Enumeration_value_2)
     """value (http://www.linkedmodel.org/schema/dtype#value)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation, http://qudt.org/schema/qudt/Enumeration-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Enumeration-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('default', 'http://qudt.org/schema/qudt/Enumeration-default', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element', 'http://qudt.org/schema/qudt/Enumeration-element', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/Enumeration-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -13051,17 +10968,6 @@ class EnumerationScale(Enumeration_2, Scale):
         parent_iris=('http://qudt.org/schema/qudt/Scale', 'http://www.linkedmodel.org/schema/dtype#Enumeration'),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Scale', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#Enumeration', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('data_structure', 'http://qudt.org/schema/qudt/Scale-dataStructure', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scale_type', 'http://qudt.org/schema/qudt/Scale-scaleType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_EquipmentRegion_has_connection_point = _PropertySpec(
     name='has_connection_point',
@@ -13111,10 +11017,6 @@ class EquipmentRegion(Equipment):
 
     has_process: _Rel[type[Process]] = _Rel(_P_EquipmentRegion_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_connection_point', 'b19dde1c6336e7d29a3a43f2b, be2099568566b78227dcced58', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('has_process', 'b9c4b4437ef183c7c959b8811, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -13261,9 +11163,6 @@ class Evaporator(HeatExchanger, UnitProcess):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#HeatExchanger', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Evaporation'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -13363,16 +11262,6 @@ class FactorUnit(Concept_2):
 
     has_unit: _RelOne[_EntityBase | _TermValue] = _RelOne(_P_FactorUnit_has_unit)
     """A reference to the unit of measure of a `QuantifiableProperty` of interest, such as `DEG_C`. (http://qudt.org/schema/qudt/hasUnit)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('exponent', 'http://qudt.org/schema/qudt/FactorUnit-exponent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_unit', 'http://qudt.org/schema/qudt/FactorUnit-hasUnit', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -13618,35 +11507,6 @@ class FieldType(CompositeDatatype):
 
     field_type: _Rel[Datatype] = _Rel(_P_FieldType_field_type)
     """field type (http://qudt.org/schema/qudt/fieldType)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/FieldType-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_name', 'http://qudt.org/schema/qudt/FieldType-elementName', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('field_label', 'http://qudt.org/schema/qudt/FieldType-fieldLabel', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('field_type', 'http://qudt.org/schema/qudt/FieldType-fieldType', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -13847,21 +11707,6 @@ class Figure(Concept_2):
 
     width: _Lit[str] = _Lit(_P_Figure_width)
     """width (http://qudt.org/schema/qudt/width)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('figure_caption', 'http://qudt.org/schema/qudt/Figure-figureCaption', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('figure_label', 'http://qudt.org/schema/qudt/Figure-figureLabel', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('height', 'http://qudt.org/schema/qudt/Figure-height', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('image', 'http://qudt.org/schema/qudt/Figure-image', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('image_location', 'http://qudt.org/schema/qudt/Figure-imageLocation', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('landscape', 'http://qudt.org/schema/qudt/Figure-landscape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('width', 'http://qudt.org/schema/qudt/Figure-width', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -13936,12 +11781,6 @@ class FileFormat(EnumeratedValue):
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_TimeSeriesArray_increment_datatype = _PropertySpec(
     name='increment_datatype',
@@ -13990,36 +11829,6 @@ class TimeSeriesArray(Array):
 
     vector: _RelOne[Vector] = _RelOne(_P_TimeSeriesArray_vector)
     """vector (http://qudt.org/schema/qudt/vector)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('increment_datatype', 'http://qudt.org/schema/qudt/TimeSeriesArray-incrementDatatype', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('vector', 'http://qudt.org/schema/qudt/TimeSeriesArray-vector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
     def __init__(
         self,
@@ -14130,36 +11939,6 @@ class FixedIntervalTimeSeriesArray(TimeSeriesArray):
         parent_iris=('http://qudt.org/schema/qudt/TimeSeriesArray',),
         ancestor_iris=('http://qudt.org/schema/qudt/Array', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/TimeSeriesArray', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('increment_datatype', 'http://qudt.org/schema/qudt/TimeSeriesArray-incrementDatatype', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('vector', 'http://qudt.org/schema/qudt/TimeSeriesArray-vector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class TimeSeriesArrayType(ArrayType):
     """Time Series Array Type
@@ -14176,32 +11955,6 @@ class TimeSeriesArrayType(ArrayType):
         parent_iris=('http://qudt.org/schema/qudt/ArrayType',),
         ancestor_iris=('http://qudt.org/schema/qudt/ArrayType', 'http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class FixedIntervalTimeSeriesArrayType(TimeSeriesArrayType):
     """Fixed Interval Time Series Array Type
@@ -14217,32 +11970,6 @@ class FixedIntervalTimeSeriesArrayType(TimeSeriesArrayType):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/TimeSeriesArrayType',),
         ancestor_iris=('http://qudt.org/schema/qudt/ArrayType', 'http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/TimeSeriesArrayType', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class Flare(Equipment):
@@ -14276,10 +12003,6 @@ class FloatingPointEncodingType(Encoding):
         parent_iris=('http://qudt.org/schema/qudt/Encoding',),
         ancestor_iris=('http://qudt.org/schema/qudt/Encoding', 'http://www.w3.org/2004/02/skos/core#Concept'),
     )
-    _shape_constraints = (
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Encoding-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/Encoding-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class FlocculationBasin(Reactor):
     """A tank where flocculation occurs to aggregate particles in water
@@ -14296,9 +12019,6 @@ class FlocculationBasin(Reactor):
         parent_iris=('https://watermetadata.org/ontology/watr#Reactor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Flocculation'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -14369,11 +12089,6 @@ class FlowSensor_2(Sensor, _BASE.FlowSensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'b59d36af7a21597b917046ed1, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class FlowSensor(FlowSensor_2):
     """A sensor used to measure the flow rate of liquids or gases
@@ -14389,11 +12104,6 @@ class FlowSensor(FlowSensor_2):
         definition='A sensor used to measure the flow rate of liquids or gases',
         parent_iris=('http://data.ashrae.org/standard223#FlowSensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#FlowSensor', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'b59d36af7a21597b917046ed1, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 class FlushToilet(Equipment, _BASE.FlushToilet):
@@ -14430,12 +12140,6 @@ class FrameType(EnumeratedValue):
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class Freezer(Equipment, _BASE.Freezer):
     """A piece of `Equipment` that maintains an internal temperature below the freezing point of water.
@@ -14468,11 +12172,6 @@ class FrequencySensor(Sensor):
         definition='A sensor used to measure the frequency of a signal or mechanical vibration',
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 class FumeHood(Equipment, _BASE.FumeHood):
@@ -14552,33 +12251,6 @@ class FunctionDatatype(StructuredDatatype):
 
     return_type: _RelOne[Datatype] = _RelOne(_P_FunctionDatatype_return_type)
     """return type (http://qudt.org/schema/qudt/returnType)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('function_arity', 'http://qudt.org/schema/qudt/FunctionDatatype-functionArity', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('return_type', 'http://qudt.org/schema/qudt/FunctionDatatype-returnType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -14715,11 +12387,6 @@ class PressureSensor_2(Sensor, _BASE.PressureSensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bd7b82cb90a3efeb37092a50f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class GaugePressureSensor(PressureSensor_2, _BASE.GaugePressureSensor):
     """A `PressureSensor` that `observes` a `QuantifiableObservableProperty` that represents a measure of pressure relative to atmospheric pressure.
@@ -14738,11 +12405,6 @@ class GaugePressureSensor(PressureSensor_2, _BASE.GaugePressureSensor):
         definition='A `PressureSensor` that `observes` a `QuantifiableObservableProperty` that represents a measure of pressure relative to atmospheric pressure.\nSuch sensors are commonly used to monitor compressed gas cylinders, for example, where a gauge reading of zero signifies that the measured pressure\nis equal to the atmospheric pressure, not a vacuum.',
         parent_iris=('http://data.ashrae.org/standard223#PressureSensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#PressureSensor', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'b0593b8956d2cb10f4c22ba5e, bd08797a7c86eae8c1d79a47f, bd7b82cb90a3efeb37092a50f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 class Generator(Equipment, _BASE.Generator):
@@ -14793,9 +12455,6 @@ class GranularActivatedCarbonAdsorber(UnitProcess):
         parent_iris=('http://data.ashrae.org/standard223#Equipment', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_GACFiltration'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -14897,9 +12556,6 @@ class GravityBeltThickener(BeltThickener):
         parent_iris=('https://watermetadata.org/ontology/watr#BeltThickener',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#BeltThickener', 'https://watermetadata.org/ontology/watr#Thickener', 'https://watermetadata.org/ontology/watr#UnitProcess'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class GravityThickener(Thickener):
     """A thickener that uses gravity to separate solids from liquids
@@ -14922,9 +12578,6 @@ class GravityThickener(Thickener):
             )),
         ),
         class_defaults=(('has_process', 'Process_Settling'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -14995,9 +12648,6 @@ class Grinder(UnitProcess):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Comminution'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -15067,9 +12717,6 @@ class GritChamber(UnitProcess):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Settling'), ('has_treatment_objective', 'TreatmentObjective_SuspendedSolidsRemoval')),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -15138,14 +12785,6 @@ class GroundCoordinateSystem(AerospaceCoordinateSystem):
         parent_iris=('http://qudt.org/schema/qudt/AerospaceCoordinateSystem',),
         ancestor_iris=('http://qudt.org/schema/qudt/AerospaceCoordinateSystem', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/CoordinateSystem', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2004/02/skos/core#Concept'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class GroundToAirHeatPump(HeatPump, _BASE.GroundToAirHeatPump):
     """A `HeatPump` that transfers thermal energy between air and the ground.
@@ -15193,32 +12832,6 @@ class OrderedCollection(Collection):
 
     ordering_relation: _RelOne[_EntityBase] = _RelOne(_P_OrderedCollection_ordering_relation)
     """Ordering Relation (http://qudt.org/schema/qudt/orderingRelation)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordering_relation', 'http://qudt.org/schema/qudt/OrderedCollection-orderingRelation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -15316,33 +12929,6 @@ class OrderedTree(OrderedCollection, Tree):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/OrderedCollection', 'http://qudt.org/schema/qudt/Tree'),
         ancestor_iris=('http://qudt.org/schema/qudt/Collection', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/DataItem', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/Graph', 'http://qudt.org/schema/qudt/OrderedCollection', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Tree', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordering_relation', 'http://qudt.org/schema/qudt/OrderedCollection-orderingRelation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
     def __init__(
@@ -15444,33 +13030,6 @@ class Heap(OrderedTree):
         parent_iris=('http://qudt.org/schema/qudt/OrderedTree',),
         ancestor_iris=('http://qudt.org/schema/qudt/Collection', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/DataItem', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/Graph', 'http://qudt.org/schema/qudt/OrderedCollection', 'http://qudt.org/schema/qudt/OrderedTree', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Tree', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordering_relation', 'http://qudt.org/schema/qudt/OrderedCollection-orderingRelation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class HeatingCoil(Coil, _BASE.HeatingCoil):
     """A `Coil` that is specifically used to heat air.
@@ -15504,34 +13063,6 @@ class HeterogenousArray(Array):
         parent_iris=('http://qudt.org/schema/qudt/Array',),
         ancestor_iris=('http://qudt.org/schema/qudt/Array', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape, http://qudt.org/schema/qudt/HeterogenousArray-datatype', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class TextStringType(StringType):
     """Text String Type
@@ -15547,43 +13078,6 @@ class TextStringType(StringType):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/StringType',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/StringType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_byte_string', 'http://qudt.org/schema/qudt/StringType-isByteString', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_length', 'http://qudt.org/schema/qudt/StringType-maxLength', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_HexBinaryType_min_length = _PropertySpec(
@@ -15628,45 +13122,6 @@ class HexBinaryType(TextStringType):
 
     pattern: _Lit[str] = _Lit(_P_HexBinaryType_pattern)
     """pattern (http://qudt.org/schema/qudt/pattern)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_byte_string', 'http://qudt.org/schema/qudt/StringType-isByteString', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/HexBinaryType-length, http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_length', 'http://qudt.org/schema/qudt/HexBinaryType-maxLength, http://qudt.org/schema/qudt/StringType-maxLength', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_length', 'http://qudt.org/schema/qudt/HexBinaryType-minLength', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('pattern', 'http://qudt.org/schema/qudt/HexBinaryType-pattern', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -15795,34 +13250,6 @@ class HomogeneousArray(Array):
         parent_iris=('http://qudt.org/schema/qudt/Array',),
         ancestor_iris=('http://qudt.org/schema/qudt/Array', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class HotWaterCoil(HeatingCoil, _BASE.HotWaterCoil):
     """A hot water coil connected to a control valve.
@@ -15908,11 +13335,6 @@ class HumiditySensor(Sensor, _BASE.HumiditySensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'b35dbf06577bbe234c8e1c078, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class HydronicHeatExchanger(Equipment, _BASE.HydronicHeatExchanger):
     """A piece of `Equipment` that transfers heat from one liquid stream to another while keeping the two media separate.
@@ -15978,14 +13400,6 @@ class IconicCue(ModalCue):
 
     image: _RelOne[_EntityBase] = _RelOne(_P_IconicCue_image)
     """image (http://qudt.org/schema/qudt/image)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('duration', 'http://qudt.org/schema/qudt/ModalCue-duration', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('image', 'http://qudt.org/schema/qudt/IconicCue-image', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -16046,11 +13460,6 @@ class IlluminanceSensor(LightSensor, _BASE.IlluminanceSensor):
         parent_iris=('http://data.ashrae.org/standard223#LightSensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#LightSensor', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bce3a0168ccef2c201c45147a, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156, bfd71067e4cb2fb6356addde6', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class SepticTank(SedimentationTank):
     """A septic tank for on-site wastewater treatment
@@ -16066,9 +13475,6 @@ class SepticTank(SedimentationTank):
         definition='A septic tank for on-site wastewater treatment',
         parent_iris=('https://watermetadata.org/ontology/watr#SedimentationTank',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#SedimentationTank', 'https://watermetadata.org/ontology/watr#SeparationTank', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class ImhoffTank(SepticTank):
@@ -16086,9 +13492,6 @@ class ImhoffTank(SepticTank):
         parent_iris=('https://watermetadata.org/ontology/watr#SepticTank',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#SedimentationTank', 'https://watermetadata.org/ontology/watr#SeparationTank', 'https://watermetadata.org/ontology/watr#SepticTank', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class ReferenceFrame(Concept_2):
     """Reference Frame
@@ -16104,14 +13507,6 @@ class ReferenceFrame(Concept_2):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Concept',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class InertialReferenceFrame(ReferenceFrame):
@@ -16129,14 +13524,6 @@ class InertialReferenceFrame(ReferenceFrame):
         parent_iris=('http://qudt.org/schema/qudt/ReferenceFrame',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/ReferenceFrame', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class InertialCoordinateFrame(InertialReferenceFrame):
     """Inertial Coordinate Frame
@@ -16152,14 +13539,6 @@ class InertialCoordinateFrame(InertialReferenceFrame):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/InertialReferenceFrame',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/InertialReferenceFrame', 'http://qudt.org/schema/qudt/ReferenceFrame', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 InletConnectionPoint = _BASE.InletConnectionPoint
@@ -16178,10 +13557,6 @@ class IntegerEncodingType(Encoding):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Encoding',),
         ancestor_iris=('http://qudt.org/schema/qudt/Encoding', 'http://www.w3.org/2004/02/skos/core#Concept'),
-    )
-    _shape_constraints = (
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Encoding-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/Encoding-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_IntegerListShape_first = _PropertySpec(
@@ -16221,18 +13596,6 @@ class IntegerListShape(List):
 
     rest: _Rel[_EntityBase] = _Rel(_P_IntegerListShape_rest)
     """rest (http://www.w3.org/1999/02/22-rdf-syntax-ns#rest)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_unit', 'http://qudt.org/schema/qudt/MaybeUnitPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('quantity_', 'http://qudt.org/schema/qudt/MaybeQuantityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -16305,35 +13668,6 @@ class InterpolatedTable(Table):
         parent_iris=('http://qudt.org/schema/qudt/Table',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Table', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('by_row', 'http://qudt.org/schema/qudt/Table-byRow', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('columns', 'http://qudt.org/schema/qudt/Table-columns', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/Table-dimensionality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rows', 'http://qudt.org/schema/qudt/Table-rows', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class IntervalScale(Scale):
     """Interval scale
@@ -16349,17 +13683,6 @@ class IntervalScale(Scale):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Scale',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Scale', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('data_structure', 'http://qudt.org/schema/qudt/Scale-dataStructure', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scale_type', 'http://qudt.org/schema/qudt/Scale-scaleType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class IonExchangeMembrane(UnitProcess):
@@ -16377,9 +13700,6 @@ class IonExchangeMembrane(UnitProcess):
         parent_iris=('http://data.ashrae.org/standard223#Equipment', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_IonExchange'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -16467,14 +13787,6 @@ class KinestheticCue(ModalCue):
 
     code: _RelOne[_EntityBase] = _RelOne(_P_KinestheticCue_code)
     """A unique value that is assigned to an enumeration member. (http://www.linkedmodel.org/schema/dtype#code)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('code', 'http://qudt.org/schema/qudt/KinestheticCue-code', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('duration', 'http://qudt.org/schema/qudt/ModalCue-duration', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -16533,32 +13845,6 @@ class LargeObject(CompositeDatatype):
         parent_iris=('http://qudt.org/schema/qudt/CompositeDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class LargeObjectType(CompositeDatatype):
     """Large object
@@ -16574,32 +13860,6 @@ class LargeObjectType(CompositeDatatype):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/CompositeDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class LatexString(_EntityBase):
@@ -16633,11 +13893,6 @@ class LevelSensor(Sensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class LimitType(EnumeratedValue):
     """Limit type
@@ -16653,12 +13908,6 @@ class LimitType(EnumeratedValue):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class LocalCoordinateSystem(TrajectoryCoordinateSystem):
@@ -16676,14 +13925,6 @@ class LocalCoordinateSystem(TrajectoryCoordinateSystem):
         parent_iris=('http://qudt.org/schema/qudt/TrajectoryCoordinateSystem',),
         ancestor_iris=('http://qudt.org/schema/qudt/AerospaceCoordinateSystem', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/CoordinateSystem', 'http://qudt.org/schema/qudt/TrajectoryCoordinateSystem', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2004/02/skos/core#Concept'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class LogarithmicUnit(DimensionlessUnit):
     """Logarithmic Unit
@@ -16700,30 +13941,6 @@ class LogarithmicUnit(DimensionlessUnit):
         parent_iris=('http://qudt.org/schema/qudt/DimensionlessUnit',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/DimensionlessUnit', 'http://qudt.org/schema/qudt/Unit', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier', 'http://qudt.org/schema/qudt/Unit-conversionMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier_sn', 'http://qudt.org/schema/qudt/Unit-conversionMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset', 'http://qudt.org/schema/qudt/Unit-conversionOffset', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset_sn', 'http://qudt.org/schema/qudt/Unit-conversionOffsetSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('factor_unit_scalar', 'http://qudt.org/schema/qudt/Unit-factorUnitScalar', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_dimension_vector', 'http://qudt.org/schema/qudt/Unit-hasDimensionVector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/Unit-hasQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/Unit-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix', 'http://qudt.org/schema/qudt/Unit-prefix', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_denominator', 'http://qudt.org/schema/qudt/Unit-qkdvDenominator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_numerator', 'http://qudt.org/schema/qudt/Unit-qkdvNumerator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scaling_of', 'http://qudt.org/schema/qudt/Unit-scalingOf', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Unit-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Unit-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('ucum_code', 'http://qudt.org/schema/qudt/Unit-ucumCode', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class LongIntegerType(IntegerDatatype):
     """Long Integer Type
@@ -16739,43 +13956,6 @@ class LongIntegerType(IntegerDatatype):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/IntegerDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class Luminaire(Equipment, _BASE.Luminaire):
@@ -16810,14 +13990,6 @@ class LunarCoordinateSystem(TrajectoryCoordinateSystem):
         parent_iris=('http://qudt.org/schema/qudt/TrajectoryCoordinateSystem',),
         ancestor_iris=('http://qudt.org/schema/qudt/AerospaceCoordinateSystem', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/CoordinateSystem', 'http://qudt.org/schema/qudt/TrajectoryCoordinateSystem', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2004/02/skos/core#Concept'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class MajorMinorType(EnumeratedValue):
     """Major minor type
@@ -16833,12 +14005,6 @@ class MajorMinorType(EnumeratedValue):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class ManualMeasurementPort(Sensor):
@@ -16856,11 +14022,6 @@ class ManualMeasurementPort(Sensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class MarsCoordinateSystem(TrajectoryCoordinateSystem):
     """Mars Coordinate System Type
@@ -16876,14 +14037,6 @@ class MarsCoordinateSystem(TrajectoryCoordinateSystem):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/TrajectoryCoordinateSystem',),
         ancestor_iris=('http://qudt.org/schema/qudt/AerospaceCoordinateSystem', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/CoordinateSystem', 'http://qudt.org/schema/qudt/TrajectoryCoordinateSystem', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2004/02/skos/core#Concept'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 _P_MassPropertiesArray_has_quantity_kinds_list = _PropertySpec(
@@ -16913,34 +14066,6 @@ class MassPropertiesArray(HeterogenousArray):
 
     has_quantity_kinds_list: _Rel[_EntityBase] = _Rel(_P_MassPropertiesArray_has_quantity_kinds_list)
     """quantity kinds (http://qudt.org/schema/qudt/hasQuantityKindsList)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape, http://qudt.org/schema/qudt/HeterogenousArray-datatype', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -17049,14 +14174,6 @@ class MathsFunctionType(Concept_2):
         parent_iris=('http://qudt.org/schema/qudt/Concept',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class Matrix(Array):
     """Matrix
@@ -17072,34 +14189,6 @@ class Matrix(Array):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Array',),
         ancestor_iris=('http://qudt.org/schema/qudt/Array', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_MatrixElementOrder_by_row = _PropertySpec(
@@ -17131,32 +14220,6 @@ class MatrixElementOrder(StructuredDatatype):
 
     by_row: _Lit[bool] = _Lit(_P_MatrixElementOrder_by_row)
     """by row (http://qudt.org/schema/qudt/byRow)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('by_row', 'http://qudt.org/schema/qudt/MatrixElementOrder-byRow', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -17256,9 +14319,6 @@ class MediaFiltrationUnit(Filter):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_MediaFiltration'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class MembraneAeratedBiofilmReaactor(Reactor):
     """A reactor that grows biofilm on membranes supplied with air
@@ -17275,9 +14335,6 @@ class MembraneAeratedBiofilmReaactor(Reactor):
         parent_iris=('https://watermetadata.org/ontology/watr#Reactor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Aeration'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -17348,9 +14405,6 @@ class MembraneBioreactor(Filter, Reactor, SeparationTank):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#SeparationTank', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Biofiltration'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class MemoryOrderType(EnumeratedValue):
     """Memory order type
@@ -17366,12 +14420,6 @@ class MemoryOrderType(EnumeratedValue):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class MicrofiltrationUnit(Filter):
@@ -17389,9 +14437,6 @@ class MicrofiltrationUnit(Filter):
         parent_iris=('https://watermetadata.org/ontology/watr#Filter',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Microfiltration'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class MicrowaveOven(ElectricOven, _BASE.MicrowaveOven):
@@ -17426,9 +14471,6 @@ class MixingBasin(Reactor):
         parent_iris=('https://watermetadata.org/ontology/watr#Reactor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Mixing'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -17512,35 +14554,6 @@ class ModalEnumeration(Enumeration):
 
     default_value: _Rel[ModalCue] = _Rel(_P_ModalEnumeration_default_value)
     """Default Value (http://qudt.org/schema/qudt/defaultValue)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation, http://qudt.org/schema/qudt/Enumeration-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Enumeration-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('default', 'http://qudt.org/schema/qudt/Enumeration-default', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element', 'http://qudt.org/schema/qudt/Enumeration-element', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/Enumeration-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -17649,9 +14662,6 @@ class MolybdenumSulfideBasedMembrane(Filter):
         parent_iris=('https://watermetadata.org/ontology/watr#Filter',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#UnitProcess'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class Monitor(ElectronicDisplay, _BASE.Monitor):
     """An `ElectronicDisplay` designed primarily for the output of visual information supplied by a `Computer`.
@@ -17703,9 +14713,6 @@ class MovingBedBioreactor(Filter, Reactor):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Biofiltration'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class MultiDimensionalArray(Array):
     """Multi-Dimensional Array Type
@@ -17721,34 +14728,6 @@ class MultiDimensionalArray(Array):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Array',),
         ancestor_iris=('http://qudt.org/schema/qudt/Array', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_MultiDimensionalDataFormat_descriptor = _PropertySpec(
@@ -17779,33 +14758,6 @@ class MultiDimensionalDataFormat(CompositeDatatype):
 
     descriptor: _RelOne[_EntityBase] = _RelOne(_P_MultiDimensionalDataFormat_descriptor)
     """descriptor (http://qudt.org/schema/qudt/descriptor)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('descriptor', 'http://qudt.org/schema/qudt/MultiDimensionalDataFormat-descriptor', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -17970,39 +14922,6 @@ class MultiModalEnumeration(Enumeration):
 
     visual_cue_enumeration: _RelOne[_EntityBase] = _RelOne(_P_MultiModalEnumeration_visual_cue_enumeration)
     """visual cue enumeration (http://qudt.org/schema/qudt/visualCueEnumeration)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation, http://qudt.org/schema/qudt/Enumeration-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('aural_cue_enumeration', 'http://qudt.org/schema/qudt/MultiModalEnumeration-auralCueEnumeration', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Enumeration-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('default', 'http://qudt.org/schema/qudt/Enumeration-default', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element', 'http://qudt.org/schema/qudt/Enumeration-element', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/Enumeration-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('iconic_cue_enumeration', 'http://qudt.org/schema/qudt/MultiModalEnumeration-iconicCueEnumeration', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('kinesthetic_cue_enumeration', 'http://qudt.org/schema/qudt/MultiModalEnumeration-kinestheticCueEnumeration', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('visual_cue_enumeration', 'http://qudt.org/schema/qudt/MultiModalEnumeration-visualCueEnumeration', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -18183,16 +15102,6 @@ class MultiModalType(EnumeratedValue):
 
     visual_cue: _RelOne[_EntityBase] = _RelOne(_P_MultiModalType_visual_cue)
     """visual cue (http://qudt.org/schema/qudt/visualCue)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('aural_cue', 'http://qudt.org/schema/qudt/MultiModalType-auralCue', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('iconic_cue', 'http://qudt.org/schema/qudt/MultiModalType-iconicCue', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('kinesthetic_cue', 'http://qudt.org/schema/qudt/MultiModalType-kinestheticCue', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('visual_cue', 'http://qudt.org/schema/qudt/MultiModalType-visualCue', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -18257,31 +15166,6 @@ class MultiSet(Collection):
         parent_iris=('http://qudt.org/schema/qudt/Collection',),
         ancestor_iris=('http://qudt.org/schema/qudt/Collection', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class MultifunctionalMembrane(Filter):
     """A membrane integrating multiple processes (e.g., reduction, adsorption, filtration) for selective removal and recovery of contaminants.
@@ -18297,9 +15181,6 @@ class MultifunctionalMembrane(Filter):
         definition='A membrane integrating multiple processes (e.g., reduction, adsorption, filtration) for selective removal and recovery of contaminants.',
         parent_iris=('https://watermetadata.org/ontology/watr#Filter',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#UnitProcess'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class NIST_SP811_Comment(Comment):
@@ -18317,10 +15198,6 @@ class NIST_SP811_Comment(Comment):
         parent_iris=('http://qudt.org/schema/qudt/Comment',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Comment', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/Comment-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class N_TupleType(Tuple):
     """N-Tuple Type
@@ -18336,33 +15213,6 @@ class N_TupleType(Tuple):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Tuple',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Tuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class NanofiltrationUnit(Filter):
@@ -18380,9 +15230,6 @@ class NanofiltrationUnit(Filter):
         parent_iris=('https://watermetadata.org/ontology/watr#Filter',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#UnitProcess'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class NonRotatingInertialFrame(InertialReferenceFrame):
     """Non Rotating Coordinate Frame
@@ -18398,14 +15245,6 @@ class NonRotatingInertialFrame(InertialReferenceFrame):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/InertialReferenceFrame',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/InertialReferenceFrame', 'http://qudt.org/schema/qudt/ReferenceFrame', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 _P_NumericListShape_first = _PropertySpec(
@@ -18485,11 +15324,6 @@ class OccupancySensor(Sensor, _BASE.OccupancySensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class OccupantCountSensor(OccupancySensor, _BASE.OccupantCountSensor):
     """An `OccupancySensor` that `observes` a `QuantifiableObservableProperty` that represents a population, usually of humans, within
@@ -18508,11 +15342,6 @@ class OccupantCountSensor(OccupancySensor, _BASE.OccupantCountSensor):
         parent_iris=('http://data.ashrae.org/standard223#OccupancySensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#OccupancySensor', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'ba25a7d80394b4c33a438406c, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class OccupantMotionSensor(OccupancySensor, _BASE.OccupantMotionSensor):
     """An `OccupancySensor` that `observes` an `EnumeratedObservableProperty` that represents motion within a sensing region.
@@ -18529,11 +15358,6 @@ class OccupantMotionSensor(OccupancySensor, _BASE.OccupantMotionSensor):
         definition='An `OccupancySensor` that `observes` an `EnumeratedObservableProperty` that represents motion within a sensing region.',
         parent_iris=('http://data.ashrae.org/standard223#OccupancySensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#OccupancySensor', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bd5a51094841e3cbea54021f0, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 class OccupantPresenceSensor(OccupancySensor, _BASE.OccupantPresenceSensor):
@@ -18552,11 +15376,6 @@ class OccupantPresenceSensor(OccupancySensor, _BASE.OccupantPresenceSensor):
         parent_iris=('http://data.ashrae.org/standard223#OccupancySensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#OccupancySensor', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bd69289dbadd77dd6a8abbeec, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 _P_UnsignedType_signedness = _PropertySpec(
     name='signedness',
@@ -18567,6 +15386,7 @@ _P_UnsignedType_signedness = _PropertySpec(
     range_groups=(('http://qudt.org/schema/qudt/SignednessType',),),
     sources=('http://qudt.org/schema/qudt/NumericType-signedness', 'http://qudt.org/schema/qudt/UnsignedType-signedness'),
     max_count=1,
+    required_values=(_TermValue('http://qudt.org/vocab/datatype/Unsigned', types=('http://qudt.org/schema/qudt/SignednessType',)),),
 )
 
 class UnsignedType(NumericType):
@@ -18588,43 +15408,6 @@ class UnsignedType(NumericType):
 
     signedness: _RelOne[SignednessType | _TermValue] = _RelOne(_P_UnsignedType_signedness)
     """signedness (http://qudt.org/schema/qudt/signedness)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/UnsignedType-signedness', required=(_TermValue('http://qudt.org/vocab/datatype/Unsigned', types=('http://qudt.org/schema/qudt/SignednessType',)),), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -18745,43 +15528,6 @@ class UnsignedIntegerType(IntegerDatatype, UnsignedType):
         parent_iris=('http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/UnsignedType'),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/UnsignedType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/UnsignedType-signedness', required=(_TermValue('http://qudt.org/vocab/datatype/Unsigned', types=('http://qudt.org/schema/qudt/SignednessType',)),), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class OctetType(UnsignedIntegerType):
     """Octet Type
@@ -18797,43 +15543,6 @@ class OctetType(UnsignedIntegerType):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/UnsignedIntegerType',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/UnsignedIntegerType', 'http://qudt.org/schema/qudt/UnsignedType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/UnsignedType-signedness', required=(_TermValue('http://qudt.org/vocab/datatype/Unsigned', types=('http://qudt.org/schema/qudt/SignednessType',)),), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class OffOnStateTypeEnumeration(Enumeration):
@@ -18851,35 +15560,6 @@ class OffOnStateTypeEnumeration(Enumeration):
         parent_iris=('http://qudt.org/schema/qudt/Enumeration',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/Enumeration', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.linkedmodel.org/schema/dtype#Enumeration', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation, http://qudt.org/schema/qudt/Enumeration-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Enumeration-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('default', 'http://qudt.org/schema/qudt/Enumeration-default', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element', 'http://qudt.org/schema/qudt/Enumeration-element', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/Enumeration-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class OnOffStateType(DiscreteState):
     """On off state type
@@ -18896,13 +15576,6 @@ class OnOffStateType(DiscreteState):
         parent_iris=('http://qudt.org/schema/qudt/DiscreteState',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/DiscreteState', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('inverted', 'http://qudt.org/schema/qudt/DiscreteState-inverted', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class OnOffStateTypeEnumeration(Enumeration):
     """OnOffStateTypeEnumeration
@@ -18918,35 +15591,6 @@ class OnOffStateTypeEnumeration(Enumeration):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Enumeration',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/Enumeration', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.linkedmodel.org/schema/dtype#Enumeration', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation, http://qudt.org/schema/qudt/Enumeration-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Enumeration-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('default', 'http://qudt.org/schema/qudt/Enumeration-default', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element', 'http://qudt.org/schema/qudt/Enumeration-element', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/Enumeration-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_OrderedType_literal = _PropertySpec(
@@ -18979,13 +15623,6 @@ class OrderedType(EnumeratedValue):
 
     literal: _Lit[str] = _Lit(_P_OrderedType_literal)
     """literal (http://www.linkedmodel.org/schema/dtype#literal)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('literal', 'http://qudt.org/schema/qudt/OrderedType-literal', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -19058,18 +15695,6 @@ class OrdinalScale(Scale):
 
     order: _Lit[int] = _Lit(_P_OrdinalScale_order)
     """order (http://qudt.org/schema/qudt/order)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('data_structure', 'http://qudt.org/schema/qudt/Scale-dataStructure', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('order', 'http://qudt.org/schema/qudt/OrdinalScale-order', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('scale_type', 'http://qudt.org/schema/qudt/Scale-scaleType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -19163,14 +15788,6 @@ class Organization(Concept_2):
 
     url: _Lit[str] = _Lit(_P_Organization_url)
     """url (http://qudt.org/schema/qudt/url)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -19240,9 +15857,6 @@ class OxidationDitch(Reactor):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_ActivatedSludge'), ('has_treatment_objective', 'TreatmentObjective_OrganicsRemoval')),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -19311,11 +15925,6 @@ class OxygenDemandSensor(Sensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class OxygenMeter(ConcentrationSensor_2):
     """A sensor used to measure the concentration of oxygen
@@ -19331,11 +15940,6 @@ class OxygenMeter(ConcentrationSensor_2):
         definition='A sensor used to measure the concentration of oxygen',
         parent_iris=('http://data.ashrae.org/standard223#ConcentrationSensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#ConcentrationSensor', 'http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bba2526521d93118bfa382b7e, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 class OzonationUnit(UnitProcess):
@@ -19353,9 +15957,6 @@ class OzonationUnit(UnitProcess):
         parent_iris=('https://watermetadata.org/ontology/watr#UnitProcess',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Ozonation'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -19425,12 +16026,6 @@ class PaddingType(EnumeratedValue):
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class ParameterModifiabilityType(EnumeratedValue):
     """Parameter modifiability type
@@ -19447,12 +16042,6 @@ class ParameterModifiabilityType(EnumeratedValue):
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class PartialArray(Array):
     """Partial Array
@@ -19468,34 +16057,6 @@ class PartialArray(Array):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Array',),
         ancestor_iris=('http://qudt.org/schema/qudt/Array', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class ParticulateSensor(Sensor, _BASE.ParticulateSensor):
@@ -19522,11 +16083,6 @@ class ParticulateSensor(Sensor, _BASE.ParticulateSensor):
         definition="A `Sensor` that `observes` a `QuantifiableObservableProperty` that represents an amount of a particulate in a medium, in contrast\nto a `ConcentrationSensor` that `observes` a `QuantifiableObservableProperty` that represents a concentration of a miscible constituent in a medium\n(see {s223:ConcentrationSensor}).\n\nThe 223 standard does not constrain the `Unit` or `QuantityKind` reported by a `ParticulateSensor`, but possible\n`QuantityKind`s include `Density` (mass per volume), `ParticleNumberDensity` (count per volume), and `DimensionlessRatio` (with units such as `PPM` or\n`PPB`). Some particulate sensors may claim to report a raw count of particles, for which a `QuantityKind` of `Count` could be used, but the required\ncontext for such a measurement should be provided in the sensor's documentation to specify if it in fact measures a count per volume (e.g., `ParticleNumberDensity`),\ntime (e.g., `CountRate` or `ParticleCurrent`), or some\nother combination. Explicitly declaring the `QuantityKind` of a sensor's output is preferable to relying on implicit assumptions.",
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'b5fb805ffd07c4c73ab7d8316, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
     def __init__(
@@ -19658,32 +16214,6 @@ class PhysicalAddress(CompositeDatatype):
         parent_iris=('http://qudt.org/schema/qudt/CompositeDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_Quantity_has_quantity_kind = _PropertySpec(
     name='has_quantity_kind',
@@ -19740,23 +16270,6 @@ class Quantity(Concept_2, Quantifiable, Verifiable):
 
     quantity_value: _Rel[QuantityValue] = _Rel(_P_Quantity_quantity_value)
     """quantity value (http://qudt.org/schema/qudt/quantityValue)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('data_encoding', 'http://qudt.org/schema/qudt/Quantifiable-dataEncoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/Quantifiable-datatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_unit', 'http://qudt.org/schema/qudt/Quantifiable-hasUnit', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('relative_standard_uncertainty', 'http://qudt.org/schema/qudt/Quantifiable-relativeStandardUncertainty', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('standard_uncertainty', 'http://qudt.org/schema/qudt/Quantifiable-standardUncertainty', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('standard_uncertainty_sn', 'http://qudt.org/schema/qudt/Quantifiable-standardUncertaintySN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/Quantifiable-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('value_sn', 'http://qudt.org/schema/qudt/Quantifiable-valueSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -20007,27 +16520,6 @@ class PhysicalConstant(Quantity):
 
     ucum_code: _Rel[_EntityBase] = _Rel(_P_PhysicalConstant_ucum_code)
     """ucum code (http://qudt.org/schema/qudt/ucumCode)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('data_encoding', 'http://qudt.org/schema/qudt/Quantifiable-dataEncoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/Quantifiable-datatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_unit', 'http://qudt.org/schema/qudt/Quantifiable-hasUnit', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('latex_definition', 'http://qudt.org/schema/qudt/PhysicalConstant-latexDefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/PhysicalConstant-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('relative_standard_uncertainty', 'http://qudt.org/schema/qudt/Quantifiable-relativeStandardUncertainty', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/PhysicalConstant-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('standard_uncertainty', 'http://qudt.org/schema/qudt/Quantifiable-standardUncertainty', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('standard_uncertainty_sn', 'http://qudt.org/schema/qudt/Quantifiable-standardUncertaintySN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/PhysicalConstant-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/Quantifiable-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('value_sn', 'http://qudt.org/schema/qudt/Quantifiable-valueSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -20148,30 +16640,6 @@ class PlaneAngleUnit(AngleUnit):
         parent_iris=('http://qudt.org/schema/qudt/AngleUnit',),
         ancestor_iris=('http://qudt.org/schema/qudt/AngleUnit', 'http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/DimensionlessUnit', 'http://qudt.org/schema/qudt/Unit', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier', 'http://qudt.org/schema/qudt/Unit-conversionMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier_sn', 'http://qudt.org/schema/qudt/Unit-conversionMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset', 'http://qudt.org/schema/qudt/Unit-conversionOffset', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset_sn', 'http://qudt.org/schema/qudt/Unit-conversionOffsetSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('factor_unit_scalar', 'http://qudt.org/schema/qudt/Unit-factorUnitScalar', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_dimension_vector', 'http://qudt.org/schema/qudt/Unit-hasDimensionVector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/Unit-hasQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/Unit-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix', 'http://qudt.org/schema/qudt/Unit-prefix', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_denominator', 'http://qudt.org/schema/qudt/Unit-qkdvDenominator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_numerator', 'http://qudt.org/schema/qudt/Unit-qkdvNumerator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scaling_of', 'http://qudt.org/schema/qudt/Unit-scalingOf', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Unit-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Unit-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('ucum_code', 'http://qudt.org/schema/qudt/Unit-ucumCode', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class PlugFlowReactor(Reactor):
     """A type of reactor where the fluid flows in one direction through the tube
@@ -20191,9 +16659,6 @@ class PlugFlowReactor(Reactor):
             _CPSlot(cp_class='InletConnectionPoint', direction='in', medium='http://data.ashrae.org/standard223#Mix-Fluid', medium_options=(), min_count=1, max_count=None),
             _CPSlot(cp_class='OutletConnectionPoint', direction='out', medium='http://data.ashrae.org/standard223#Mix-Fluid', medium_options=(), min_count=1, max_count=None),
         ),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class PlugValve(Valve_2):
@@ -20227,33 +16692,6 @@ class PolarCoordinates(Coordinates):
         parent_iris=('http://qudt.org/schema/qudt/Coordinates',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Coordinates', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Tuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class PolarCoordinatesType(CoordinateSystem):
     """Polar Coordinate System Type
@@ -20270,14 +16708,6 @@ class PolarCoordinatesType(CoordinateSystem):
         parent_iris=('http://qudt.org/schema/qudt/CoordinateSystem',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/CoordinateSystem', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2004/02/skos/core#Concept'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class Polarity(EnumeratedValue):
     """Polarity
@@ -20293,12 +16723,6 @@ class Polarity(EnumeratedValue):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class Pond(Equipment):
@@ -20332,43 +16756,6 @@ class PositiveBigIntegerType(IntegerDatatype, UnsignedType):
         parent_iris=('http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/UnsignedType'),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/UnsignedType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/UnsignedType-signedness', required=(_TermValue('http://qudt.org/vocab/datatype/Unsigned', types=('http://qudt.org/schema/qudt/SignednessType',)),), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class PositiveIntegerType(IntegerDatatype, UnsignedType):
     """Positive Integer Type
@@ -20384,43 +16771,6 @@ class PositiveIntegerType(IntegerDatatype, UnsignedType):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/UnsignedType'),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/UnsignedType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/UnsignedType-signedness', required=(_TermValue('http://qudt.org/vocab/datatype/Unsigned', types=('http://qudt.org/schema/qudt/SignednessType',)),), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class PowerOverEthernetPort(Equipment, _BASE.PowerOverEthernetPort):
@@ -20487,11 +16837,6 @@ class PressureSensor(PressureSensor_2):
         definition='A sensor used to measure pressure',
         parent_iris=('http://data.ashrae.org/standard223#PressureSensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#PressureSensor', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bd7b82cb90a3efeb37092a50f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 class Process(_EntityBase):
@@ -22361,17 +18706,6 @@ class QuantifiableProperty(_BASE.QuantifiableProperty):
 
     has_variable_range: _Rel[_BASE.QuantifiableProperty] = _Rel(_P_QuantifiableProperty_has_variable_range)
     """The `hasVariableRange` relation is used to link to a numerical `Property` whose value indicates the expected range of variation for the measured variable under normal operating conditions. (https://watermetadata.org/ontology/watr#hasVariableRange)"""
-    _shape_constraints = (
-        _ShapeValues('has_aggregation', 'b1fea6dfb1a500281186ecd42', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_quantity_kind', 'b6b3083fdc249c756a0564b36, b702d66f8c2dfad4ecf14d7e2, bc33a11cbee837eadd4a95eb9, bf89b287cc123ad89dce05a4b', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_unit', 'b113b7e7d74cbf65edb5b9cdf, b1cbc00008d28685ff9117c76, b5566e9aac45a8100eb72d3c0, b67a52970026f1b098f4b7208, be09a3e71425b58ab35e748de, bf7c07e374b1de89f6352e8d0, bfc940f5247f3e1d2a7acb132', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_value', 'b94eb7c61639855466de28113, b9fd9756b93b51d453b68aca6, bc4f7ae22af7ed3730ac1bac4', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_delta_quantity', 'be248f5eac5f95ea50748c45f', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_internal_reference_of', 'b7bde08b9f16713c82265df9d', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('of_medium', 'b7f47b631f571b101f621e646', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('of_substance', 'b9ea31a97ca9f035e9e7e247d, bebe08be113ec9d15cc2075b3', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('value', 'b61fd8f37714fab39b3996515', required=(), defaults=(), choices=None, minimum=0, maximum=0),
-    )
 
     def __init__(
         self,
@@ -22475,17 +18809,6 @@ class QuantifiableActuatableProperty(QuantifiableProperty, _BASE.QuantifiableAct
         parent_iris=('http://data.ashrae.org/standard223#ActuatableProperty', 'http://data.ashrae.org/standard223#QuantifiableProperty'),
         ancestor_iris=('http://data.ashrae.org/standard223#ActuatableProperty', 'http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Property', 'http://data.ashrae.org/standard223#QuantifiableProperty', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_aggregation', 'b1fea6dfb1a500281186ecd42', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_quantity_kind', 'b6b3083fdc249c756a0564b36, b702d66f8c2dfad4ecf14d7e2, bc33a11cbee837eadd4a95eb9, bf89b287cc123ad89dce05a4b', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_unit', 'b113b7e7d74cbf65edb5b9cdf, b1cbc00008d28685ff9117c76, b5566e9aac45a8100eb72d3c0, b67a52970026f1b098f4b7208, be09a3e71425b58ab35e748de, bf7c07e374b1de89f6352e8d0, bfc940f5247f3e1d2a7acb132', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_value', 'b94eb7c61639855466de28113, b9fd9756b93b51d453b68aca6, bc4f7ae22af7ed3730ac1bac4', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_delta_quantity', 'be248f5eac5f95ea50748c45f', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_internal_reference_of', 'b7bde08b9f16713c82265df9d', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('of_medium', 'b7f47b631f571b101f621e646', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('of_substance', 'b9ea31a97ca9f035e9e7e247d, bebe08be113ec9d15cc2075b3', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('value', 'b61fd8f37714fab39b3996515', required=(), defaults=(), choices=None, minimum=0, maximum=0),
-    )
 
 class QuantifiableObservableProperty(QuantifiableProperty, _BASE.QuantifiableObservableProperty):
     """This class is for instances of `QuantifiableProperty` for which numerical values are observed, like a temperature reading or a voltage measure.
@@ -22502,17 +18825,6 @@ class QuantifiableObservableProperty(QuantifiableProperty, _BASE.QuantifiableObs
         definition='This class is for instances of `QuantifiableProperty` for which numerical values are observed, like a temperature reading or a voltage measure.',
         parent_iris=('http://data.ashrae.org/standard223#ObservableProperty', 'http://data.ashrae.org/standard223#QuantifiableProperty'),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#ObservableProperty', 'http://data.ashrae.org/standard223#Property', 'http://data.ashrae.org/standard223#QuantifiableProperty', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_aggregation', 'b1fea6dfb1a500281186ecd42', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_quantity_kind', 'b6b3083fdc249c756a0564b36, b702d66f8c2dfad4ecf14d7e2, bc33a11cbee837eadd4a95eb9, bf89b287cc123ad89dce05a4b', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_unit', 'b113b7e7d74cbf65edb5b9cdf, b1cbc00008d28685ff9117c76, b5566e9aac45a8100eb72d3c0, b67a52970026f1b098f4b7208, be09a3e71425b58ab35e748de, bf7c07e374b1de89f6352e8d0, bfc940f5247f3e1d2a7acb132', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_value', 'b94eb7c61639855466de28113, b9fd9756b93b51d453b68aca6, bc4f7ae22af7ed3730ac1bac4', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_delta_quantity', 'be248f5eac5f95ea50748c45f', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_internal_reference_of', 'b7bde08b9f16713c82265df9d', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('of_medium', 'b7f47b631f571b101f621e646', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('of_substance', 'b9ea31a97ca9f035e9e7e247d, bebe08be113ec9d15cc2075b3', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('value', 'b61fd8f37714fab39b3996515', required=(), defaults=(), choices=None, minimum=0, maximum=0),
     )
 
 _P_QuantityKind_applicable_cgs_unit = _PropertySpec(
@@ -22812,28 +19124,6 @@ class QuantityKind(AbstractQuantityKind, Verifiable):
 
     si_exact_match: _RelOne[_EntityBase] = _RelOne(_P_QuantityKind_si_exact_match)
     """Individual from SI Reference Point (http://qudt.org/schema/qudt/siExactMatch)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('base_cgs_unit_dimensions', 'http://qudt.org/schema/qudt/QuantityKind-baseCGSUnitDimensions', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('base_imperial_unit_dimensions', 'http://qudt.org/schema/qudt/QuantityKind-baseImperialUnitDimensions', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('base_iso_unit_dimensions', 'http://qudt.org/schema/qudt/QuantityKind-baseISOUnitDimensions', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('base_si_unit_dimensions', 'http://qudt.org/schema/qudt/QuantityKind-baseSIUnitDimensions', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('base_us_customary_unit_dimensions', 'http://qudt.org/schema/qudt/QuantityKind-baseUSCustomaryUnitDimensions', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimension_vector_for_si', 'http://qudt.org/schema/qudt/QuantityKind-dimensionVectorForSI', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_dimension_vector', 'http://qudt.org/schema/qudt/QuantityKind-hasDimensionVector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('latex_definition', 'http://qudt.org/schema/qudt/QuantityKind-latexDefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/QuantityKind-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_denominator', 'http://qudt.org/schema/qudt/QuantityKind-qkdvDenominator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_numerator', 'http://qudt.org/schema/qudt/QuantityKind-qkdvNumerator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/QuantityKind-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/AbstractQuantityKind-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -23110,23 +19400,6 @@ class QuantityKindDimensionVector(Concept_2):
 
     latex_symbol: _Rel[_EntityBase] = _Rel(_P_QuantityKindDimensionVector_latex_symbol)
     """latex symbol (http://qudt.org/schema/qudt/latexSymbol)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimension_exponent_for_amount_of_substance', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForAmountOfSubstance', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_electric_current', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForElectricCurrent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_length', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLength', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_luminous_intensity', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLuminousIntensity', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_mass', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForMass', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_thermodynamic_temperature', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForThermodynamicTemperature', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_time', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForTime', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimensionless_exponent', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionlessExponent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('latex_definition', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-latexDefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -23209,23 +19482,6 @@ class QuantityKindDimensionVector_CGS(QuantityKindDimensionVector):
         parent_iris=('http://qudt.org/schema/qudt/QuantityKindDimensionVector',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimension_exponent_for_amount_of_substance', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForAmountOfSubstance', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_electric_current', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForElectricCurrent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_length', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLength', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_luminous_intensity', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLuminousIntensity', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_mass', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForMass', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_thermodynamic_temperature', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForThermodynamicTemperature', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_time', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForTime', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimensionless_exponent', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionlessExponent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('latex_definition', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-latexDefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class QuantityKindDimensionVector_CGS_EMU(QuantityKindDimensionVector_CGS):
     """CGS EMU Dimension vector
@@ -23241,23 +19497,6 @@ class QuantityKindDimensionVector_CGS_EMU(QuantityKindDimensionVector_CGS):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimension_exponent_for_amount_of_substance', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForAmountOfSubstance', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_electric_current', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForElectricCurrent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_length', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLength', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_luminous_intensity', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLuminousIntensity', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_mass', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForMass', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_thermodynamic_temperature', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForThermodynamicTemperature', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_time', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForTime', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimensionless_exponent', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionlessExponent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('latex_definition', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-latexDefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class QuantityKindDimensionVector_CGS_ESU(QuantityKindDimensionVector_CGS):
@@ -23275,23 +19514,6 @@ class QuantityKindDimensionVector_CGS_ESU(QuantityKindDimensionVector_CGS):
         parent_iris=('http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimension_exponent_for_amount_of_substance', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForAmountOfSubstance', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_electric_current', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForElectricCurrent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_length', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLength', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_luminous_intensity', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLuminousIntensity', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_mass', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForMass', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_thermodynamic_temperature', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForThermodynamicTemperature', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_time', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForTime', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimensionless_exponent', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionlessExponent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('latex_definition', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-latexDefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class QuantityKindDimensionVector_CGS_GAUSS(QuantityKindDimensionVector_CGS):
     """CGS GAUSS Dimension vector
@@ -23307,23 +19529,6 @@ class QuantityKindDimensionVector_CGS_GAUSS(QuantityKindDimensionVector_CGS):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimension_exponent_for_amount_of_substance', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForAmountOfSubstance', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_electric_current', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForElectricCurrent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_length', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLength', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_luminous_intensity', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLuminousIntensity', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_mass', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForMass', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_thermodynamic_temperature', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForThermodynamicTemperature', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_time', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForTime', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimensionless_exponent', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionlessExponent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('latex_definition', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-latexDefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class QuantityKindDimensionVector_CGS_LH(QuantityKindDimensionVector_CGS):
@@ -23341,23 +19546,6 @@ class QuantityKindDimensionVector_CGS_LH(QuantityKindDimensionVector_CGS):
         parent_iris=('http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimension_exponent_for_amount_of_substance', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForAmountOfSubstance', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_electric_current', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForElectricCurrent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_length', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLength', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_luminous_intensity', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLuminousIntensity', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_mass', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForMass', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_thermodynamic_temperature', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForThermodynamicTemperature', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_time', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForTime', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimensionless_exponent', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionlessExponent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('latex_definition', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-latexDefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class QuantityKindDimensionVector_ISO(QuantityKindDimensionVector):
     """ISO Dimension vector
@@ -23373,23 +19561,6 @@ class QuantityKindDimensionVector_ISO(QuantityKindDimensionVector):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/QuantityKindDimensionVector',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimension_exponent_for_amount_of_substance', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForAmountOfSubstance', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_electric_current', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForElectricCurrent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_length', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLength', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_luminous_intensity', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLuminousIntensity', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_mass', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForMass', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_thermodynamic_temperature', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForThermodynamicTemperature', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_time', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForTime', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimensionless_exponent', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionlessExponent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('latex_definition', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-latexDefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class QuantityKindDimensionVector_Imperial(QuantityKindDimensionVector):
@@ -23407,23 +19578,6 @@ class QuantityKindDimensionVector_Imperial(QuantityKindDimensionVector):
         parent_iris=('http://qudt.org/schema/qudt/QuantityKindDimensionVector',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimension_exponent_for_amount_of_substance', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForAmountOfSubstance', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_electric_current', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForElectricCurrent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_length', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLength', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_luminous_intensity', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLuminousIntensity', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_mass', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForMass', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_thermodynamic_temperature', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForThermodynamicTemperature', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_time', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForTime', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimensionless_exponent', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionlessExponent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('latex_definition', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-latexDefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class QuantityKindDimensionVector_SI(QuantityKindDimensionVector):
     """Quantity Kind Dimension vector (SI)
@@ -23439,23 +19593,6 @@ class QuantityKindDimensionVector_SI(QuantityKindDimensionVector):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/QuantityKindDimensionVector',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimension_exponent_for_amount_of_substance', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForAmountOfSubstance', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_electric_current', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForElectricCurrent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_length', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLength', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_luminous_intensity', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForLuminousIntensity', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_mass', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForMass', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_thermodynamic_temperature', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForThermodynamicTemperature', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimension_exponent_for_time', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionExponentForTime', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('dimensionless_exponent', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-dimensionlessExponent', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('latex_definition', 'http://qudt.org/schema/qudt/QuantityKindDimensionVector-latexDefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 _P_QuantityKindList_first = _PropertySpec(
@@ -23496,18 +19633,6 @@ class QuantityKindList(List):
 
     rest: _Rel[_EntityBase] = _Rel(_P_QuantityKindList_rest)
     """rest (http://www.w3.org/1999/02/22-rdf-syntax-ns#rest)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_unit', 'http://qudt.org/schema/qudt/MaybeUnitPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('quantity_', 'http://qudt.org/schema/qudt/MaybeQuantityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -23594,12 +19719,6 @@ class QuantityType(EnumeratedValue):
 
     value_2: _Rel[QuantityKind] = _Rel(_P_QuantityType_value_2)
     """value (http://www.linkedmodel.org/schema/dtype#value)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -23699,32 +19818,6 @@ class QuantityValueType(DimensionalDatatype):
 
     element_unit: _RelOne[Unit] = _RelOne(_P_QuantityValueType_element_unit)
     """element unit (http://qudt.org/schema/qudt/elementUnit)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis, http://qudt.org/schema/qudt/QuantityValueType-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/QuantityValueType-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_unit', 'http://qudt.org/schema/qudt/QuantityValueType-elementUnit', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -23890,9 +19983,6 @@ class RapidSandFilter(MediaFiltrationUnit):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#MediaFiltrationUnit', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_RapidSandFiltration'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class RatioScale(Scale):
     """Ratio scale
@@ -23908,17 +19998,6 @@ class RatioScale(Scale):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Scale',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Scale', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('data_structure', 'http://qudt.org/schema/qudt/Scale-dataStructure', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scale_type', 'http://qudt.org/schema/qudt/Scale-scaleType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_RawValueTupleMember_element_datatype = _PropertySpec(
@@ -23951,33 +20030,6 @@ class RawValueTupleMember(TupleMember):
 
     element_datatype: _RelOne[UnsignedIntegerType] = _RelOne(_P_RawValueTupleMember_element_datatype)
     """element datatype (http://qudt.org/schema/qudt/elementDatatype)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/RawValueTupleMember-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/TupleMember-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('order_in_structure', 'http://qudt.org/schema/qudt/TupleMember-orderInStructure', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -24095,33 +20147,6 @@ class RawValueTupleMemberType(TupleMember):
 
     element_datatype: _RelOne[UnsignedIntegerType] = _RelOne(_P_RawValueTupleMemberType_element_datatype)
     """element datatype (http://qudt.org/schema/qudt/elementDatatype)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/RawValueTupleMember-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/TupleMember-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('order_in_structure', 'http://qudt.org/schema/qudt/TupleMember-orderInStructure', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -24288,48 +20313,6 @@ class RealDatatype(NumericType):
 
     precision: _Lit[int] = _Lit(_P_RealDatatype_precision)
     """precision (http://qudt.org/schema/qudt/precision)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('base', 'http://qudt.org/schema/qudt/RealDatatype-base', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exponent', 'http://qudt.org/schema/qudt/RealDatatype-maxExponent', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_mantissa', 'http://qudt.org/schema/qudt/RealDatatype-maxMantissa', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_mantissa', 'http://qudt.org/schema/qudt/RealDatatype-minMantissa', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('precision', 'http://qudt.org/schema/qudt/RealDatatype-precision', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -24460,48 +20443,6 @@ class RealDoublePrecisionType(DoublePrecisionType, RealDatatype):
         parent_iris=('http://qudt.org/schema/qudt/DoublePrecisionType', 'http://qudt.org/schema/qudt/RealDatatype'),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/DoublePrecisionType', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/RealDatatype', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('base', 'http://qudt.org/schema/qudt/RealDatatype-base', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exponent', 'http://qudt.org/schema/qudt/RealDatatype-maxExponent', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_mantissa', 'http://qudt.org/schema/qudt/RealDatatype-maxMantissa', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_mantissa', 'http://qudt.org/schema/qudt/RealDatatype-minMantissa', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('precision', 'http://qudt.org/schema/qudt/RealDatatype-precision', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class RealNumberType(RealDatatype):
     """Real number type
@@ -24517,48 +20458,6 @@ class RealNumberType(RealDatatype):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/RealDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/RealDatatype', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('base', 'http://qudt.org/schema/qudt/RealDatatype-base', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exponent', 'http://qudt.org/schema/qudt/RealDatatype-maxExponent', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_mantissa', 'http://qudt.org/schema/qudt/RealDatatype-maxMantissa', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_mantissa', 'http://qudt.org/schema/qudt/RealDatatype-minMantissa', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('precision', 'http://qudt.org/schema/qudt/RealDatatype-precision', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class SinglePrecisionType(NumericType):
@@ -24576,43 +20475,6 @@ class SinglePrecisionType(NumericType):
         parent_iris=('http://qudt.org/schema/qudt/NumericType',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class RealSinglePrecisionType(RealDatatype, SinglePrecisionType):
     """Real Single Precision Type
@@ -24628,48 +20490,6 @@ class RealSinglePrecisionType(RealDatatype, SinglePrecisionType):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/RealDatatype', 'http://qudt.org/schema/qudt/SinglePrecisionType'),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/RealDatatype', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/SinglePrecisionType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('base', 'http://qudt.org/schema/qudt/RealDatatype-base', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exponent', 'http://qudt.org/schema/qudt/RealDatatype-maxExponent', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_mantissa', 'http://qudt.org/schema/qudt/RealDatatype-maxMantissa', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_mantissa', 'http://qudt.org/schema/qudt/RealDatatype-minMantissa', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('precision', 'http://qudt.org/schema/qudt/RealDatatype-precision', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class Record(CompositeDatatype):
@@ -24687,32 +20507,6 @@ class Record(CompositeDatatype):
         parent_iris=('http://qudt.org/schema/qudt/CompositeDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class ReferenceDatatype(StructuredDatatype):
     """Reference Data Type
@@ -24728,31 +20522,6 @@ class ReferenceDatatype(StructuredDatatype):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/StructuredDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class Refrigerator(Equipment, _BASE.Refrigerator):
@@ -24807,9 +20576,6 @@ class ReverseOsmosisMembrane(Filter):
         parent_iris=('https://watermetadata.org/ontology/watr#Filter',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_ReverseOsmosis'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class Role_NitrogenRemoval(_EntityBase):
@@ -24908,9 +20674,6 @@ class RotaryDrumThickener(Thickener):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Thickener', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Filtration'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -24980,9 +20743,6 @@ class RotatingBiologicalContactor(Filter, Reactor):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Biofiltration'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class RotatingReferenceFrame(ReferenceFrame):
     """Rotating reference frame
@@ -24999,14 +20759,6 @@ class RotatingReferenceFrame(ReferenceFrame):
         parent_iris=('http://qudt.org/schema/qudt/ReferenceFrame',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/ReferenceFrame', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class RotationSensor(Sensor):
     """A sensor used to measure the rotational speed or position of an object
@@ -25022,11 +20774,6 @@ class RotationSensor(Sensor):
         definition='A sensor used to measure the rotational speed or position of an object',
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 _P_Rule_example = _PropertySpec(
@@ -25080,15 +20827,6 @@ class Rule(Concept_2, Verifiable):
 
     rule_type: _Rel[RuleType] = _Rel(_P_Rule_rule_type)
     """rule type (http://qudt.org/schema/qudt/ruleType)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -25165,12 +20903,6 @@ class RuleType(EnumeratedValue):
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_ScalarDataItem_datatype = _PropertySpec(
     name='datatype',
@@ -25214,16 +20946,6 @@ class ScalarDataItem(Concept_2):
 
     value: _RelOne[_EntityBase] = _RelOne(_P_ScalarDataItem_value)
     """value (http://qudt.org/schema/qudt/value)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/ScalarDataItem-datatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/ScalarDataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -25309,18 +21031,6 @@ class ScalarListShape(List):
 
     rest: _Rel[_EntityBase] = _Rel(_P_ScalarListShape_rest)
     """rest (http://www.w3.org/1999/02/22-rdf-syntax-ns#rest)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_unit', 'http://qudt.org/schema/qudt/MaybeUnitPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('quantity_', 'http://qudt.org/schema/qudt/MaybeQuantityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('value', 'http://qudt.org/schema/qudt/DataItem-value', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -25433,13 +21143,6 @@ class ScaleType(EnumeratedValue):
 
     permissible_transformation: _Rel[TransformType] = _Rel(_P_ScaleType_permissible_transformation)
     """permissible transformation (http://qudt.org/schema/qudt/permissibleTransformation)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('data_structure', 'http://qudt.org/schema/qudt/ScaleType-dataStructure', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -25500,9 +21203,6 @@ class Screen(UnitProcess):
         parent_iris=('http://data.ashrae.org/standard223#Equipment', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Screening'), ('has_treatment_objective', 'TreatmentObjective_SuspendedSolidsRemoval')),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -25572,31 +21272,6 @@ class Sequence(Collection):
         parent_iris=('http://qudt.org/schema/qudt/Collection',),
         ancestor_iris=('http://qudt.org/schema/qudt/Collection', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class SequencingBatchReactor(Reactor, SeparationTank):
     """A type of activated sludge process for wastewater treatment
@@ -25616,9 +21291,6 @@ class SequencingBatchReactor(Reactor, SeparationTank):
             _CPSlot(cp_class='OutletConnectionPoint', direction='out', medium='https://watermetadata.org/ontology/watr#Fluid-Sludge', medium_options=(), min_count=1, max_count=None),
         ),
         class_defaults=(('has_process', 'Process_ActivatedSludge'), ('has_process', 'Process_Settling'), ('has_treatment_objective', 'TreatmentObjective_OrganicsRemoval')),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class ServerComputer(Computer, _BASE.ServerComputer):
@@ -25653,31 +21325,6 @@ class Set(Collection):
         parent_iris=('http://qudt.org/schema/qudt/Collection',),
         ancestor_iris=('http://qudt.org/schema/qudt/Collection', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class ShortIntegerType(IntegerDatatype):
     """Short Integer Type
@@ -25693,43 +21340,6 @@ class ShortIntegerType(IntegerDatatype):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/IntegerDatatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class Shower(Equipment, _BASE.Shower):
@@ -25764,43 +21374,6 @@ class SignedType(NumericType):
         parent_iris=('http://qudt.org/schema/qudt/NumericType',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/SignedType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class SignedIntegerType(IntegerDatatype, SignedType):
     """Signed Integer Type
@@ -25816,43 +21389,6 @@ class SignedIntegerType(IntegerDatatype, SignedType):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/SignedType'),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/SignedType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/SignedType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_SignedBigIntegerType_literal = _PropertySpec(
@@ -25884,43 +21420,6 @@ class SignedBigIntegerType(BigIntegerType, SignedIntegerType):
 
     literal: _Lit[str] = _Lit(_P_SignedBigIntegerType_literal)
     """literal (http://www.linkedmodel.org/schema/dtype#literal)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive, http://qudt.org/schema/qudt/SignedBigIntegerType-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive, http://qudt.org/schema/qudt/SignedBigIntegerType-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/SignedType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -26036,6 +21535,7 @@ _P_SignedLongIntegerType_abbreviation = _PropertySpec(
     sources=('http://qudt.org/schema/qudt/Concept-abbreviation', 'http://qudt.org/schema/qudt/SignedLongIntegerType-abbreviation'),
     datatype=str,
     max_count=1,
+    required_values=('SI32',),
 )
 
 class SignedLongIntegerType(LongIntegerType, SignedIntegerType):
@@ -26057,43 +21557,6 @@ class SignedLongIntegerType(LongIntegerType, SignedIntegerType):
 
     abbreviation: _Lit[str] = _Lit(_P_SignedLongIntegerType_abbreviation)
     """abbreviation (http://qudt.org/schema/qudt/abbreviation)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation, http://qudt.org/schema/qudt/SignedLongIntegerType-abbreviation', required=('SI32',), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive, http://qudt.org/schema/qudt/SignedLongIntegerType-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive, http://qudt.org/schema/qudt/SignedLongIntegerType-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/SignedType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -26214,43 +21677,6 @@ class SignedMediumIntegerType(SignedIntegerType):
         parent_iris=('http://qudt.org/schema/qudt/SignedIntegerType',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/SignedIntegerType', 'http://qudt.org/schema/qudt/SignedType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/SignedType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class SignedShortIntegerType(ShortIntegerType, SignedIntegerType):
     """Signed Short Integer Type
@@ -26267,43 +21693,6 @@ class SignedShortIntegerType(ShortIntegerType, SignedIntegerType):
         parent_iris=('http://qudt.org/schema/qudt/ShortIntegerType', 'http://qudt.org/schema/qudt/SignedIntegerType'),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/ShortIntegerType', 'http://qudt.org/schema/qudt/SignedIntegerType', 'http://qudt.org/schema/qudt/SignedType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation, http://qudt.org/schema/qudt/SignedShortIntegerType-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/SignedType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_VariableLengthIntegerType_max_bits = _PropertySpec(
     name='max_bits',
@@ -26312,6 +21701,7 @@ _P_VariableLengthIntegerType_max_bits = _PropertySpec(
     label='maximum bits',
     sources=('http://qudt.org/schema/qudt/VariableLengthIntegerType-maxBits',),
     datatype=int,
+    required_values=(64,),
 )
 
 _P_VariableLengthIntegerType_min_bits = _PropertySpec(
@@ -26321,6 +21711,7 @@ _P_VariableLengthIntegerType_min_bits = _PropertySpec(
     label='minimum bits',
     sources=('http://qudt.org/schema/qudt/VariableLengthIntegerType-minBits',),
     datatype=int,
+    required_values=(1,),
 )
 
 class VariableLengthIntegerType(IntegerDatatype):
@@ -26345,45 +21736,6 @@ class VariableLengthIntegerType(IntegerDatatype):
 
     min_bits: _Lit[int] = _Lit(_P_VariableLengthIntegerType_min_bits)
     """minimum bits (http://qudt.org/schema/qudt/minBits)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_bits', 'http://qudt.org/schema/qudt/VariableLengthIntegerType-maxBits', required=(64,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_bits', 'http://qudt.org/schema/qudt/VariableLengthIntegerType-minBits', required=(1,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -26508,45 +21860,6 @@ class SignedVariableLengthIntegerType(SignedIntegerType, VariableLengthIntegerTy
         parent_iris=('http://qudt.org/schema/qudt/SignedIntegerType', 'http://qudt.org/schema/qudt/VariableLengthIntegerType'),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/SignedIntegerType', 'http://qudt.org/schema/qudt/SignedType', 'http://qudt.org/schema/qudt/VariableLengthIntegerType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_bits', 'http://qudt.org/schema/qudt/VariableLengthIntegerType-maxBits', required=(64,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_bits', 'http://qudt.org/schema/qudt/VariableLengthIntegerType-minBits', required=(1,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/SignedType-signedness', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class SignednessType(EnumeratedValue):
     """Signedness type
@@ -26562,12 +21875,6 @@ class SignednessType(EnumeratedValue):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class SimpleCodeList(CodeList):
@@ -26668,30 +21975,6 @@ class SolidAngleUnit(AngleUnit):
         parent_iris=('http://qudt.org/schema/qudt/AngleUnit',),
         ancestor_iris=('http://qudt.org/schema/qudt/AngleUnit', 'http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/DimensionlessUnit', 'http://qudt.org/schema/qudt/Unit', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier', 'http://qudt.org/schema/qudt/Unit-conversionMultiplier', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_multiplier_sn', 'http://qudt.org/schema/qudt/Unit-conversionMultiplierSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset', 'http://qudt.org/schema/qudt/Unit-conversionOffset', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('conversion_offset_sn', 'http://qudt.org/schema/qudt/Unit-conversionOffsetSN', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('factor_unit_scalar', 'http://qudt.org/schema/qudt/Unit-factorUnitScalar', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_dimension_vector', 'http://qudt.org/schema/qudt/Unit-hasDimensionVector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/Unit-hasQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('math_m_ldefinition', 'http://qudt.org/schema/qudt/Unit-mathMLdefinition', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('prefix', 'http://qudt.org/schema/qudt/Unit-prefix', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_denominator', 'http://qudt.org/schema/qudt/Unit-qkdvDenominator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('qkdv_numerator', 'http://qudt.org/schema/qudt/Unit-qkdvNumerator', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('scaling_of', 'http://qudt.org/schema/qudt/Unit-scalingOf', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('si_exact_match', 'http://qudt.org/schema/qudt/Unit-siExactMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/Unit-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('ucum_code', 'http://qudt.org/schema/qudt/Unit-ucumCode', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class SolventExtractionSystem(UnitProcess):
     """A system that uses a solvent to selectively extract water from highly saline brines.
@@ -26708,9 +21991,6 @@ class SolventExtractionSystem(UnitProcess):
         parent_iris=('http://data.ashrae.org/standard223#Equipment', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_SolventExtraction'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -26780,11 +22060,6 @@ class SpeedSensor(Sensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class SplineCalibrator(Map):
     """Spline calibrator
@@ -26801,31 +22076,6 @@ class SplineCalibrator(Map):
         parent_iris=('http://qudt.org/schema/qudt/Map',),
         ancestor_iris=('http://qudt.org/schema/qudt/Collection', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/Map', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class SplinePoint(Tuple):
     """Spline point
@@ -26841,33 +22091,6 @@ class SplinePoint(Tuple):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Tuple',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Tuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class StandardizedFlowCell(Equipment):
@@ -26901,11 +22124,6 @@ class StateOfChargeSensor(Sensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class StateSpaceMatrix(Matrix):
     """State Space Matrix Type
@@ -26921,34 +22139,6 @@ class StateSpaceMatrix(Matrix):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Matrix',),
         ancestor_iris=('http://qudt.org/schema/qudt/Array', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/Matrix', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_Vector_has_quantity_kinds_list = _PropertySpec(
@@ -26992,35 +22182,6 @@ class Vector(Array):
 
     quantity_: _RelOne[Quantity] = _RelOne(_P_Vector_quantity_)
     """quantity (http://qudt.org/schema/qudt/quantity)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('quantity_', 'http://qudt.org/schema/qudt/MaybeQuantityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -27131,35 +22292,6 @@ class StateSpaceVector(Vector):
         parent_iris=('http://qudt.org/schema/qudt/Vector',),
         ancestor_iris=('http://qudt.org/schema/qudt/Array', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Vector', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('quantity_', 'http://qudt.org/schema/qudt/MaybeQuantityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class Statement(_EntityBase):
     """Statement
@@ -27192,9 +22324,6 @@ class StaticMixer(Reactor):
         parent_iris=('https://watermetadata.org/ontology/watr#Reactor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Mixing'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -27274,6 +22403,7 @@ _P_StringUTF16_member_datatype = _PropertySpec(
     ranges=('CharacterType',),
     range_groups=(('http://qudt.org/schema/qudt/CharacterType',),),
     sources=('http://qudt.org/schema/qudt/StringType-memberDatatype', 'http://qudt.org/schema/qudt/StringUTF16-memberDatatype'),
+    required_values=(_TermValue('http://qudt.org/vocab/datatype/UTF16-CHAR', types=('http://qudt.org/schema/qudt/CharacterType',)),),
 )
 
 class StringUTF16(TextStringType):
@@ -27295,44 +22425,6 @@ class StringUTF16(TextStringType):
 
     member_datatype: _Rel[CharacterType | _TermValue] = _Rel(_P_StringUTF16_member_datatype)
     """member datatype (http://qudt.org/schema/qudt/memberDatatype)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_byte_string', 'http://qudt.org/schema/qudt/StringType-isByteString', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_length', 'http://qudt.org/schema/qudt/StringType-maxLength', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('member_datatype', 'http://qudt.org/schema/qudt/StringType-memberDatatype, http://qudt.org/schema/qudt/StringUTF16-memberDatatype', required=(_TermValue('http://qudt.org/vocab/datatype/UTF16-CHAR', types=('http://qudt.org/schema/qudt/CharacterType',)),), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -27450,6 +22542,7 @@ _P_StringUTF8_member_datatype = _PropertySpec(
     ranges=('CharacterType',),
     range_groups=(('http://qudt.org/schema/qudt/CharacterType',),),
     sources=('http://qudt.org/schema/qudt/StringType-memberDatatype', 'http://qudt.org/schema/qudt/StringUTF8-memberDatatype'),
+    required_values=(_TermValue('http://qudt.org/vocab/datatype/UTF8-CHAR', types=('http://qudt.org/schema/qudt/CharacterType',)),),
 )
 
 class StringUTF8(TextStringType):
@@ -27471,44 +22564,6 @@ class StringUTF8(TextStringType):
 
     member_datatype: _Rel[CharacterType | _TermValue] = _Rel(_P_StringUTF8_member_datatype)
     """member datatype (http://qudt.org/schema/qudt/memberDatatype)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_byte_string', 'http://qudt.org/schema/qudt/StringType-isByteString', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_length', 'http://qudt.org/schema/qudt/StringType-maxLength', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('member_datatype', 'http://qudt.org/schema/qudt/StringType-memberDatatype, http://qudt.org/schema/qudt/StringUTF8-memberDatatype', required=(_TermValue('http://qudt.org/vocab/datatype/UTF8-CHAR', types=('http://qudt.org/schema/qudt/CharacterType',)),), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -27633,14 +22688,6 @@ class Symbol(Concept_2):
         parent_iris=('http://qudt.org/schema/qudt/Concept',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 SymmetricRelation = _BASE.SymmetricRelation
 
@@ -27705,9 +22752,6 @@ class System(_BASE.System):
 
     has_treatment_objective: _Rel[type[TreatmentObjective]] = _Rel(_P_System_has_treatment_objective)
     """Associates a piece of equipment or a system with the treatment objective it is intended to achieve. What it does to achieve that is watr:hasProcess. (https://watermetadata.org/ontology/watr#hasTreatmentObjective)"""
-    _shape_constraints = (
-        _ShapeValues('has_member', 'b2c9296fcc86520151daa281a', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -27829,17 +22873,6 @@ class SystemOfQuantityKinds(Concept_2, Verifiable):
 
     system_derived_quantity_kind: _Rel[QuantityKind] = _Rel(_P_SystemOfQuantityKinds_system_derived_quantity_kind)
     """system derived quantity kind (http://qudt.org/schema/qudt/systemDerivedQuantityKind)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('base_dimension_enumeration', 'http://qudt.org/schema/qudt/SystemOfQuantityKinds-baseDimensionEnumeration', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_unit_system', 'http://qudt.org/schema/qudt/SystemOfQuantityKinds-hasUnitSystem', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -28043,15 +23076,6 @@ class SystemOfUnits(Concept_2, Verifiable):
 
     prefix: _Rel[Prefix] = _Rel(_P_SystemOfUnits_prefix)
     """prefix (http://qudt.org/schema/qudt/prefix)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -28156,36 +23180,6 @@ class TaggedEnumeration(Enumeration):
 
     code: _RelOne[_EntityBase] = _RelOne(_P_TaggedEnumeration_code)
     """A unique value that is assigned to an enumeration member. (http://www.linkedmodel.org/schema/dtype#code)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation, http://qudt.org/schema/qudt/Enumeration-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Enumeration-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('code', 'http://qudt.org/schema/qudt/Concept-code, http://qudt.org/schema/qudt/TaggedEnumeration-code', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('default', 'http://qudt.org/schema/qudt/Enumeration-default', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element', 'http://qudt.org/schema/qudt/Enumeration-element', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/Enumeration-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -28312,11 +23306,6 @@ class TemperatureSensor_2(Sensor, _BASE.TemperatureSensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'b53c6512873aa6502e79da13c, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class TemperatureSensor(TemperatureSensor_2):
     """A sensor used to measure temperature
@@ -28332,11 +23321,6 @@ class TemperatureSensor(TemperatureSensor_2):
         definition='A sensor used to measure temperature',
         parent_iris=('http://data.ashrae.org/standard223#TemperatureSensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://data.ashrae.org/standard223#TemperatureSensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'b53c6512873aa6502e79da13c, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 class ThermalEnergyStorageUnit(Equipment, _BASE.ThermalEnergyStorageUnit):
@@ -28354,9 +23338,6 @@ class ThermalEnergyStorageUnit(Equipment, _BASE.ThermalEnergyStorageUnit):
         definition='A piece of `Equipment` that stores thermal energy.',
         parent_iris=('http://data.ashrae.org/standard223#Equipment',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_connection_point', 'bbb2761f6fb9b3e8ae6caad14, be2099568566b78227dcced58', required=(), defaults=(), choices=None, minimum=2, maximum=None),
     )
 
 class Thermostat(Equipment, _BASE.Thermostat):
@@ -28391,14 +23372,6 @@ class ThreeBodyRotatingCoordinateSystem(AerospaceCoordinateSystem):
         parent_iris=('http://qudt.org/schema/qudt/AerospaceCoordinateSystem',),
         ancestor_iris=('http://qudt.org/schema/qudt/AerospaceCoordinateSystem', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/CoordinateSystem', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2004/02/skos/core#Concept'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class ThreeWayValve(Valve_2):
     """A valve that features three ports (connections)
@@ -28432,9 +23405,6 @@ class ThreeWayValve_2(Valve_2, _BASE.ThreeWayValve):
         parent_iris=('http://data.ashrae.org/standard223#Valve',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Valve', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_connection_point', 'b9cc2897cb59d5170cbce70a8, be2099568566b78227dcced58', required=(), defaults=(), choices=None, minimum=3, maximum=None),
-    )
 
 _P_Time_type_ = _PropertySpec(
     name='type_',
@@ -28465,41 +23435,6 @@ class Time(ScalarDatatype):
 
     type_: _Rel[TimeStringType] = _Rel(_P_Time_type_)
     """type (http://qudt.org/schema/qudt/type)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -28633,44 +23568,6 @@ class TimeDataType(Enumeration, ScalarDatatype):
 
     encoding: _RelOne[Encoding] = _RelOne(_P_TimeDataType_encoding)
     """encoding (http://qudt.org/schema/qudt/encoding)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation, http://qudt.org/schema/qudt/Enumeration-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/Enumeration-bits, http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('default', 'http://qudt.org/schema/qudt/Enumeration-default', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element', 'http://qudt.org/schema/qudt/Enumeration-element', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/Enumeration-encoding, http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -28811,14 +23708,6 @@ class TimeInterval(Concept_2):
 
     type_: _Rel[TimeStringType] = _Rel(_P_TimeInterval_type_)
     """type (http://qudt.org/schema/qudt/type)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -28881,43 +23770,6 @@ class TimeStringType(DateTimeStringType, TextStringType):
         parent_iris=('http://qudt.org/schema/qudt/DateTimeStringType', 'http://qudt.org/schema/qudt/TextStringType'),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/DateTimeStringType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/StringType', 'http://qudt.org/schema/qudt/TextStringType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/DateTimeStringType-encoding, http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_byte_string', 'http://qudt.org/schema/qudt/StringType-isByteString', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_length', 'http://qudt.org/schema/qudt/StringType-maxLength', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class TotalOrganicCompoundConcentrationSensor(ConcentrationSensor):
     """A sensor used to measure the total organic compound concentration
@@ -28934,11 +23786,6 @@ class TotalOrganicCompoundConcentrationSensor(ConcentrationSensor):
         parent_iris=('https://watermetadata.org/ontology/watr#ConcentrationSensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#ConcentrationSensor', 'http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#ConcentrationSensor'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bba2526521d93118bfa382b7e, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class TransformType(EnumeratedValue):
     """Transform type
@@ -28954,12 +23801,6 @@ class TransformType(EnumeratedValue):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class TreatmentObjective(_EntityBase):
@@ -29474,9 +24315,6 @@ class TricklingFilter(Filter):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_TricklingFiltration'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class Triplet(ThreeTuple):
     """Triplet
@@ -29492,34 +24330,6 @@ class Triplet(ThreeTuple):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/ThreeTuple',),
         ancestor_iris=('http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/N-Tuple', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/ThreeTuple', 'http://qudt.org/schema/qudt/Tuple', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/ThreeTuple-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_type_count', 'http://qudt.org/schema/qudt/ThreeTuple-elementTypeCount, http://qudt.org/schema/qudt/Tuple-elementTypeCount', required=(3,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 _P_TupleType_element_datatype = _PropertySpec(
@@ -29577,33 +24387,6 @@ class TupleType(CompositeDatatype):
 
     length: _Lit[int] = _Lit(_P_TupleType_length)
     """length (http://qudt.org/schema/qudt/length)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -29708,11 +24491,6 @@ class TurbidityMeter(Sensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class Turbine(Equipment, _BASE.Turbine):
     """A piece of `Equipment` that converts mechanical energy into electric energy.
@@ -29755,6 +24533,7 @@ _P_TwoTupleType_element_type_count = _PropertySpec(
     label='element type count',
     sources=('http://qudt.org/schema/qudt/Tuple-elementTypeCount', 'http://qudt.org/schema/qudt/Two-Tuple-elementTypeCount'),
     datatype=int,
+    required_values=(2,),
 )
 
 class TwoTupleType(N_TupleType):
@@ -29776,34 +24555,6 @@ class TwoTupleType(N_TupleType):
 
     element_type_count: _Lit[int] = _Lit(_P_TwoTupleType_element_type_count)
     """element type count (http://qudt.org/schema/qudt/elementTypeCount)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/N-Tuple-elementType, http://qudt.org/schema/qudt/StructuredDatatype-elementType, http://qudt.org/schema/qudt/Tuple-elementType, http://qudt.org/schema/qudt/Two-Tuple-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_type_count', 'http://qudt.org/schema/qudt/Tuple-elementTypeCount, http://qudt.org/schema/qudt/Two-Tuple-elementTypeCount', required=(2,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/Tuple-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -29925,30 +24676,6 @@ class TypeList(Datatype):
         parent_iris=('http://qudt.org/schema/qudt/Datatype',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class TypeMatrix(Matrix):
     """Type matrix
@@ -29965,34 +24692,6 @@ class TypeMatrix(Matrix):
         parent_iris=('http://qudt.org/schema/qudt/Matrix',),
         ancestor_iris=('http://qudt.org/schema/qudt/Array', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/Matrix', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class TypeVector(Vector):
     """Type vector
@@ -30008,35 +24707,6 @@ class TypeVector(Vector):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/Vector',),
         ancestor_iris=('http://qudt.org/schema/qudt/Array', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/Vector', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape, http://qudt.org/schema/qudt/TypeVector-datatype', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('quantity_', 'http://qudt.org/schema/qudt/MaybeQuantityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class UCUMcs(_EntityBase):
@@ -30089,9 +24759,6 @@ class UVH2O2Reactor(Reactor):
         parent_iris=('https://watermetadata.org/ontology/watr#Reactor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_AdvancedOxidation'), ('has_treatment_objective', 'TreatmentObjective_OrganicsRemoval')),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -30162,9 +24829,6 @@ class UltrafiltrationUnit(Filter):
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Filter', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#Filter', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_Ultrafiltration'),),
     )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
 class UltravioletLightUnit(DisinfectionUnit):
     """A unit using ultraviolet light for disinfection
@@ -30181,9 +24845,6 @@ class UltravioletLightUnit(DisinfectionUnit):
         parent_iris=('https://watermetadata.org/ontology/watr#DisinfectionUnit',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#DisinfectionUnit', 'https://watermetadata.org/ontology/watr#Reactor', 'https://watermetadata.org/ontology/watr#Tank', 'https://watermetadata.org/ontology/watr#UnitProcess'),
         class_defaults=(('has_process', 'Process_UVIrradiation'),),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
     def __init__(
@@ -30246,6 +24907,7 @@ _P_UnsignedBigIntegerType_abbreviation = _PropertySpec(
     sources=('http://qudt.org/schema/qudt/Concept-abbreviation', 'http://qudt.org/schema/qudt/UnsignedBigIntegerType-abbreviation'),
     datatype=str,
     max_count=1,
+    required_values=('UI64',),
 )
 
 _P_UnsignedBigIntegerType_max_inclusive = _PropertySpec(
@@ -30255,6 +24917,7 @@ _P_UnsignedBigIntegerType_max_inclusive = _PropertySpec(
     label='max inclusive',
     sources=('http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', 'http://qudt.org/schema/qudt/UnsignedBigIntegerType-maxInclusive'),
     max_count=1,
+    required_values=('2^{64}-1',),
 )
 
 _P_UnsignedBigIntegerType_min_inclusive = _PropertySpec(
@@ -30264,6 +24927,7 @@ _P_UnsignedBigIntegerType_min_inclusive = _PropertySpec(
     label='min inclusive',
     sources=('http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', 'http://qudt.org/schema/qudt/UnsignedBigIntegerType-minInclusive'),
     max_count=1,
+    required_values=('0',),
 )
 
 class UnsignedBigIntegerType(BigIntegerType, UnsignedIntegerType):
@@ -30291,43 +24955,6 @@ class UnsignedBigIntegerType(BigIntegerType, UnsignedIntegerType):
 
     min_inclusive: _RelOne[_EntityBase] = _RelOne(_P_UnsignedBigIntegerType_min_inclusive)
     """min inclusive (http://qudt.org/schema/qudt/minInclusive)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation, http://qudt.org/schema/qudt/UnsignedBigIntegerType-abbreviation', required=('UI64',), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive, http://qudt.org/schema/qudt/UnsignedBigIntegerType-maxInclusive', required=('2^{64}-1',), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive, http://qudt.org/schema/qudt/UnsignedBigIntegerType-minInclusive', required=('0',), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/UnsignedType-signedness', required=(_TermValue('http://qudt.org/vocab/datatype/Unsigned', types=('http://qudt.org/schema/qudt/SignednessType',)),), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -30450,6 +25077,7 @@ _P_UnsignedLongIntegerType_max_inclusive = _PropertySpec(
     label='max inclusive',
     sources=('http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', 'http://qudt.org/schema/qudt/UnsignedLongIntegerType-maxInclusive'),
     max_count=1,
+    required_values=('2^{32}-1',),
 )
 
 _P_UnsignedLongIntegerType_min_inclusive = _PropertySpec(
@@ -30459,6 +25087,7 @@ _P_UnsignedLongIntegerType_min_inclusive = _PropertySpec(
     label='min inclusive',
     sources=('http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', 'http://qudt.org/schema/qudt/UnsignedLongIntegerType-minInclusive'),
     max_count=1,
+    required_values=('0',),
 )
 
 class UnsignedLongIntegerType(LongIntegerType, UnsignedIntegerType):
@@ -30486,43 +25115,6 @@ class UnsignedLongIntegerType(LongIntegerType, UnsignedIntegerType):
 
     min_inclusive: _RelOne[_EntityBase] = _RelOne(_P_UnsignedLongIntegerType_min_inclusive)
     """min inclusive (http://qudt.org/schema/qudt/minInclusive)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive, http://qudt.org/schema/qudt/UnsignedLongIntegerType-maxInclusive', required=('2^{32}-1',), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive, http://qudt.org/schema/qudt/UnsignedLongIntegerType-minInclusive', required=('0',), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/UnsignedType-signedness', required=(_TermValue('http://qudt.org/vocab/datatype/Unsigned', types=('http://qudt.org/schema/qudt/SignednessType',)),), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -30645,43 +25237,6 @@ class UnsignedMediumIntegerType(UnsignedIntegerType):
         parent_iris=('http://qudt.org/schema/qudt/UnsignedIntegerType',),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/UnsignedIntegerType', 'http://qudt.org/schema/qudt/UnsignedType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/UnsignedType-signedness', required=(_TermValue('http://qudt.org/vocab/datatype/Unsigned', types=('http://qudt.org/schema/qudt/SignednessType',)),), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_UnsignedShortIntegerType_abbreviation = _PropertySpec(
     name='abbreviation',
@@ -30691,6 +25246,7 @@ _P_UnsignedShortIntegerType_abbreviation = _PropertySpec(
     sources=('http://qudt.org/schema/qudt/Concept-abbreviation', 'http://qudt.org/schema/qudt/UnsignedShortIntegerType-abbreviation'),
     datatype=str,
     max_count=1,
+    required_values=('UI16',),
 )
 
 _P_UnsignedShortIntegerType_max_inclusive = _PropertySpec(
@@ -30700,6 +25256,7 @@ _P_UnsignedShortIntegerType_max_inclusive = _PropertySpec(
     label='max inclusive',
     sources=('http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', 'http://qudt.org/schema/qudt/UnsignedShortIntegerType-maxInclusive'),
     max_count=1,
+    required_values=('2^{16}-1',),
 )
 
 _P_UnsignedShortIntegerType_min_inclusive = _PropertySpec(
@@ -30709,6 +25266,7 @@ _P_UnsignedShortIntegerType_min_inclusive = _PropertySpec(
     label='min inclusive',
     sources=('http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', 'http://qudt.org/schema/qudt/UnsignedShortIntegerType-minInclusive'),
     max_count=1,
+    required_values=('0',),
 )
 
 class UnsignedShortIntegerType(ShortIntegerType, UnsignedIntegerType):
@@ -30736,43 +25294,6 @@ class UnsignedShortIntegerType(ShortIntegerType, UnsignedIntegerType):
 
     min_inclusive: _RelOne[_EntityBase] = _RelOne(_P_UnsignedShortIntegerType_min_inclusive)
     """min inclusive (http://qudt.org/schema/qudt/minInclusive)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation, http://qudt.org/schema/qudt/UnsignedShortIntegerType-abbreviation', required=('UI16',), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive, http://qudt.org/schema/qudt/UnsignedShortIntegerType-maxInclusive', required=('2^{16}-1',), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive, http://qudt.org/schema/qudt/UnsignedShortIntegerType-minInclusive', required=('0',), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/UnsignedType-signedness', required=(_TermValue('http://qudt.org/vocab/datatype/Unsigned', types=('http://qudt.org/schema/qudt/SignednessType',)),), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
     def __init__(
         self,
@@ -30893,45 +25414,6 @@ class UnsignedVariableLengthIntegerType(UnsignedIntegerType, VariableLengthInteg
         parent_iris=('http://qudt.org/schema/qudt/UnsignedIntegerType', 'http://qudt.org/schema/qudt/VariableLengthIntegerType'),
         ancestor_iris=('http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/IntegerDatatype', 'http://qudt.org/schema/qudt/NumericType', 'http://qudt.org/schema/qudt/OrdinalType', 'http://qudt.org/schema/qudt/ScalarDatatype', 'http://qudt.org/schema/qudt/UnsignedIntegerType', 'http://qudt.org/schema/qudt/UnsignedType', 'http://qudt.org/schema/qudt/VariableLengthIntegerType', 'http://www.w3.org/2000/01/rdf-schema#Datatype', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('accuracy', 'http://qudt.org/schema/qudt/NumericType-accuracy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bit_order', 'http://qudt.org/schema/qudt/ScalarDatatype-bitOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bits', 'http://qudt.org/schema/qudt/ScalarDatatype-bits', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('byte_order', 'http://qudt.org/schema/qudt/ScalarDatatype-byteOrder', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bytes', 'http://qudt.org/schema/qudt/ScalarDatatype-bytes', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('encoding', 'http://qudt.org/schema/qudt/ScalarDatatype-encoding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('length', 'http://qudt.org/schema/qudt/ScalarDatatype-length', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_bits', 'http://qudt.org/schema/qudt/VariableLengthIntegerType-maxBits', required=(64,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('max_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('max_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-maxInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_bits', 'http://qudt.org/schema/qudt/VariableLengthIntegerType-minBits', required=(1,), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('min_exclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minExclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('min_inclusive', 'http://qudt.org/schema/qudt/ScalarDatatype-minInclusive', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('rdfs_datatype', 'http://qudt.org/schema/qudt/ScalarDatatype-rdfsDatatype', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('signedness', 'http://qudt.org/schema/qudt/NumericType-signedness, http://qudt.org/schema/qudt/UnsignedType-signedness', required=(_TermValue('http://qudt.org/vocab/datatype/Unsigned', types=('http://qudt.org/schema/qudt/SignednessType',)),), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 _P_UserQuantityKind_has_quantity_kind = _PropertySpec(
     name='has_quantity_kind',
@@ -30966,16 +25448,6 @@ class UserQuantityKind(AbstractQuantityKind):
 
     has_quantity_kind: _RelOne[QuantityKind | _TermValue] = _RelOne(_P_UserQuantityKind_has_quantity_kind)
     """A reference to the `QuantityKind` of a `QuantifiableProperty` of interest, such as `Temperature`. (http://qudt.org/schema/qudt/hasQuantityKind)"""
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_quantity_kind', 'http://qudt.org/schema/qudt/UserQuantityKind-hasQuantityKind', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/AbstractQuantityKind-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -31115,36 +25587,6 @@ class VariableIntervalTimeSeriesArray(TimeSeriesArray):
         parent_iris=('http://qudt.org/schema/qudt/TimeSeriesArray',),
         ancestor_iris=('http://qudt.org/schema/qudt/Array', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/TimeSeriesArray', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('datatype', 'http://qudt.org/schema/qudt/DatatypePropertyShape', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('dimensionality', 'http://qudt.org/schema/qudt/DimensionalityPropertyShape', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('increment_datatype', 'http://qudt.org/schema/qudt/TimeSeriesArray-incrementDatatype', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('is_heterogeneous', 'http://qudt.org/schema/qudt/Array-isHeterogeneous', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('vector', 'http://qudt.org/schema/qudt/TimeSeriesArray-vector', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class VariableIntervalTimeSeriesArrayType(TimeSeriesArrayType):
     """Variable Interval Time Series Array Type
@@ -31161,32 +25603,6 @@ class VariableIntervalTimeSeriesArrayType(TimeSeriesArrayType):
         parent_iris=('http://qudt.org/schema/qudt/TimeSeriesArrayType',),
         ancestor_iris=('http://qudt.org/schema/qudt/ArrayType', 'http://qudt.org/schema/qudt/CompositeDatatype', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/Datatype', 'http://qudt.org/schema/qudt/StructuredDatatype', 'http://qudt.org/schema/qudt/TimeSeriesArrayType', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ansi_sql_name', 'http://qudt.org/schema/qudt/Datatype-ansiSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('basis', 'http://qudt.org/schema/qudt/Datatype-basis', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('bounded', 'http://qudt.org/schema/qudt/Datatype-bounded', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('c_name', 'http://qudt.org/schema/qudt/Datatype-cName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('cardinality', 'http://qudt.org/schema/qudt/Datatype-cardinality', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('element_datatype', 'http://qudt.org/schema/qudt/StructuredDatatype-elementType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id, http://qudt.org/schema/qudt/Datatype-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('java_name', 'http://qudt.org/schema/qudt/Datatype-javaName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('js_name', 'http://qudt.org/schema/qudt/Datatype-jsName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('matlab_name', 'http://qudt.org/schema/qudt/Datatype-matlabName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('microsoft_sql_server_name', 'http://qudt.org/schema/qudt/Datatype-microsoftSQLServerName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('odbc_name', 'http://qudt.org/schema/qudt/Datatype-odbcName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ole_db_name', 'http://qudt.org/schema/qudt/Datatype-oleDBName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('oracle_sql_name', 'http://qudt.org/schema/qudt/Datatype-oracleSQLName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('ordered_type', 'http://qudt.org/schema/qudt/Datatype-orderedType', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('padding', 'http://qudt.org/schema/qudt/CompositeDatatype-padding', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('protocol_buffers_name', 'http://qudt.org/schema/qudt/Datatype-protocolBuffersName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('python_name', 'http://qudt.org/schema/qudt/Datatype-pythonName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('vb_name', 'http://qudt.org/schema/qudt/Datatype-vbName', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 class VehicleCoordinateSystem(AerospaceCoordinateSystem):
     """Vehicle coordinate system
@@ -31202,14 +25618,6 @@ class VehicleCoordinateSystem(AerospaceCoordinateSystem):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/AerospaceCoordinateSystem',),
         ancestor_iris=('http://qudt.org/schema/qudt/AerospaceCoordinateSystem', 'http://qudt.org/schema/qudt/Concept', 'http://qudt.org/schema/qudt/CoordinateSystem', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2004/02/skos/core#Concept'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/Concept-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated', 'http://qudt.org/schema/qudt/Concept-deprecated', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('deprecated_in_version', 'http://qudt.org/schema/qudt/Concept-deprecatedInVersion', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('id', 'http://qudt.org/schema/qudt/Concept-id', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_replaced_by', 'http://qudt.org/schema/qudt/Concept-isReplacedBy', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('type__2', 'http://qudt.org/schema/qudt/Concept-type', required=(), defaults=(), choices=None, minimum=1, maximum=None),
     )
 
 class Viewpoint(Dimension):
@@ -31244,11 +25652,6 @@ class VoltageSensor(Sensor, _BASE.VoltageSensor):
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
     )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'b8441d6ef400bc61d0bcbb7a4, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
 class VolumeSensor(Sensor):
     """A sensor used to measure the volume of a substance
@@ -31264,11 +25667,6 @@ class VolumeSensor(Sensor):
         definition='A sensor used to measure the volume of a substance',
         parent_iris=('http://data.ashrae.org/standard223#Sensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 class WaterOutlet(Equipment, _BASE.WaterOutlet):
@@ -31336,13 +25734,6 @@ class WetDryStateType(DiscreteState):
         definition=None,
         parent_iris=('http://qudt.org/schema/qudt/DiscreteState', 'http://qudt.org/schema/qudt/EnumeratedValue'),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/DiscreteState', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
-    )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('inverted', 'http://qudt.org/schema/qudt/DiscreteState-inverted', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
     )
 
 class Wetland(Equipment):
@@ -31427,12 +25818,6 @@ class YesNoType(EnumeratedValue):
         parent_iris=('http://qudt.org/schema/qudt/EnumeratedValue',),
         ancestor_iris=('http://qudt.org/schema/qudt/Aspect', 'http://qudt.org/schema/qudt/EnumeratedValue', 'http://qudt.org/schema/qudt/Verifiable', 'http://www.linkedmodel.org/schema/dtype#EnumeratedValue', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing'),
     )
-    _shape_constraints = (
-        _ShapeValues('abbreviation', 'http://qudt.org/schema/qudt/EnumeratedValue-abbreviation', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('description', 'http://qudt.org/schema/qudt/EnumeratedValue-description', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('symbol', 'http://qudt.org/schema/qudt/EnumeratedValue-symbol', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('wikidata_match', 'http://qudt.org/schema/qudt/Verifiable-wikidataMatch', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-    )
 
 Zone = _BASE.Zone
 
@@ -31470,11 +25855,6 @@ class pHSensor(ConcentrationSensor):
         definition='A sensor used to measure the pH of a solution',
         parent_iris=('https://watermetadata.org/ontology/watr#ConcentrationSensor',),
         ancestor_iris=('http://data.ashrae.org/standard223#ConcentrationSensor', 'http://data.ashrae.org/standard223#Concept', 'http://data.ashrae.org/standard223#Connectable', 'http://data.ashrae.org/standard223#Equipment', 'http://data.ashrae.org/standard223#Sensor', 'http://www.w3.org/2000/01/rdf-schema#Resource', 'https://watermetadata.org/ontology/watr#ConcentrationSensor'),
-    )
-    _shape_constraints = (
-        _ShapeValues('has_observation_location', 'b505c4deb2367e4945adda6fc', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_reference_location', 'b29179c01ba87f1629fdbb637', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('observes', 'bba2526521d93118bfa382b7e, bd08797a7c86eae8c1d79a47f, bec9ccd2b9f148289a0b8ef8e, bf09558d4ee6cbdf4ad01f156', required=(), defaults=(), choices=None, minimum=1, maximum=1),
     )
 
 

@@ -118,14 +118,6 @@ def emit_module(
     }
     if any(prop.deferred for cls in ir.classes for prop in cls.own_props):
         parts.append("from plumb.core import DeferredEndpoint as _DeferredEndpoint\n")
-    if any(
-        has_value_constraints(p) or p.min_count or p.max_count is not None
-        for c in ir.classes
-        for p in c.effective_props.values()
-    ):
-        parts.append(
-            "from plumb.core.shape_constraints import ShapeValues as _ShapeValues\n"
-        )
     if ir.enums:
         parts.append(
             "from . import enums as enums\n\n_REGISTRY.register_enums(enums)\n"
@@ -234,8 +226,11 @@ def emit_class(
 ) -> str:
     """Render one ClassIR's metadata, descriptors, points, and constructor."""
     lines: list[str] = []
+    render_value = reference or (
+        lambda value: constant_source(value, types=ir.term_types.get(str(value), ()))
+    )
     for prop in cls.own_props:
-        lines.append(_emit_spec(cls, prop))
+        lines.append(_emit_spec(cls, prop, reference=render_value))
 
     lines.append(f"class {cls.name}({', '.join(bases) or '_EntityBase'}):")
     lines.append(_docstring(_class_doc(cls, ir), indent="    "))
@@ -282,17 +277,6 @@ def emit_class(
         doc = prop.definition or prop.label or prop.name
         lines.append(_docstring(f"{doc} ({prop.predicate})", indent="    "))
 
-    values = emit_shape_values(
-        cls.effective_props.values(),
-        reference=reference
-        or (
-            lambda value: constant_source(
-                value, types=ir.term_types.get(str(value), ())
-            )
-        ),
-    )
-    if values:
-        lines.extend(values)
     if cls.maximum_ports is not None:
         lines.append(f"    _shape_max_ports = {cls.maximum_ports}")
     if cls.points:
@@ -346,11 +330,37 @@ def _emit_cp_constraint(constraint: CPConstraintIR, *, indent: str) -> list[str]
     return lines
 
 
-def _emit_spec(cls: ClassIR, prop: PropIR) -> str:
-    return f"{_spec_var(cls, prop)} = {emit_property_spec(prop)}\n"
+def constant_source(value: object, *, types: tuple[str, ...] = ()) -> str:
+    """Lower RDF constants without eager references to not-yet-defined classes."""
+    if isinstance(value, Literal):
+        if value.language:
+            raise ValueError(
+                f"language-tagged constructive literal is unsupported: {value.n3()}"
+            )
+        native = value.toPython()
+        if isinstance(native, Literal):
+            raise ValueError(f"unsupported constructive literal {value.n3()}")
+        if isinstance(native, Decimal):
+            native = float(native)
+        if isinstance(native, float) and not isfinite(native):
+            raise ValueError(f"non-finite constructive literal {value.n3()}")
+        if native is None or isinstance(native, (str, int, float, bool)):
+            return repr(native)
+        raise ValueError(f"unsupported constructive literal {value.n3()}")
+    if isinstance(value, URIRef):
+        return f"_TermValue({str(value)!r}, types={types!r})"
+    raise ValueError(f"unsupported constructive value {value!r}")
 
 
-def emit_property_spec(prop: PropIR) -> str:
+def _emit_spec(
+    cls: ClassIR, prop: PropIR, *, reference: Callable[[Node], str] = constant_source
+) -> str:
+    return f"{_spec_var(cls, prop)} = {emit_property_spec(prop, reference=reference)}\n"
+
+
+def emit_property_spec(
+    prop: PropIR, *, reference: Callable[[Node], str] = constant_source
+) -> str:
     """Render the shared runtime property contract for either projection."""
     args = [
         f"name={prop.name!r}",
@@ -383,62 +393,24 @@ def emit_property_spec(prop: PropIR) -> str:
         args.append("deferred=True")
     if prop.term_ranges:
         args.append(f"term_ranges={prop.term_ranges!r}")
+
+    def render_tuple(items: Iterable[Node]) -> str:
+        try:
+            rendered = [reference(value) for value in items]
+        except ValueError as error:
+            raise ValueError(
+                f"{prop.predicate}: {error}; sources: {prop.sources}"
+            ) from error
+        return "(" + ", ".join(rendered) + ("," if rendered else "") + ")"
+
+    if prop.required_values:
+        args.append(f"required_values={render_tuple(prop.required_values)}")
+    if prop.default_values:
+        args.append(f"default_values={render_tuple(prop.default_values)}")
+    if prop.choices is not None:
+        args.append(f"choices={render_tuple(prop.choices)}")
     joined = ",\n    ".join(args)
     return f"_PropertySpec(\n    {joined},\n)"
-
-
-def has_value_constraints(prop: PropIR) -> bool:
-    return bool(prop.required_values or prop.default_values or prop.choices is not None)
-
-
-def constant_source(value: object, *, types: tuple[str, ...] = ()) -> str:
-    """Lower RDF constants without eager references to not-yet-defined classes."""
-    if isinstance(value, Literal):
-        if value.language:
-            raise ValueError(
-                f"language-tagged constructive literal is unsupported: {value.n3()}"
-            )
-        native = value.toPython()
-        if isinstance(native, Literal):
-            raise ValueError(f"unsupported constructive literal {value.n3()}")
-        if isinstance(native, Decimal):
-            native = float(native)
-        if isinstance(native, float) and not isfinite(native):
-            raise ValueError(f"non-finite constructive literal {value.n3()}")
-        if native is None or isinstance(native, (str, int, float, bool)):
-            return repr(native)
-        raise ValueError(f"unsupported constructive literal {value.n3()}")
-    if isinstance(value, URIRef):
-        return f"_TermValue({str(value)!r}, types={types!r})"
-    raise ValueError(f"unsupported constructive value {value!r}")
-
-
-def emit_shape_values(
-    properties: Iterable[PropIR], *, reference: Callable[[Node], str] = constant_source
-) -> list[str]:
-    rows = []
-    for prop in sorted(properties, key=lambda item: item.name):
-        if not (
-            has_value_constraints(prop) or prop.min_count or prop.max_count is not None
-        ):
-            continue
-
-        def values(items):
-            try:
-                items = [reference(value) for value in items]
-            except ValueError as error:
-                raise ValueError(
-                    f"{prop.predicate}: {error}; sources: {prop.sources}"
-                ) from error
-            return "(" + ", ".join(items) + ("," if items else "") + ")"
-
-        choices = values(prop.choices) if prop.choices is not None else "None"
-        rows.append(
-            f"        _ShapeValues({prop.name!r}, {', '.join(prop.sources)!r}, "
-            f"required={values(prop.required_values)}, defaults={values(prop.default_values)}, "
-            f"choices={choices}, minimum={prop.min_count}, maximum={prop.max_count!r}),"
-        )
-    return ["    _shape_constraints = (", *rows, "    )"] if rows else []
 
 
 def _spec_var(cls: ClassIR, prop: PropIR) -> str:

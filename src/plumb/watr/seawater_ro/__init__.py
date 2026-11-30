@@ -11,7 +11,6 @@ from plumb.core import (Entity as _EntityBase, ClassInfo as _ClassInfo, CPSlot a
     PropertySchema as _PropertySchema, QuantityDefinition as _QuantityDefinition,
     QuantityAmount as _QuantityAmount, TermValue as _TermValue, EnumValue as _EnumValue, DeferredEndpoint as _DeferredEndpoint)
 from plumb.core.points import PointDeclaration as _PointDeclaration, PointRef as _PointRef, PointGroupRef as _PointGroupRef
-from plumb.core.shape_constraints import ShapeValues as _ShapeValues
 from plumb.qudt import units as _units, quantity_kinds as _kinds
 ONTOLOGY = _OntologyInfo('SeawaterRO', 'https://watermetadata.org/plumb/seawater-ro#', source='ontology/seawater-ro.ttl')
 _REGISTRY = _Registry(ONTOLOGY)
@@ -34,6 +33,7 @@ _P_AdvancedOxidationStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/seawater-ro#AdvancedOxidationStageShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-AdvancedOxidation', types=()),),
 )
 
 _P_AdvancedOxidationStage_has_property = _PropertySpec(
@@ -70,9 +70,6 @@ class AdvancedOxidationStage(_BASE.UVH2O2Reactor):
 
     has_property: _Rel[_DEP0.Property] = _Rel(_P_AdvancedOxidationStage_has_property)
     """A `Relation` that associates a `Concept` with a `Property`. (http://data.ashrae.org/standard223#hasProperty)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/seawater-ro#AdvancedOxidationStageShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-AdvancedOxidation', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -137,6 +134,7 @@ _P_BackwashSeparator_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/seawater-ro#BackwashSeparatorShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Separation', types=()),),
 )
 
 class BackwashSeparator(_BASE.UnitProcess):
@@ -163,9 +161,6 @@ class BackwashSeparator(_BASE.UnitProcess):
 
     has_process: _Rel[type[_BASE.Process]] = _Rel(_P_BackwashSeparator_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/seawater-ro#BackwashSeparatorShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Separation', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
     _shape_max_ports = 3
     byproduct = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('https://watermetadata.org/ontology/watr#Fluid-Sludge'), direction='out', label='byproduct')
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
@@ -239,6 +234,7 @@ _P_BackwashStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/seawater-ro#BackwashStageShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Backwashing', types=()),),
 )
 
 class BackwashStage(_BASE.UnitProcess):
@@ -260,9 +256,6 @@ class BackwashStage(_BASE.UnitProcess):
 
     has_process: _Rel[type[_BASE.Process]] = _Rel(_P_BackwashStage_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/seawater-ro#BackwashStageShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Backwashing', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -414,6 +407,7 @@ _P_CartridgeFiltrationStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/seawater-ro#CartridgeFiltrationStageShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Filtration', types=()),),
 )
 
 class CartridgeFiltrationStage(_BASE.CartridgeFiltrationUnit):
@@ -435,9 +429,6 @@ class CartridgeFiltrationStage(_BASE.CartridgeFiltrationUnit):
 
     has_process: _Rel[type[_BASE.Process]] = _Rel(_P_CartridgeFiltrationStage_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/seawater-ro#CartridgeFiltrationStageShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Filtration', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -502,6 +493,7 @@ _P_ChlorinationStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/seawater-ro#ChlorinationStageShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Chlorination', types=()),),
 )
 
 class ChlorinationStage(_BASE.ChlorinationUnit):
@@ -524,9 +516,6 @@ class ChlorinationStage(_BASE.ChlorinationUnit):
 
     has_process: _Rel[type[_BASE.Process]] = _Rel(_P_ChlorinationStage_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/seawater-ro#ChlorinationStageShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Chlorination', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -591,6 +580,7 @@ _P_CoagulationStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/seawater-ro#CoagulationStageShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Coagulation', types=()),),
 )
 
 class CoagulationStage(_BASE.CoagulationBasin):
@@ -613,9 +603,6 @@ class CoagulationStage(_BASE.CoagulationBasin):
 
     has_process: _Rel[type[_BASE.Process]] = _Rel(_P_CoagulationStage_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/seawater-ro#CoagulationStageShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Coagulation', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -680,6 +667,7 @@ _P_DosingStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/seawater-ro#DosingStageShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Dosing', types=()),),
 )
 
 class DosingStage(_BASE.Reactor):
@@ -705,9 +693,6 @@ class DosingStage(_BASE.Reactor):
 
     has_process: _Rel[type[_BASE.Process]] = _Rel(_P_DosingStage_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/seawater-ro#DosingStageShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Dosing', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -856,6 +841,7 @@ _P_FeedSplitter_medium = _PropertySpec(
     enum_ranges=('http://data.ashrae.org/standard223#Substance-Medium',),
     required=True,
     max_count=1,
+    required_values=(_TermValue('http://data.ashrae.org/standard223#Fluid-Water', types=()),),
 )
 
 class FeedSplitter(_DEP0.Junction):
@@ -891,10 +877,6 @@ class FeedSplitter(_DEP0.Junction):
 
     medium: _EnumOne[_EnumValue] = _EnumOne(_P_FeedSplitter_medium)
     """The relation `hasMedium` is used to indicate what medium is flowing through the connection (e.g., air, water, electricity). The possible values are defined in `Substance-Medium` (see {s223:Substance-Medium}). (http://data.ashrae.org/standard223#hasMedium)"""
-    _shape_constraints = (
-        _ShapeValues('has_connection_point', 'b8ad8d8b7d7a41f55c0bc4138, be2099568566b78227dcced58', required=(), defaults=(), choices=None, minimum=2, maximum=None),
-        _ShapeValues('medium', 'b27687f66cec843f6f6442183, b42897a1302c66ef48c1eb917, b668405d00cb3041e9cb292d8, b7b6e8b6b692e00280f1836e8, b7fcb9534d9769671e8d0b97b, b8f0b12dc85f638024437a859, b9d6fe703e1f82459a5b8d55b, bbbcaeeb178444c2f6593093a, bc423102e47022f8fab24adb1, be65b6ced07bb4a44f718e9a4, bfa6b8152ca8e9eed314182a5, bfb8077af53aae66ed43f4c36, https://watermetadata.org/plumb/seawater-ro#FeedSplitterShape/hasMedium/0', required=(_TermValue('http://data.ashrae.org/standard223#Fluid-Water', types=()),), defaults=(), choices=None, minimum=1, maximum=1),
-    )
     _shape_max_ports = 3
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
     pressure_exchanger = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='pressure_exchanger')
@@ -1039,6 +1021,7 @@ _P_IntakePump_has_role = _PropertySpec(
     range_groups=(('http://data.ashrae.org/standard223#EnumerationKind-Role',),),
     sources=('be7260e57dcb51463c8fc48d4', 'https://watermetadata.org/plumb/seawater-ro#IntakePumpShape/hasRole/0'),
     enum_ranges=('http://data.ashrae.org/standard223#EnumerationKind-Role',),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Role-Feed', types=()),),
 )
 
 class IntakePump(_BASE.Pump):
@@ -1064,9 +1047,6 @@ class IntakePump(_BASE.Pump):
 
     has_role: _EnumSet[_EnumValue] = _EnumSet(_P_IntakePump_has_role)
     """A `Relation` that associates a role with of a piece of `Equipment`, a `Connection`, `ConnectionPoint`, or `System` within a building (e.g., a heating coil might be associated with `Role-Heating`). Possible values are defined in `EnumerationKind-Role` (see {s223:EnumerationKind-Role}). (http://data.ashrae.org/standard223#hasRole)"""
-    _shape_constraints = (
-        _ShapeValues('has_role', 'be7260e57dcb51463c8fc48d4, https://watermetadata.org/plumb/seawater-ro#IntakePumpShape/hasRole/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Role-Feed', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-    )
 
     def __init__(
         self,
@@ -1158,6 +1138,7 @@ _P_MediaFilter_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/seawater-ro#MediaFilterShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-MediaFiltration', types=()),),
 )
 
 class MediaFilter(_BASE.UnitProcess):
@@ -1184,9 +1165,6 @@ class MediaFilter(_BASE.UnitProcess):
 
     has_process: _Rel[type[_BASE.Process]] = _Rel(_P_MediaFilter_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/seawater-ro#MediaFilterShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-MediaFiltration', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
     _shape_max_ports = 3
     backwash = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='backwash')
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
@@ -1260,6 +1238,7 @@ _P_MediaFiltrationStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/seawater-ro#MediaFiltrationStageShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-MediaFiltration', types=()),),
 )
 
 class MediaFiltrationStage(_BASE.UnitProcess):
@@ -1281,9 +1260,6 @@ class MediaFiltrationStage(_BASE.UnitProcess):
 
     has_process: _Rel[type[_BASE.Process]] = _Rel(_P_MediaFiltrationStage_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/seawater-ro#MediaFiltrationStageShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-MediaFiltration', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -1348,6 +1324,7 @@ _P_MixingStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/seawater-ro#MixingStageShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Mixing', types=()),),
 )
 
 class MixingStage(_BASE.StaticMixer):
@@ -1370,9 +1347,6 @@ class MixingStage(_BASE.StaticMixer):
 
     has_process: _Rel[type[_BASE.Process]] = _Rel(_P_MixingStage_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/seawater-ro#MixingStageShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Mixing', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
 
     def __init__(
         self,
@@ -1456,11 +1430,6 @@ class PermeateConnection(_DEP0.Pipe):
 
     has_property: _Rel[_DEP0.Property] = _Rel(_P_PermeateConnection_has_property)
     """A `Relation` that associates a `Concept` with a `Property`. (http://data.ashrae.org/standard223#hasProperty)"""
-    _shape_constraints = (
-        _ShapeValues('connects_at', 'bcc0554fe27774b293d04f8f7', required=(), defaults=(), choices=None, minimum=2, maximum=None),
-        _ShapeValues('has_thermodynamic_phase', 'beb8f86d7a6cb7b66f442c436', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('medium', 'b0131760cbc6e8f22d742dde8, b08013af0fa22636fac5ed53d, b123223c5e01ff28447b865ff, b191b216459fa4b5f132d1672, b27687f66cec843f6f6442183, b44e2ba9901fa7038c51721ff, b59c7af6a2db2bd70f0dac26a, b6af3bcb21b82b70deae5e465, b7fcb9534d9769671e8d0b97b, b8f0b12dc85f638024437a859, bb21b41d9f4b8b32f5821a889, bfa6b8152ca8e9eed314182a5', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-    )
 
     def __init__(
         self,
@@ -1509,6 +1478,7 @@ _P_ROFeedMixer_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/seawater-ro#ROFeedMixerShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Mixing', types=()),),
 )
 
 class ROFeedMixer(_BASE.StaticMixer):
@@ -1536,9 +1506,6 @@ class ROFeedMixer(_BASE.StaticMixer):
 
     has_process: _Rel[type[_BASE.Process]] = _Rel(_P_ROFeedMixer_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/seawater-ro#ROFeedMixerShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Mixing', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
     _shape_max_ports = 3
     booster = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='booster')
     high_pressure = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='high_pressure')
@@ -1612,6 +1579,7 @@ _P_ROStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/seawater-ro#ROStageShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-ReverseOsmosis', types=()),),
 )
 
 _P_ROStage_has_property = _PropertySpec(
@@ -1653,9 +1621,6 @@ class ROStage(_BASE.ReverseOsmosisMembrane):
 
     has_property: _Rel[_DEP0.Property] = _Rel(_P_ROStage_has_property)
     """A `Relation` that associates a `Concept` with a `Property`. (http://data.ashrae.org/standard223#hasProperty)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/seawater-ro#ROStageShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-ReverseOsmosis', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
     _shape_max_ports = 3
     concentrate = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='concentrate')
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
@@ -1727,6 +1692,7 @@ _P_SeawaterFeed_has_role = _PropertySpec(
     range_groups=(('http://data.ashrae.org/standard223#EnumerationKind-Role',),),
     sources=('be7260e57dcb51463c8fc48d4', 'https://watermetadata.org/plumb/seawater-ro#SeawaterFeedShape/hasRole/0'),
     enum_ranges=('http://data.ashrae.org/standard223#EnumerationKind-Role',),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Role-Feed', types=()),),
 )
 
 class SeawaterFeed(_BASE.Equipment):
@@ -1751,9 +1717,6 @@ class SeawaterFeed(_BASE.Equipment):
 
     has_role: _EnumSet[_EnumValue] = _EnumSet(_P_SeawaterFeed_has_role)
     """A `Relation` that associates a role with of a piece of `Equipment`, a `Connection`, `ConnectionPoint`, or `System` within a building (e.g., a heating coil might be associated with `Role-Heating`). Possible values are defined in `EnumerationKind-Role` (see {s223:EnumerationKind-Role}). (http://data.ashrae.org/standard223#hasRole)"""
-    _shape_constraints = (
-        _ShapeValues('has_role', 'be7260e57dcb51463c8fc48d4, https://watermetadata.org/plumb/seawater-ro#SeawaterFeedShape/hasRole/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Role-Feed', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-    )
     _shape_max_ports = 1
     outlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='outlet')
     _point_declarations = {
@@ -1832,6 +1795,7 @@ _P_StorageTank_has_role = _PropertySpec(
     range_groups=(('http://data.ashrae.org/standard223#EnumerationKind-Role',),),
     sources=('be7260e57dcb51463c8fc48d4', 'https://watermetadata.org/plumb/seawater-ro#StorageTankShape/hasRole/0'),
     enum_ranges=('http://data.ashrae.org/standard223#EnumerationKind-Role',),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Role-Storage', types=()),),
 )
 
 class StorageTank(_BASE.Tank):
@@ -1856,9 +1820,6 @@ class StorageTank(_BASE.Tank):
 
     has_role: _EnumSet[_EnumValue] = _EnumSet(_P_StorageTank_has_role)
     """A `Relation` that associates a role with of a piece of `Equipment`, a `Connection`, `ConnectionPoint`, or `System` within a building (e.g., a heating coil might be associated with `Role-Heating`). Possible values are defined in `EnumerationKind-Role` (see {s223:EnumerationKind-Role}). (http://data.ashrae.org/standard223#hasRole)"""
-    _shape_constraints = (
-        _ShapeValues('has_role', 'be7260e57dcb51463c8fc48d4, https://watermetadata.org/plumb/seawater-ro#StorageTankShape/hasRole/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Role-Storage', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-    )
 
     def __init__(
         self,

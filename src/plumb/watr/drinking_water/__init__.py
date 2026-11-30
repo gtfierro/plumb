@@ -11,7 +11,6 @@ from plumb.core import (Entity as _EntityBase, ClassInfo as _ClassInfo, CPSlot a
     PropertySchema as _PropertySchema, QuantityDefinition as _QuantityDefinition,
     QuantityAmount as _QuantityAmount, TermValue as _TermValue, EnumValue as _EnumValue, DeferredEndpoint as _DeferredEndpoint)
 from plumb.core.points import PointDeclaration as _PointDeclaration, PointRef as _PointRef, PointGroupRef as _PointGroupRef
-from plumb.core.shape_constraints import ShapeValues as _ShapeValues
 from plumb.qudt import units as _units, quantity_kinds as _kinds
 ONTOLOGY = _OntologyInfo('DrinkingWater', 'https://watermetadata.org/plumb/drinking-water#', source='ontology/drinking-water.ttl')
 _REGISTRY = _Registry(ONTOLOGY)
@@ -34,6 +33,7 @@ _P_ChlorinationStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'cb12af41702c1ba288b2ea584cf88da18317ab814bb3ccb2f4c0ac463cf27a6da02', 'https://watermetadata.org/ontology/watr#hasProcess'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Chlorination', types=()),),
 )
 
 _P_ChlorinationStage_has_treatment_objective = _PropertySpec(
@@ -45,6 +45,7 @@ _P_ChlorinationStage_has_treatment_objective = _PropertySpec(
     ranges=('TreatmentObjective',),
     range_groups=(('https://watermetadata.org/ontology/watr#TreatmentObjective',),),
     sources=('cb137a260cbcfcac91ed1a981800f20aedbec4428d23987bd6d27e25414069ac49a', 'https://watermetadata.org/ontology/watr#hasTreatmentObjective'),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-Disinfection', types=()),),
 )
 
 class ChlorinationStage(_BASE.ChlorinationUnit):
@@ -74,10 +75,6 @@ class ChlorinationStage(_BASE.ChlorinationUnit):
 
     has_treatment_objective: _Rel[type[_BASE.TreatmentObjective]] = _Rel(_P_ChlorinationStage_has_treatment_objective)
     """Associates a piece of equipment or a system with the treatment objective it is intended to achieve. What it does to achieve that is watr:hasProcess. (https://watermetadata.org/ontology/watr#hasTreatmentObjective)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, cb12af41702c1ba288b2ea584cf88da18317ab814bb3ccb2f4c0ac463cf27a6da02, https://watermetadata.org/ontology/watr#hasProcess', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Chlorination', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('has_treatment_objective', 'cb137a260cbcfcac91ed1a981800f20aedbec4428d23987bd6d27e25414069ac49a, https://watermetadata.org/ontology/watr#hasTreatmentObjective', required=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-Disinfection', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-    )
     _shape_max_ports = 2
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
     outlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='outlet')
@@ -149,6 +146,7 @@ _P_ClarificationStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'cb13e81b1c87f466d28536cc9d6f11d9aad2144e9578de3d59e3c94c5defab8ced4', 'https://watermetadata.org/ontology/watr#hasProcess'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Settling', types=()),),
 )
 
 _P_ClarificationStage_has_treatment_objective = _PropertySpec(
@@ -160,6 +158,7 @@ _P_ClarificationStage_has_treatment_objective = _PropertySpec(
     ranges=('TreatmentObjective',),
     range_groups=(('https://watermetadata.org/ontology/watr#TreatmentObjective',),),
     sources=('cb1556cb4a6cc4ab703282b9b374494717d39be8abc289956e40f483833734f7bf3', 'https://watermetadata.org/ontology/watr#hasTreatmentObjective'),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-Clarification', types=()),),
 )
 
 class ClarificationStage(_BASE.SedimentationTank):
@@ -190,10 +189,6 @@ class ClarificationStage(_BASE.SedimentationTank):
 
     has_treatment_objective: _Rel[type[_BASE.TreatmentObjective]] = _Rel(_P_ClarificationStage_has_treatment_objective)
     """Associates a piece of equipment or a system with the treatment objective it is intended to achieve. What it does to achieve that is watr:hasProcess. (https://watermetadata.org/ontology/watr#hasTreatmentObjective)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, cb13e81b1c87f466d28536cc9d6f11d9aad2144e9578de3d59e3c94c5defab8ced4, https://watermetadata.org/ontology/watr#hasProcess', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Settling', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('has_treatment_objective', 'cb1556cb4a6cc4ab703282b9b374494717d39be8abc289956e40f483833734f7bf3, https://watermetadata.org/ontology/watr#hasTreatmentObjective', required=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-Clarification', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-    )
     _shape_max_ports = 3
     clarified_water = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='clarified_water')
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
@@ -267,6 +262,7 @@ _P_CoagulationStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'cb172c0e033255224fb32955471031954076a4e16527a4ede2a11cc4196e495ac8e', 'https://watermetadata.org/ontology/watr#hasProcess'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Coagulation', types=()),),
 )
 
 _P_CoagulationStage_has_treatment_objective = _PropertySpec(
@@ -278,6 +274,7 @@ _P_CoagulationStage_has_treatment_objective = _PropertySpec(
     ranges=('TreatmentObjective',),
     range_groups=(('https://watermetadata.org/ontology/watr#TreatmentObjective',),),
     sources=('cb14be08cca11b578ad72e53d419b982daa7fb5dce47d2ac407e95368bcd49d1610', 'https://watermetadata.org/ontology/watr#hasTreatmentObjective'),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-TurbidityRemoval', types=()),),
 )
 
 class CoagulationStage(_BASE.CoagulationBasin):
@@ -307,10 +304,6 @@ class CoagulationStage(_BASE.CoagulationBasin):
 
     has_treatment_objective: _Rel[type[_BASE.TreatmentObjective]] = _Rel(_P_CoagulationStage_has_treatment_objective)
     """Associates a piece of equipment or a system with the treatment objective it is intended to achieve. What it does to achieve that is watr:hasProcess. (https://watermetadata.org/ontology/watr#hasTreatmentObjective)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, cb172c0e033255224fb32955471031954076a4e16527a4ede2a11cc4196e495ac8e, https://watermetadata.org/ontology/watr#hasProcess', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Coagulation', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('has_treatment_objective', 'cb14be08cca11b578ad72e53d419b982daa7fb5dce47d2ac407e95368bcd49d1610, https://watermetadata.org/ontology/watr#hasTreatmentObjective', required=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-TurbidityRemoval', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-    )
     _shape_max_ports = 2
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
     outlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='outlet')
@@ -382,6 +375,7 @@ _P_FlocculationStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'cb673a4698bea5cc55d6d1597ab783628d1e847b0697741aaeec137d798e5e948a', 'https://watermetadata.org/ontology/watr#hasProcess'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Flocculation', types=()),),
 )
 
 _P_FlocculationStage_has_treatment_objective = _PropertySpec(
@@ -393,6 +387,7 @@ _P_FlocculationStage_has_treatment_objective = _PropertySpec(
     ranges=('TreatmentObjective',),
     range_groups=(('https://watermetadata.org/ontology/watr#TreatmentObjective',),),
     sources=('cb1326af8ed69dab16e7cf90378ac3e8b121b45469b489e8fe9c5a35e71b23f77f3', 'https://watermetadata.org/ontology/watr#hasTreatmentObjective'),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-TurbidityRemoval', types=()),),
 )
 
 class FlocculationStage(_BASE.FlocculationBasin):
@@ -422,10 +417,6 @@ class FlocculationStage(_BASE.FlocculationBasin):
 
     has_treatment_objective: _Rel[type[_BASE.TreatmentObjective]] = _Rel(_P_FlocculationStage_has_treatment_objective)
     """Associates a piece of equipment or a system with the treatment objective it is intended to achieve. What it does to achieve that is watr:hasProcess. (https://watermetadata.org/ontology/watr#hasTreatmentObjective)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, cb673a4698bea5cc55d6d1597ab783628d1e847b0697741aaeec137d798e5e948a, https://watermetadata.org/ontology/watr#hasProcess', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Flocculation', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('has_treatment_objective', 'cb1326af8ed69dab16e7cf90378ac3e8b121b45469b489e8fe9c5a35e71b23f77f3, https://watermetadata.org/ontology/watr#hasTreatmentObjective', required=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-TurbidityRemoval', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-    )
     _shape_max_ports = 2
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
     outlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='outlet')
@@ -497,6 +488,7 @@ _P_RapidSandFiltrationStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'cb1646f6a6b21cab8cbfcf97528ad0560db127964549809ee2057975a54b4bff291', 'https://watermetadata.org/ontology/watr#hasProcess'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-RapidSandFiltration', types=()),),
 )
 
 _P_RapidSandFiltrationStage_has_treatment_objective = _PropertySpec(
@@ -508,6 +500,7 @@ _P_RapidSandFiltrationStage_has_treatment_objective = _PropertySpec(
     ranges=('TreatmentObjective',),
     range_groups=(('https://watermetadata.org/ontology/watr#TreatmentObjective',),),
     sources=('cb1b45607b38c7a00dd4e618c308c6ce9f6a7b7c7f4f442f5efd3b0ad7e0b18c3f5', 'https://watermetadata.org/ontology/watr#hasTreatmentObjective'),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-TurbidityRemoval', types=()),),
 )
 
 class RapidSandFiltrationStage(_BASE.RapidSandFilter):
@@ -539,10 +532,6 @@ class RapidSandFiltrationStage(_BASE.RapidSandFilter):
 
     has_treatment_objective: _Rel[type[_BASE.TreatmentObjective]] = _Rel(_P_RapidSandFiltrationStage_has_treatment_objective)
     """Associates a piece of equipment or a system with the treatment objective it is intended to achieve. What it does to achieve that is watr:hasProcess. (https://watermetadata.org/ontology/watr#hasTreatmentObjective)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, cb1646f6a6b21cab8cbfcf97528ad0560db127964549809ee2057975a54b4bff291, https://watermetadata.org/ontology/watr#hasProcess', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-RapidSandFiltration', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('has_treatment_objective', 'cb1b45607b38c7a00dd4e618c308c6ce9f6a7b7c7f4f442f5efd3b0ad7e0b18c3f5, https://watermetadata.org/ontology/watr#hasTreatmentObjective', required=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-TurbidityRemoval', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-    )
     _shape_max_ports = 4
     backwash_supply = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='backwash_supply')
     backwash_waste = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='backwash_waste')

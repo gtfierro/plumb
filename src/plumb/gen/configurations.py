@@ -700,7 +700,6 @@ def compile_configurations(
         "    PropertySchema as _PropertySchema, QuantityDefinition as _QuantityDefinition,",
         "    QuantityAmount as _QuantityAmount, TermValue as _TermValue, EnumValue as _EnumValue, DeferredEndpoint as _DeferredEndpoint)",
         "from plumb.core.points import PointDeclaration as _PointDeclaration, PointRef as _PointRef, PointGroupRef as _PointGroupRef",
-        "from plumb.core.shape_constraints import ShapeValues as _ShapeValues",
         "from plumb.qudt import units as _units, quantity_kinds as _kinds",
         f"ONTOLOGY = _OntologyInfo({name!r}, {str(ontology)!r}, source={source!r})",
         "_REGISTRY = _Registry(ONTOLOGY)",

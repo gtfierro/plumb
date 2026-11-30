@@ -11,7 +11,6 @@ from plumb.core import (Entity as _EntityBase, ClassInfo as _ClassInfo, CPSlot a
     PropertySchema as _PropertySchema, QuantityDefinition as _QuantityDefinition,
     QuantityAmount as _QuantityAmount, TermValue as _TermValue, EnumValue as _EnumValue, DeferredEndpoint as _DeferredEndpoint)
 from plumb.core.points import PointDeclaration as _PointDeclaration, PointRef as _PointRef, PointGroupRef as _PointGroupRef
-from plumb.core.shape_constraints import ShapeValues as _ShapeValues
 from plumb.qudt import units as _units, quantity_kinds as _kinds
 ONTOLOGY = _OntologyInfo('ASM2d', 'https://watermetadata.org/plumb/asm2d#', source='ontology/asm2d.ttl')
 _REGISTRY = _Registry(ONTOLOGY)
@@ -36,6 +35,7 @@ _P_AerobicStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/asm2d#AerobicStageShape/hasProcess/0', 'https://watermetadata.org/plumb/asm2d#AerobicStageShape/hasProcess/1'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Aeration', types=()), _TermValue('https://watermetadata.org/ontology/watr#Process-Nitrification', types=()),),
 )
 
 _P_AerobicStage_has_property = _PropertySpec(
@@ -58,6 +58,7 @@ _P_AerobicStage_has_role = _PropertySpec(
     range_groups=(('http://data.ashrae.org/standard223#EnumerationKind-Role',),),
     sources=('be7260e57dcb51463c8fc48d4', 'https://watermetadata.org/plumb/asm2d#AerobicStageShape/hasRole/3', 'https://watermetadata.org/plumb/asm2d#AerobicStageShape/hasRole/4'),
     enum_ranges=('http://data.ashrae.org/standard223#EnumerationKind-Role',),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Role-Aerobic', types=()), _TermValue('https://watermetadata.org/ontology/watr#Role-Secondary', types=()),),
 )
 
 _P_AerobicStage_has_treatment_objective = _PropertySpec(
@@ -69,6 +70,7 @@ _P_AerobicStage_has_treatment_objective = _PropertySpec(
     ranges=('TreatmentObjective',),
     range_groups=(('https://watermetadata.org/ontology/watr#TreatmentObjective',),),
     sources=('https://watermetadata.org/ontology/watr#hasTreatmentObjective', 'https://watermetadata.org/plumb/asm2d#AerobicStageShape/ammonia-objective', 'https://watermetadata.org/plumb/asm2d#AerobicStageShape/hasTreatmentObjective/2'),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-AmmoniaControl', types=()), _TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-NitrogenRemoval', types=()),),
 )
 
 class AerobicStage(_BASE.AerationBasin):
@@ -104,11 +106,6 @@ class AerobicStage(_BASE.AerationBasin):
 
     has_treatment_objective: _Rel[type[_BASE.TreatmentObjective]] = _Rel(_P_AerobicStage_has_treatment_objective)
     """Associates a piece of equipment or a system with the treatment objective it is intended to achieve. What it does to achieve that is watr:hasProcess. (https://watermetadata.org/ontology/watr#hasTreatmentObjective)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/asm2d#AerobicStageShape/hasProcess/0, https://watermetadata.org/plumb/asm2d#AerobicStageShape/hasProcess/1', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Aeration', types=()), _TermValue('https://watermetadata.org/ontology/watr#Process-Nitrification', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('has_role', 'be7260e57dcb51463c8fc48d4, https://watermetadata.org/plumb/asm2d#AerobicStageShape/hasRole/3, https://watermetadata.org/plumb/asm2d#AerobicStageShape/hasRole/4', required=(_TermValue('https://watermetadata.org/ontology/watr#Role-Aerobic', types=()), _TermValue('https://watermetadata.org/ontology/watr#Role-Secondary', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('has_treatment_objective', 'https://watermetadata.org/ontology/watr#hasTreatmentObjective, https://watermetadata.org/plumb/asm2d#AerobicStageShape/ammonia-objective, https://watermetadata.org/plumb/asm2d#AerobicStageShape/hasTreatmentObjective/2', required=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-AmmoniaControl', types=()), _TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-NitrogenRemoval', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-    )
     _shape_max_ports = 2
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
     outlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='outlet')
@@ -180,6 +177,7 @@ _P_AnaerobicStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/asm2d#AnaerobicStageShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-EnhancedBiologicalPhosphorusRemoval', types=()),),
 )
 
 _P_AnaerobicStage_has_property = _PropertySpec(
@@ -202,6 +200,7 @@ _P_AnaerobicStage_has_role = _PropertySpec(
     range_groups=(('http://data.ashrae.org/standard223#EnumerationKind-Role',),),
     sources=('be7260e57dcb51463c8fc48d4', 'https://watermetadata.org/plumb/asm2d#AnaerobicStageShape/hasRole/2', 'https://watermetadata.org/plumb/asm2d#AnaerobicStageShape/hasRole/3'),
     enum_ranges=('http://data.ashrae.org/standard223#EnumerationKind-Role',),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Role-Anaerobic', types=()), _TermValue('https://watermetadata.org/ontology/watr#Role-Secondary', types=()),),
 )
 
 _P_AnaerobicStage_has_treatment_objective = _PropertySpec(
@@ -213,6 +212,7 @@ _P_AnaerobicStage_has_treatment_objective = _PropertySpec(
     ranges=('TreatmentObjective',),
     range_groups=(('https://watermetadata.org/ontology/watr#TreatmentObjective',),),
     sources=('https://watermetadata.org/ontology/watr#hasTreatmentObjective', 'https://watermetadata.org/plumb/asm2d#AnaerobicStageShape/hasTreatmentObjective/1'),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-PhosphorusRemoval', types=()),),
 )
 
 class AnaerobicStage(_BASE.Reactor):
@@ -249,11 +249,6 @@ class AnaerobicStage(_BASE.Reactor):
 
     has_treatment_objective: _Rel[type[_BASE.TreatmentObjective]] = _Rel(_P_AnaerobicStage_has_treatment_objective)
     """Associates a piece of equipment or a system with the treatment objective it is intended to achieve. What it does to achieve that is watr:hasProcess. (https://watermetadata.org/ontology/watr#hasTreatmentObjective)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/asm2d#AnaerobicStageShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-EnhancedBiologicalPhosphorusRemoval', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('has_role', 'be7260e57dcb51463c8fc48d4, https://watermetadata.org/plumb/asm2d#AnaerobicStageShape/hasRole/2, https://watermetadata.org/plumb/asm2d#AnaerobicStageShape/hasRole/3', required=(_TermValue('https://watermetadata.org/ontology/watr#Role-Anaerobic', types=()), _TermValue('https://watermetadata.org/ontology/watr#Role-Secondary', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('has_treatment_objective', 'https://watermetadata.org/ontology/watr#hasTreatmentObjective, https://watermetadata.org/plumb/asm2d#AnaerobicStageShape/hasTreatmentObjective/1', required=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-PhosphorusRemoval', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-    )
     _shape_max_ports = 2
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
     outlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='outlet')
@@ -325,6 +320,7 @@ _P_AnoxicStage_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/asm2d#AnoxicStageShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Denitrification', types=()),),
 )
 
 _P_AnoxicStage_has_property = _PropertySpec(
@@ -347,6 +343,7 @@ _P_AnoxicStage_has_role = _PropertySpec(
     range_groups=(('http://data.ashrae.org/standard223#EnumerationKind-Role',),),
     sources=('be7260e57dcb51463c8fc48d4', 'https://watermetadata.org/plumb/asm2d#AnoxicStageShape/hasRole/2', 'https://watermetadata.org/plumb/asm2d#AnoxicStageShape/hasRole/3'),
     enum_ranges=('http://data.ashrae.org/standard223#EnumerationKind-Role',),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Role-Anoxic', types=()), _TermValue('https://watermetadata.org/ontology/watr#Role-Secondary', types=()),),
 )
 
 _P_AnoxicStage_has_treatment_objective = _PropertySpec(
@@ -358,6 +355,7 @@ _P_AnoxicStage_has_treatment_objective = _PropertySpec(
     ranges=('TreatmentObjective',),
     range_groups=(('https://watermetadata.org/ontology/watr#TreatmentObjective',),),
     sources=('https://watermetadata.org/ontology/watr#hasTreatmentObjective', 'https://watermetadata.org/plumb/asm2d#AnoxicStageShape/hasTreatmentObjective/1'),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-NitrogenRemoval', types=()),),
 )
 
 class AnoxicStage(_BASE.Reactor):
@@ -394,11 +392,6 @@ class AnoxicStage(_BASE.Reactor):
 
     has_treatment_objective: _Rel[type[_BASE.TreatmentObjective]] = _Rel(_P_AnoxicStage_has_treatment_objective)
     """Associates a piece of equipment or a system with the treatment objective it is intended to achieve. What it does to achieve that is watr:hasProcess. (https://watermetadata.org/ontology/watr#hasTreatmentObjective)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/asm2d#AnoxicStageShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Denitrification', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('has_role', 'be7260e57dcb51463c8fc48d4, https://watermetadata.org/plumb/asm2d#AnoxicStageShape/hasRole/2, https://watermetadata.org/plumb/asm2d#AnoxicStageShape/hasRole/3', required=(_TermValue('https://watermetadata.org/ontology/watr#Role-Anoxic', types=()), _TermValue('https://watermetadata.org/ontology/watr#Role-Secondary', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('has_treatment_objective', 'https://watermetadata.org/ontology/watr#hasTreatmentObjective, https://watermetadata.org/plumb/asm2d#AnoxicStageShape/hasTreatmentObjective/1', required=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-NitrogenRemoval', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-    )
     _shape_max_ports = 2
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
     outlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='outlet')
@@ -470,6 +463,7 @@ _P_InfluentMixer_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/asm2d#InfluentMixerShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Mixing', types=()),),
 )
 
 class InfluentMixer(_BASE.StaticMixer):
@@ -497,9 +491,6 @@ class InfluentMixer(_BASE.StaticMixer):
 
     has_process: _Rel[type[_BASE.Process]] = _Rel(_P_InfluentMixer_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/asm2d#InfluentMixerShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Mixing', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
     _shape_max_ports = 3
     feed_water = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='feed_water')
     recycle = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='recycle')
@@ -574,6 +565,7 @@ _P_InternalRecycleSplitter_medium = _PropertySpec(
     enum_ranges=('http://data.ashrae.org/standard223#Substance-Medium',),
     required=True,
     max_count=1,
+    required_values=(_TermValue('http://data.ashrae.org/standard223#Fluid-Water', types=()),),
 )
 
 class InternalRecycleSplitter(_DEP0.Junction):
@@ -609,10 +601,6 @@ class InternalRecycleSplitter(_DEP0.Junction):
 
     medium: _EnumOne[_EnumValue] = _EnumOne(_P_InternalRecycleSplitter_medium)
     """The relation `hasMedium` is used to indicate what medium is flowing through the connection (e.g., air, water, electricity). The possible values are defined in `Substance-Medium` (see {s223:Substance-Medium}). (http://data.ashrae.org/standard223#hasMedium)"""
-    _shape_constraints = (
-        _ShapeValues('has_connection_point', 'b8ad8d8b7d7a41f55c0bc4138, be2099568566b78227dcced58', required=(), defaults=(), choices=None, minimum=2, maximum=None),
-        _ShapeValues('medium', 'b27687f66cec843f6f6442183, b42897a1302c66ef48c1eb917, b668405d00cb3041e9cb292d8, b7b6e8b6b692e00280f1836e8, b7fcb9534d9769671e8d0b97b, b8f0b12dc85f638024437a859, b9d6fe703e1f82459a5b8d55b, bbbcaeeb178444c2f6593093a, bc423102e47022f8fab24adb1, be65b6ced07bb4a44f718e9a4, bfa6b8152ca8e9eed314182a5, bfb8077af53aae66ed43f4c36, https://watermetadata.org/plumb/asm2d#InternalRecycleSplitterShape/hasMedium/0', required=(_TermValue('http://data.ashrae.org/standard223#Fluid-Water', types=()),), defaults=(), choices=None, minimum=1, maximum=1),
-    )
     _shape_max_ports = 3
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
     overflow = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='overflow')
@@ -672,6 +660,7 @@ _P_RecycleMixer_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/asm2d#RecycleMixerShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Mixing', types=()),),
 )
 
 class RecycleMixer(_BASE.StaticMixer):
@@ -699,9 +688,6 @@ class RecycleMixer(_BASE.StaticMixer):
 
     has_process: _Rel[type[_BASE.Process]] = _Rel(_P_RecycleMixer_has_process)
     """Associates a water treatment process with the entity that performs it: a piece of Equipment, or an s223:System where the process is performed by the collection and by no individual member (backwashing, or a treatment train such as an MLE). See watr:ProcessBearerShape and watr:ProcessValueShape. (https://watermetadata.org/ontology/watr#hasProcess)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/asm2d#RecycleMixerShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Mixing', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-    )
     _shape_max_ports = 3
     reactor = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='reactor')
     internal_recycle = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='internal_recycle')
@@ -804,6 +790,7 @@ _P_SecondaryClarifier_has_process = _PropertySpec(
     sources=('bc09fac0c70bc9398630ec2a2', 'https://watermetadata.org/ontology/watr#hasProcess', 'https://watermetadata.org/plumb/asm2d#SecondaryClarifierShape/hasProcess/0'),
     min_count=1,
     required=True,
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Process-Settling', types=()),),
 )
 
 _P_SecondaryClarifier_has_role = _PropertySpec(
@@ -815,6 +802,7 @@ _P_SecondaryClarifier_has_role = _PropertySpec(
     range_groups=(('http://data.ashrae.org/standard223#EnumerationKind-Role',),),
     sources=('be7260e57dcb51463c8fc48d4', 'https://watermetadata.org/plumb/asm2d#SecondaryClarifierShape/hasRole/2'),
     enum_ranges=('http://data.ashrae.org/standard223#EnumerationKind-Role',),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#Role-Secondary', types=()),),
 )
 
 _P_SecondaryClarifier_has_treatment_objective = _PropertySpec(
@@ -826,6 +814,7 @@ _P_SecondaryClarifier_has_treatment_objective = _PropertySpec(
     ranges=('TreatmentObjective',),
     range_groups=(('https://watermetadata.org/ontology/watr#TreatmentObjective',),),
     sources=('https://watermetadata.org/ontology/watr#hasTreatmentObjective', 'https://watermetadata.org/plumb/asm2d#SecondaryClarifierShape/hasTreatmentObjective/1'),
+    required_values=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-Clarification', types=()),),
 )
 
 class SecondaryClarifier(_BASE.SedimentationTank):
@@ -859,11 +848,6 @@ class SecondaryClarifier(_BASE.SedimentationTank):
 
     has_treatment_objective: _Rel[type[_BASE.TreatmentObjective]] = _Rel(_P_SecondaryClarifier_has_treatment_objective)
     """Associates a piece of equipment or a system with the treatment objective it is intended to achieve. What it does to achieve that is watr:hasProcess. (https://watermetadata.org/ontology/watr#hasTreatmentObjective)"""
-    _shape_constraints = (
-        _ShapeValues('has_process', 'bc09fac0c70bc9398630ec2a2, https://watermetadata.org/ontology/watr#hasProcess, https://watermetadata.org/plumb/asm2d#SecondaryClarifierShape/hasProcess/0', required=(_TermValue('https://watermetadata.org/ontology/watr#Process-Settling', types=()),), defaults=(), choices=None, minimum=1, maximum=None),
-        _ShapeValues('has_role', 'be7260e57dcb51463c8fc48d4, https://watermetadata.org/plumb/asm2d#SecondaryClarifierShape/hasRole/2', required=(_TermValue('https://watermetadata.org/ontology/watr#Role-Secondary', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-        _ShapeValues('has_treatment_objective', 'https://watermetadata.org/ontology/watr#hasTreatmentObjective, https://watermetadata.org/plumb/asm2d#SecondaryClarifierShape/hasTreatmentObjective/1', required=(_TermValue('https://watermetadata.org/ontology/watr#TreatmentObjective-Clarification', types=()),), defaults=(), choices=None, minimum=0, maximum=None),
-    )
     _shape_max_ports = 3
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
     effluent = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='effluent')
@@ -938,6 +922,7 @@ _P_SludgeSplitter_medium = _PropertySpec(
     enum_ranges=('http://data.ashrae.org/standard223#Substance-Medium',),
     required=True,
     max_count=1,
+    required_values=(_TermValue('http://data.ashrae.org/standard223#Fluid-Water', types=()),),
 )
 
 class SludgeSplitter(_DEP0.Junction):
@@ -973,10 +958,6 @@ class SludgeSplitter(_DEP0.Junction):
 
     medium: _EnumOne[_EnumValue] = _EnumOne(_P_SludgeSplitter_medium)
     """The relation `hasMedium` is used to indicate what medium is flowing through the connection (e.g., air, water, electricity). The possible values are defined in `Substance-Medium` (see {s223:Substance-Medium}). (http://data.ashrae.org/standard223#hasMedium)"""
-    _shape_constraints = (
-        _ShapeValues('has_connection_point', 'b8ad8d8b7d7a41f55c0bc4138, be2099568566b78227dcced58', required=(), defaults=(), choices=None, minimum=2, maximum=None),
-        _ShapeValues('medium', 'b27687f66cec843f6f6442183, b42897a1302c66ef48c1eb917, b668405d00cb3041e9cb292d8, b7b6e8b6b692e00280f1836e8, b7fcb9534d9769671e8d0b97b, b8f0b12dc85f638024437a859, b9d6fe703e1f82459a5b8d55b, bbbcaeeb178444c2f6593093a, bc423102e47022f8fab24adb1, be65b6ced07bb4a44f718e9a4, bfa6b8152ca8e9eed314182a5, bfb8077af53aae66ed43f4c36, https://watermetadata.org/plumb/asm2d#SludgeSplitterShape/hasMedium/0', required=(_TermValue('http://data.ashrae.org/standard223#Fluid-Water', types=()),), defaults=(), choices=None, minimum=1, maximum=1),
-    )
     _shape_max_ports = 3
     inlet = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='in', label='inlet')
     recycle = _PointDeclaration[_PointRef](count=1, medium=_REGISTRY.resolve_enum('http://data.ashrae.org/standard223#Fluid-Water'), direction='out', label='recycle')
@@ -1055,18 +1036,6 @@ class SplitFraction(_BASE.QuantifiableProperty):
 
     has_split_basis: _TermOne[_TermValue] = _TermOne(_P_SplitFraction_has_split_basis)
     """has_split_basis (https://watermetadata.org/plumb/asm2d#hasSplitBasis)"""
-    _shape_constraints = (
-        _ShapeValues('has_aggregation', 'b1fea6dfb1a500281186ecd42', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_quantity_kind', 'b6b3083fdc249c756a0564b36, b702d66f8c2dfad4ecf14d7e2, bc33a11cbee837eadd4a95eb9, bf89b287cc123ad89dce05a4b', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_split_basis', 'https://watermetadata.org/plumb/asm2d#SplitFractionShape/hasSplitBasis/0', required=(), defaults=(), choices=None, minimum=1, maximum=1),
-        _ShapeValues('has_unit', 'b113b7e7d74cbf65edb5b9cdf, b1cbc00008d28685ff9117c76, b5566e9aac45a8100eb72d3c0, b67a52970026f1b098f4b7208, be09a3e71425b58ab35e748de, bf7c07e374b1de89f6352e8d0, bfc940f5247f3e1d2a7acb132', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('has_value', 'b94eb7c61639855466de28113, b9fd9756b93b51d453b68aca6, bc4f7ae22af7ed3730ac1bac4', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_delta_quantity', 'be248f5eac5f95ea50748c45f', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('is_internal_reference_of', 'b7bde08b9f16713c82265df9d', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('of_medium', 'b7f47b631f571b101f621e646', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('of_substance', 'b9ea31a97ca9f035e9e7e247d, bebe08be113ec9d15cc2075b3', required=(), defaults=(), choices=None, minimum=0, maximum=1),
-        _ShapeValues('value', 'b61fd8f37714fab39b3996515', required=(), defaults=(), choices=None, minimum=0, maximum=0),
-    )
 
     def __init__(
         self,
