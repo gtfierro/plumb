@@ -69,6 +69,44 @@ actual net deletion. [Entity](src/plumb/core/entity.py) ·
 
 ## 3. Prototype creating implicit points only at resolution
 
+**Complete. Keep eager creation.** The prototype removed the constructor hook
+and `_from_shape` bookkeeping. It sent standalone equipment with fixed-medium
+requirements through the existing solver. This removed 74 net handwritten
+production lines in the experiment and changed no generated code. Constructor
+rollback still has to restore inverse links and reservations for explicitly
+declared named ports. The snapshot already isolates failed materialization.
+
+The prototype produced identical RDF hashes for the four benchmarks. It gave
+an isolated fan the same air inlet and outlet and preserved named-port
+targeting, snapshot isolation, and the ambiguous pump-to-pump report. The
+boiler-to-fan conflict stayed unsatisfiable, but the report replaced
+`fan-in: medium Fluid-Air` with a numbered slot. A dual-duct terminal's second
+inlet changed from `terminal-in-2` to `terminal-in_2`. With `fan-in` already
+occupied, the current implementation uses `fan-in-2`, while the prototype
+reports a complete plan and fails during snapshot construction. Authors also
+lose the ability to label an implicit point or set its `maps_to` before
+resolution. Declaring explicit AHU air ports reproduced the coil mapping in
+the prototype. The unchanged suite passed 469 tests on the prototype, with
+seven failures tied to pre-resolution point access and one to the diagnostic.
+
+The table shows median milliseconds from 15 fresh models per workload on
+Python 3.14.2. Both variants include the same pre-existing rollback experiment.
+`--resolve-only` times the first `resolve()` without an earlier `check()`.
+
+```sh
+uv run python scripts/benchmark_resolution.py --resolve-only --repeats 15
+```
+
+| Workload | Authored entities, current → prototype | Construction, current → prototype (ms) | First resolution, current → prototype (ms) |
+| --- | ---: | ---: | ---: |
+| 30 damper–fan pairs | 180 → 60 | 25.6 → 3.7 | 89.2 → 124.6 |
+| Water | 20 → 20 | 0.72 → 0.68 | 32.1 → 34.4 |
+| Reverse osmosis | 48 → 48 | 13.1 → 14.4 | 230.3 → 223.5 |
+| 30 isolated fans | 90 → 30 | 7.0 → 0.75 | 0.26 → 61.0 |
+
+Revisit if one implementation can retain stable names and useful diagnostics
+and resolve fixed standalone points without paying for a solver run per owner.
+
 Today the equipment constructor interprets shape requirements and creates
 fixed-medium points. The solver interprets those requirements again and
 recognizes which existing points the constructor created. In the prototype,
