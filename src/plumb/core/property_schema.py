@@ -261,25 +261,15 @@ def apply_properties(
     prefix: str | None = None,
 ) -> PropertySet:
     """Atomically attach a generated schema to its exact authored subject."""
+    from .attachments import _attachment_target
     from .entity import Entity
-    from .points import PointRef
-    from .resolution import ConnectionHandle, PortHandle
     from plumb.qudt import _quantity_class, _create_quantity, _context
 
     if not isinstance(schema, PropertySchema):
         raise TypeError("properties must be an instance of a generated PropertySchema")
-    if isinstance(target, PointRef):
-        target = target._port
-    if isinstance(target, Entity):
-        if not hasattr(target, "has_property"):
-            raise TypeError(f"{target.type} has no has_property relation")
-        model = target.meta.model
-    elif isinstance(target, PortHandle):
-        model = target._model
-    elif isinstance(target, ConnectionHandle):
-        model = target._model
-    else:
-        raise TypeError("target must support RDF properties")
+    target = _attachment_target(target)
+    if isinstance(target, Entity) and not hasattr(target, "has_property"):
+        raise TypeError(f"{target.type} has no has_property relation")
     registry, model = _context(target)
     model._assert_mutable()
     stem = target.name if prefix is None else prefix

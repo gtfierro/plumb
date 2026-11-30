@@ -47,6 +47,11 @@ equipment. [Topology](src/plumb/topology223.py) ·
 
 ## 2. Define each attachment method once
 
+**Complete.** The four receivers share one definition each of `sensor()`,
+`quantity()`, and `apply_properties()`. All three use the same target lookup
+for authored and hydrated named points. Tests resolve each receiver and check
+the exact attachment location and the errors for unsupported equipment.
+
 `Entity`, `PortHandle`, `ConnectionHandle`, and `PointRef` expose
 `sensor()`, `quantity()`, and `apply_properties()` through 12 definitions
 covering 256 lines, including signatures and docstrings. The operations already

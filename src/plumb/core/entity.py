@@ -7,7 +7,6 @@ the model's serializer. User code should never need an import from ``rdflib``.
 
 from __future__ import annotations
 
-import builtins
 from collections.abc import Callable, Mapping
 from typing import (
     TYPE_CHECKING,
@@ -23,6 +22,7 @@ from typing import (
 from rdflib import RDFS
 
 from . import containment as _containment
+from .attachments import _PropertyAttachments
 from .errors import ModelingError, RangeError
 from .meta import (
     CPConstraint,
@@ -49,7 +49,7 @@ from .terms import TermValue
 if TYPE_CHECKING:
     from .enums import EnumValue
     from .model import Model
-    from .property_schema import PropertySchema, PropertySet, QuantityAmount
+    from .property_schema import QuantityAmount
     from .points import PointRef
     from .resolution import PortHandle
     from .model import EntityTypeFilter
@@ -267,7 +267,7 @@ class _MetaDescriptor:
         return InstanceMetaView(obj)
 
 
-class Entity:
+class Entity(_PropertyAttachments):
     """Base class for all generated ontology classes.
 
     Construction requires an active :class:`~plumb.core.model.Model`
@@ -669,71 +669,6 @@ class Entity:
         filters = merge_filters(attributes, attrs)
         return find_along(self, direction, entity_type, filters, limit=limit, **options)
 
-    def quantity(
-        self,
-        name: str,
-        value: float | QuantityAmount,
-        *,
-        unit: TermValue | None = None,
-        kind: TermValue,
-        capability: Literal["static", "observable", "actuatable"] = "static",
-        label: str | None = None,
-        **properties: Any,
-    ) -> Entity:
-        """Create and attach a named S223 quantifiable property to this object.
-
-        ``capability`` selects a static, observable, or actuatable property.
-        Measurement aspects are independent; pass ``has_aspect`` explicitly.
-        A ``QuantityAmount`` supplies its own unit.
-        The returned property is an ordinary model entity.
-        """
-        if not hasattr(self, "has_property"):
-            raise TypeError(f"{type(self).__name__} does not support has_property")
-        from plumb.qudt import _attached_quantity
-
-        return _attached_quantity(
-            self,
-            name,
-            value,
-            unit=unit,
-            kind=kind,
-            capability=capability,
-            label=label,
-            **properties,
-        )
-
-    def sensor(
-        self,
-        name: str,
-        *,
-        kind: TermValue | EnumValue,
-        unit: TermValue | None = None,
-        sensor_class: builtins.type[Entity] | None = None,
-        value: float | QuantityAmount | EnumValue | None = None,
-        label: str | None = None,
-        **properties: Any,
-    ) -> Entity:
-        """Add a sensor that observes a quantity here.
-
-        Creates an observable ``<name>-value`` property of ``kind`` on this
-        location and a sensor named ``name`` observing it. The sensor class
-        is the most specific one for ``kind`` (``TurbidityMeter`` for
-        Turbidity) unless ``sensor_class`` is given; ``properties`` such as
-        ``of_medium`` go to the observed property.
-        """
-        from plumb.qudt import _attached_sensor
-
-        return _attached_sensor(
-            self,
-            name,
-            kind=kind,
-            unit=unit,
-            sensor_class=sensor_class,
-            value=value,
-            label=label,
-            **properties,
-        )
-
     def actuator(
         self,
         name: str,
@@ -763,14 +698,6 @@ class Entity:
             label=label,
             **properties,
         )
-
-    def apply_properties(
-        self, schema: PropertySchema, *, prefix: str | None = None
-    ) -> PropertySet:
-        """Attach fresh properties from a generated RDF/SHACL value schema."""
-        from .property_schema import apply_properties
-
-        return apply_properties(self, schema, prefix=prefix)
 
     def boundary(self, *points: Entity | PortHandle | PointRef) -> Self:
         """Mark concrete or deferred connection points as system boundaries."""

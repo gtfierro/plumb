@@ -162,42 +162,6 @@ def _attach_property(prop: Entity, of: Entity | ConnectionHandle | PortHandle) -
         getattr(of, "has_property").add(prop)
 
 
-def _attached_quantity(
-    target: Entity | PortHandle | ConnectionHandle,
-    name: str,
-    value: float | QuantityAmount,
-    *,
-    unit: TermValue | None,
-    kind: TermValue,
-    capability: Literal["static", "observable", "actuatable"] = "static",
-    label: str | None = None,
-    **properties: Any,
-) -> Entity:
-    """Shared scalar construction for concrete and deferred subjects."""
-    from plumb.core.property_schema import QuantityDefinition
-
-    if isinstance(value, QuantityAmount):
-        if unit is not None and unit.iri != value.unit.iri:
-            raise ValueError("explicit amount and unit argument disagree")
-        unit = value.unit
-    if unit is None:
-        raise TypeError("supply unit= or a QuantityAmount")
-    definition = QuantityDefinition(name, "scalar quantity", kind, unit)
-    number, selected_unit = definition.unpack(value)
-    registry, model = _context(target)
-    with model._atomic():
-        return _create_quantity(
-            _quantity_class(registry, capability),
-            name,
-            number,
-            selected_unit,
-            kind,
-            of=target,
-            label=label,
-            **properties,
-        )
-
-
 _S223 = "http://data.ashrae.org/standard223#"
 _LOCATIONS = tuple(
     f"{_S223}{name}" for name in ("Connectable", "Connection", "ConnectionPoint")
@@ -284,59 +248,6 @@ def _dynamic_property(
         of=target,
         **properties,
     )
-
-
-def _attached_sensor(
-    target: Entity | PortHandle | ConnectionHandle,
-    name: str,
-    *,
-    kind: TermValue | EnumValue,
-    unit: TermValue | None = None,
-    sensor_class: type[Entity] | None = None,
-    value: float | QuantityAmount | EnumValue | None = None,
-    label: str | None = None,
-    **properties: Any,
-) -> Entity:
-    """Create an observed property on ``target`` and a sensor observing it.
-
-    The sensor is named ``name`` and observes ``<name>-value``. Without
-    ``sensor_class``, the package's quantity-kind table picks the most
-    specific sensor class, falling back to ``Sensor``.
-    """
-    registry, model = _context(target)
-    if isinstance(target, Entity) and not any(
-        target.meta.is_a(iri) for iri in _LOCATIONS
-    ):
-        raise TypeError(
-            f"{target.type} cannot be a sensor's observation location; use "
-            "equipment, a connection, or a connection point"
-        )
-    base = _s223_class(registry, "Sensor")
-    if sensor_class is None:
-        chosen = registry.sensor_classes.get(kind.iri)
-        sensor_class = registry.resolve(chosen) if chosen is not None else base
-    elif not (
-        isinstance(sensor_class, type) and issubclass(sensor_class, base.meta.canonical)
-    ):
-        raise TypeError(f"sensor_class must be a Sensor subclass, got {sensor_class!r}")
-    constructor: Any = sensor_class
-    with model._atomic():
-        observed = _dynamic_property(
-            target,
-            f"{name}-value",
-            kind=kind,
-            unit=unit,
-            value=value,
-            capability="observable",
-            properties=properties,
-        )
-        return constructor(
-            name,
-            has_observation_location=target,
-            observes=observed,
-            label=label,
-            model=model,
-        )
 
 
 def _attached_actuator(

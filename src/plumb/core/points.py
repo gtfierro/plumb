@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any, Generic, Literal, TypeVar, cast, overload
+from typing import TYPE_CHECKING, Any, Generic, TypeVar, cast, overload
+
+from .attachments import _PropertyAttachments
 
 if TYPE_CHECKING:
-    from .entity import Entity
     from .enums import EnumValue
-    from .property_schema import PropertySchema, PropertySet, QuantityAmount
-    from .terms import TermValue
 
 P = TypeVar("P")
 
@@ -45,7 +44,7 @@ class PointDeclaration(Generic[P]):
 
 
 # _port holds a PortHandle during authoring or a concrete Entity after hydration.
-class PointRef:
+class PointRef(_PropertyAttachments):
     """Stable reference to one declared point on one equipment instance."""
 
     __slots__ = ("owner", "name", "_port")
@@ -75,71 +74,6 @@ class PointRef:
 
     def __repr__(self) -> str:
         return f"<PointRef {self.owner.name}.{self.name}>"
-
-    def apply_properties(
-        self, schema: PropertySchema, *, prefix: str | None = None
-    ) -> PropertySet:
-        """Attach values to this exact authored or hydrated point."""
-        from .property_schema import apply_properties
-
-        return apply_properties(self, schema, prefix=prefix)
-
-    def quantity(
-        self,
-        name: str,
-        value: float | QuantityAmount,
-        *,
-        kind: TermValue,
-        unit: TermValue | None = None,
-        capability: Literal["static", "observable", "actuatable"] = "static",
-        label: str | None = None,
-        **properties: Any,
-    ) -> Entity:
-        """Create a scalar property on this exact authored or hydrated point."""
-        from plumb.qudt import _attached_quantity
-
-        return _attached_quantity(
-            self._port,
-            name,
-            value,
-            unit=unit,
-            kind=kind,
-            capability=capability,
-            label=label,
-            **properties,
-        )
-
-    def sensor(
-        self,
-        name: str,
-        *,
-        kind: TermValue | EnumValue,
-        unit: TermValue | None = None,
-        sensor_class: type[Entity] | None = None,
-        value: float | QuantityAmount | EnumValue | None = None,
-        label: str | None = None,
-        **properties: Any,
-    ) -> Entity:
-        """Add a sensor that observes a quantity here.
-
-        Creates an observable ``<name>-value`` property of ``kind`` on this
-        location and a sensor named ``name`` observing it. The sensor class
-        is the most specific one for ``kind`` (``TurbidityMeter`` for
-        Turbidity) unless ``sensor_class`` is given; ``properties`` such as
-        ``of_medium`` go to the observed property.
-        """
-        from plumb.qudt import _attached_sensor
-
-        return _attached_sensor(
-            self._port,
-            name,
-            kind=kind,
-            unit=unit,
-            sensor_class=sensor_class,
-            value=value,
-            label=label,
-            **properties,
-        )
 
 
 class PointGroupRef:

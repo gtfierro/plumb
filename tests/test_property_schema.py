@@ -10,16 +10,21 @@ from rdflib import Literal, RDF, URIRef, XSD
 from typing import cast
 
 from plumb import (
+    ConnectionHandle,
+    Entity,
     Model,
+    PointRef,
+    PortHandle,
     PropertySchema,
     QuantityDefinition,
     connect,
     quantity_field,
 )
+from plumb.brick import Equipment as BrickEquipment
 from plumb.core.errors import ModelingError
 from plumb.qudt import QuantityAmount as Q, quantity_kinds, units
 from plumb.watr import enums
-from plumb.watr import Pump, QuantifiableProperty
+from plumb.watr import Equipment, PressureSensor, Pump, QuantifiableProperty
 from plumb.watr.asm2d import (
     AerobicDesign,
     AerobicStage,
@@ -317,6 +322,75 @@ def test_scalar_capabilities_and_aspects_are_consistent_on_all_subjects(
     assert getattr(prop, "has_unit") is units.PA
     assert getattr(prop, "has_aspect") == [enums.values.Aspect_Nominal]
     assert model["pressure"] is prop
+
+
+@pytest.mark.parametrize(
+    "subject", ["entity", "port", "connection", "named-point", "loaded-named-point"]
+)
+def test_attachments_stay_on_the_requested_subject(subject):
+    target: Entity | PortHandle | ConnectionHandle | PointRef
+    with Model("urn:test:attachments#") as model:
+        pump = RecyclePump("pump")
+        if subject == "connection":
+            other = RecyclePump("other")
+            target = connect(pump.outlet, other.inlet, name="supply")
+        elif subject == "port":
+            target = Equipment("equipment").port(
+                "sample", direction="out", medium=enums.values.Fluid_Water
+            )
+            connect(target, pump.inlet, name="sample-supply")
+        elif subject in {"named-point", "loaded-named-point"}:
+            if subject == "loaded-named-point":
+                model = Model.from_graph(
+                    model.graph(), registries=RecyclePump.meta.registry
+                )
+                pump = cast(RecyclePump, model["pump"])
+            target = pump.outlet
+        else:
+            target = pump
+
+    scalar = target.quantity(
+        "scalar", 100.0, unit=units.PA, kind=quantity_kinds.Pressure
+    )
+    sensor = target.sensor(
+        "sensor",
+        kind=quantity_kinds.Pressure,
+        sensor_class=PressureSensor,
+        value=Q(100.0, units.PA),
+        label="Pressure reading",
+    )
+    typed = target.apply_properties(PressureState(pressure=101325.0))["pressure"]
+
+    snapshot = model.resolve()
+    if isinstance(target, ConnectionHandle):
+        location = snapshot.connection(target)
+    elif isinstance(target, PointRef):
+        location = snapshot.point(target)
+    else:
+        location = snapshot[target.name]
+    reading = snapshot[sensor.name]
+    assert isinstance(reading, PressureSensor)
+    assert reading.label == "Pressure reading"
+    assert reading.has_observation_location is location
+    assert {prop.name for prop in location.has_property} == {
+        scalar.name,
+        "sensor-value",
+        typed.name,
+    }
+    assert reading.observes is snapshot["sensor-value"]
+
+
+def test_attachment_errors_identify_unsupported_equipment():
+    with Model("urn:test:unsupported-attachments#") as model:
+        target = BrickEquipment("equipment")
+
+    with pytest.raises(TypeError, match="cannot be a sensor's observation location"):
+        target.sensor("sensor", kind=quantity_kinds.Pressure, unit=units.PA)
+    with pytest.raises(TypeError, match="does not support has_property"):
+        target.quantity("scalar", 100.0, kind=quantity_kinds.Pressure, unit=units.PA)
+    with pytest.raises(TypeError, match="has no has_property relation"):
+        target.apply_properties(PressureState(pressure=101325.0))
+    assert list(model) == [target]
 
 
 class RawWater(PropertySchema):
