@@ -202,4 +202,4 @@ requests fresh allocation while preserving shape limits.
 ## Later phases
 
 - BuildingMOTIF templates as generated subclasses; `as_template()` export;
-- blank-node hydration and refresh after direct rdflib mutations.
+- refresh after direct external rdflib mutations.

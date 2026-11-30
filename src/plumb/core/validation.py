@@ -19,7 +19,7 @@ import sys
 from typing import TYPE_CHECKING, Any
 
 import rdflib
-from rdflib import RDF
+from rdflib import BNode, RDF
 from rdflib.namespace import SH
 
 from .terms import TermValue, local_name
@@ -247,7 +247,13 @@ def _issues_from_report(
         severity = report.value(result, SH.resultSeverity)
         path = report.value(result, SH.resultPath)
         messages = [str(m) for m in report.objects(result, SH.resultMessage)]
-        focus_iri = str(focus) if focus is not None else None
+        focus_iri = (
+            focus.n3()
+            if isinstance(focus, BNode)
+            else str(focus)
+            if focus is not None
+            else None
+        )
         entity = model._by_iri.get(focus_iri) if focus_iri else None
         if entity is None and focus_iri and fallback is not None:
             entity = fallback._by_iri.get(focus_iri)

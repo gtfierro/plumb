@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING, Any, Callable, Iterable, Iterator, Mapping, Ty
 from urllib.parse import quote
 
 import rdflib
-from rdflib import OWL, RDF, RDFS, Literal, URIRef
+from rdflib import BNode, OWL, RDF, RDFS, Literal, URIRef
 
 from .. import terms223
 from .errors import ModelingError
@@ -323,7 +323,7 @@ class Model:
         dependencies: dict[str, str | None],
     ) -> Iterator[tuple[Any, Any, Any]]:
         """Yield managed RDF and collect the vocabularies it uses."""
-        subject = URIRef(entity._iri)
+        subject = _entity_node(entity)
         if predicate is None or predicate == str(RDF.type):
             _collect_class_dependencies(type(entity), dependencies)
             yield subject, RDF.type, URIRef(entity._classinfo_effective().iri)
@@ -888,16 +888,22 @@ def _import_triples(
             yield dependency, OWL.versionInfo, Literal(version)
 
 
-def _property_node(kind: str, value: Any) -> URIRef | Literal:
+def _entity_node(entity: Any) -> URIRef | BNode:
+    """RDF subject/object node for ``entity`` (preserving loaded blank nodes)."""
+    node = getattr(entity, "_node", None)
+    return node if node is not None else URIRef(entity._iri)
+
+
+def _property_node(kind: str, value: Any) -> URIRef | BNode | Literal:
     if kind == "class":
         return URIRef(value.meta.iri)
     if kind == "object":
-        return URIRef(value.iri if hasattr(value, "iri") else value._iri)
+        return URIRef(value.iri) if hasattr(value, "iri") else _entity_node(value)
     if kind in {"enum", "term"}:
         return URIRef(value.iri)
     if kind == "value":
         if hasattr(value, "_iri"):
-            return URIRef(value._iri)
+            return _entity_node(value)
         if hasattr(value, "iri"):
             return URIRef(value.iri)
     return Literal(value)

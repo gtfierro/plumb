@@ -647,3 +647,53 @@ def test_loaded_model_binds_readable_prefixes_for_newly_added_vocabularies():
     prefixes = {prefix: str(ns) for prefix, ns in out.namespaces()}
     assert prefixes.get("watr") == "https://watermetadata.org/ontology/watr#"
     assert prefixes.get("ex") == str(EX)
+
+
+def test_from_graph_hydrates_typed_blank_nodes_and_preserves_bnode_identity():
+    source = Graph()
+    inline_sensor = BNode()
+    untyped_bnode = BNode()
+    source.add((EX.meter, RDF.type, TOY.Meter))
+    source.add((EX.meter, TOY.hasPoint, inline_sensor))
+    source.add((inline_sensor, RDF.type, TOY.Sensor))
+    source.add((inline_sensor, RDFS.comment, Literal("inline sensor")))
+    source.add((untyped_bnode, EX.note, Literal("untyped")))
+
+    model = Model.from_graph(source, registries=toy.Meter.meta.registry)
+    meter = model["meter"]
+    assert isinstance(meter, toy.Meter)
+    (sensor,) = list(meter.has_point)
+    assert isinstance(sensor, toy.Sensor)
+    assert sensor.comment == "inline sensor"
+    # Untyped blank nodes are not hydrated as entities but stay in the graph.
+    assert len(model) == 2
+
+    sensor.comment = "updated inline"
+    out = model.graph()
+    assert (EX.meter, TOY.hasPoint, inline_sensor) in out
+    assert (inline_sensor, RDFS.comment, Literal("updated inline")) in out
+    assert (inline_sensor, RDFS.comment, Literal("inline sensor")) not in out
+    assert (untyped_bnode, EX.note, Literal("untyped")) in out
+
+    # Snapshots preserve hydrated blank nodes and their edited properties.
+    resolved = model.resolve()
+    assert resolved[sensor.name].comment == "updated inline"
+    assert (inline_sensor, RDFS.comment, Literal("updated inline")) in resolved.graph()
+
+    # SHACL validation runs cleanly on graphs containing hydrated blank nodes
+    # (note: shifty relabels BNodes across the RDF boundary, so focus is a BNode).
+    shapes = Graph().parse(
+        data="""
+            @prefix sh: <http://www.w3.org/ns/shacl#> .
+            @prefix toy: <urn:toy#> .
+            @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+            toy:SensorShape a sh:NodeShape ;
+                sh:targetClass toy:Sensor ;
+                sh:property [ sh:path rdfs:label ; sh:minCount 1 ] .
+        """,
+        format="turtle",
+    )
+    report = model.validate(shapes=shapes, infer=False)
+    assert not report
+    assert report.violations[0].focus is not None
+    assert report.violations[0].focus.startswith("_:")

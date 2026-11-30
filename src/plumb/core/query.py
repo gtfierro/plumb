@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from urllib.parse import unquote
 
 import rdflib
-from rdflib import RDF, RDFS, OWL, Literal, URIRef
+from rdflib import BNode, OWL, RDF, RDFS, Literal, URIRef
 
 from .entity import Entity
 from .errors import ModelingError
@@ -78,13 +78,20 @@ def load_graph(
     _add_triples(model._loaded_triples, graph)
     model._loaded_namespaces = namespaces
     model._loaded_registries = registry_list
-    by_node: dict[URIRef, Entity] = {}
+    by_node: dict[URIRef | BNode, Entity] = {}
 
     # Allocate resources first so forward and cyclic links reuse the same object.
-    subjects = sorted(set(graph.subjects(RDF.type)), key=str)
+    # Named resources (URIRef) are hydrated first so auto-named blank nodes
+    # never steal a named entity's local name.
+    subjects = sorted(
+        (
+            subject
+            for subject in set(graph.subjects(RDF.type))
+            if isinstance(subject, (URIRef, BNode))
+        ),
+        key=lambda node: (isinstance(node, BNode), str(node)),
+    )
     for subject in subjects:
-        if not isinstance(subject, URIRef):
-            continue
         candidates: list[type[Entity]] = []
         for rdf_type in graph.objects(subject, RDF.type):
             if (candidate := symbols.by_iri.get(str(rdf_type))) is not None:
@@ -99,12 +106,21 @@ def load_graph(
         entity._comment = str(comment_node) if comment_node is not None else None
         entity._data = {}
         entity._named_points = {}
-        name = _local_name(str(subject))
+        if isinstance(subject, BNode):
+            # Blank nodes have no IRI; retain the exact BNode on _node so edits
+            # update and serialize the original blank node instead of minting a
+            # bogus URIRef("_:...").
+            entity._node = subject
+            key = subject.n3()
+            name = model._auto_name(entity_type)
+        else:
+            key = str(subject)
+            name = _local_name(key)
         if entity._label is None:
             entity._label = name
-        model._bind_loaded(entity, str(subject), name)
+        model._bind_loaded(entity, key, name)
         by_node[subject] = entity
-        managed = model._managed_triples.setdefault(str(subject), set())
+        managed = model._managed_triples.setdefault(key, set())
         managed.add((subject, RDF.type, URIRef(entity_type.meta.iri)))
         if label_node is not None:
             managed.add((subject, RDFS.label, label_node))
@@ -112,6 +128,7 @@ def load_graph(
             managed.add((subject, RDFS.comment, comment_node))
 
     for subject, entity in by_node.items():
+        subject_key = entity._iri
         specs = {
             spec.predicate: spec for spec in type(entity)._effective_specs().values()
         }
@@ -149,7 +166,7 @@ def load_graph(
             # Manage only accepted values. Permissive loading may leave extra
             # scalar values in RDF; later edits must preserve those extras.
             for value in accepted_nodes[:managed_count]:
-                model._managed_triples[str(subject)].add(
+                model._managed_triples[subject_key].add(
                     (subject, URIRef(predicate), value)
                 )
 
@@ -189,7 +206,7 @@ def _used_symbol_iris(
     """Find used class and enum identities for automatic schema selection."""
     used: set[str] = set()
     for subject, node in graph.subject_objects(RDF.type):
-        if not isinstance(subject, URIRef) or not isinstance(node, URIRef):
+        if not isinstance(subject, (URIRef, BNode)) or not isinstance(node, URIRef):
             continue
         iri = str(node)
         used.add(iri)
@@ -279,7 +296,7 @@ def _read_graph(source: rdflib.Graph | str | Path) -> rdflib.Graph:
 
 
 def _most_specific(
-    subject: URIRef,
+    subject: URIRef | BNode,
     candidates: list[type[Entity]],
     *,
     strict: bool,
@@ -321,7 +338,7 @@ def _convert_value(
     value: rdflib.term.Node,
     spec: PropertySpec,
     registry: Registry,
-    by_node: Mapping[URIRef, Entity],
+    by_node: Mapping[URIRef | BNode, Entity],
     *,
     strict: bool,
 ) -> object:
@@ -331,12 +348,13 @@ def _convert_value(
         return _bad_value(value, spec, "an RDF literal", strict=strict)
 
     if spec.kind == "object":
-        if isinstance(value, URIRef):
+        if isinstance(value, (URIRef, BNode)):
             if value in by_node:
                 return by_node[value]
-            compiled = _reference_terms().get(str(value))
-            if compiled is not None:
-                return compiled
+            if isinstance(value, URIRef):
+                compiled = _reference_terms().get(str(value))
+                if compiled is not None:
+                    return compiled
             return _bad_value(
                 value,
                 spec,
@@ -377,10 +395,11 @@ def _convert_value(
 
     if isinstance(value, Literal):
         return value
-    if isinstance(value, URIRef):
+    if isinstance(value, (URIRef, BNode)):
         if value in by_node:
             return by_node[value]
-        return _term(graph, value)
+        if isinstance(value, URIRef):
+            return _term(graph, value)
     return _bad_value(value, spec, "a literal or named RDF resource", strict=strict)
 
 
