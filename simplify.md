@@ -136,10 +136,44 @@ explicitly or inspect the resolved snapshot. [Eager creation](src/plumb/connect2
 
 | Area | Proposed change | Evidence needed to proceed |
 | --- | --- | --- |
-| Constructor rollback | Reassess after the point prototype. The working-tree experiment adds 104 net handwritten production lines and retains both an undo log and whole-model backups. Use discard-and-rebuild for work Plumb owns, as resolution already does. | Establish which operations still require recovery on the same live objects. Existing tests catch inner failures, keep working, and verify inverse links and object identity. Giving up that guarantee would require an explicit fresh-build contract. Retrying user callbacks can repeat external side effects. [Model transactions](src/plumb/core/model.py) · [Lifecycle tests](tests/test_lifecycle.py) |
+| Constructor rollback | **Complete.** Retain whole-model backups for live authoring. Discard failed unpublished snapshot builds. | The undo-log experiment speeds up Brick construction but misses writes that today's authoring path restores. [Results](#constructor-rollback) |
 | Compiler output | Give package assembly one owner for the emitted shapes, their digest, and companion exports. Configuration compilation currently serializes shapes for hashing, and its caller serializes them again for output. | Hash the exact bytes written. Verify deterministic regeneration, symbol exports, and support reports through both compiler front ends. [Compiler entry point](src/plumb/gen/__init__.py) · [Configuration compiler](src/plumb/gen/configurations.py) · [Regeneration guide](docs/codegen.md) |
 | Loaded RDF | Consider making `from_graph()` import an owned graph and applying predicate-level edits when exporting. This could remove synchronization and rollback against a caller-owned graph. | Demonstrate a net deletion and exact RDF round trips, including language tags, original IRIs, unknown triples, inverse edits, and imports. Callers retaining the input graph would need `model.graph()` to see edits. [Load and save contract](docs/book/how-to/save-and-load.md) · [Graph edits](src/plumb/core/model.py) |
 | Solver cache | Keep component reuse for now. A cache keyed by model revision could remove roughly 80 lines that fingerprint solver inputs. | Revisit if the maintenance cost grows or representative workloads change. After a connection-label edit, revision-wide recomputation increased median resolution from 3 to 79 ms for air and from 7 to 190 ms for reverse osmosis in the review probe. [Cache implementation](src/plumb/solver223.py) · [Reuse tests](tests/test_lifecycle.py) |
+
+### Constructor rollback
+
+Live authoring needs to recover on the original objects. Constructor arguments
+can run code that catches an inner failure and keeps working. A failed outer
+constructor must then restore inverse links on the same entities and RDF in the
+same caller-owned graph. A `model.system()` block can also edit existing members,
+and property attachment and `connect(..., ports="new")` can modify the live model
+before a later step fails. Resolution already skips backups while populating
+its unpublished snapshot because a failed build can be discarded as a unit.
+
+The undo-log experiment adds 104 net handwritten production lines and keeps
+whole-model backups for compound operations and domain hooks. It restored
+inverse links and the cached snapshot in the probes. A failed constructor still
+left a direct RDF write and a `model.imports` edit made by its relation iterable.
+A separate probe left a retained port's `label` and `roles` changed. The current
+backup restores those values. Adding another editable port field today relies
+on the handle backup. The experiment would also need a tracked setter for it.
+Replaying the iterable could repeat any external effects it performed.
+
+Median milliseconds from nine fresh models per workload on Python 3.14.2.
+The failed Brick constructor first writes an inverse feed, then fails a range
+check on `has_part`. The loaded timings exclude graph creation and hydration.
+
+| Workload | Construction, current → experiment (ms) | Failed construction and recovery, current → experiment (ms) |
+| --- | ---: | ---: |
+| Add 500 linked Brick entities | 768.6 → 66.2 | 3.15 → 0.096 |
+| Add 100 linked Brick entities to a 500-entity loaded graph | 403.5 → 21.4 | 14.66 → 0.188 |
+| Construct 60 S223 fans and their eager points | 21.1 → 21.0 | — |
+
+Keep the current live recovery contract. The nested-constructor regression
+checks authored and loaded models, including a successful write between a
+caught inner failure and the outer failure. [Model transactions](src/plumb/core/model.py) ·
+[Lifecycle tests](tests/test_lifecycle.py)
 
 For each implementation, run the focused behavior tests, then
 `uv run pytest`, `uv run ruff check src tests examples`, and

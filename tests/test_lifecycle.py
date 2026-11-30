@@ -3,7 +3,7 @@
 import pytest
 import subprocess
 import sys
-from rdflib import BNode, Graph, Literal, RDF, URIRef
+from rdflib import BNode, Graph, Literal, OWL, RDF, RDFS, URIRef, XSD
 import toy
 
 from plumb import Model, ModelingError
@@ -165,6 +165,74 @@ def test_failed_constructor_restores_revision_cache_names_and_inverse_links():
         assert model.resolve() is snapshot
         assert not list(existing.fed_by)
         assert toy.Fan().name == "fan_1"
+
+
+@pytest.mark.parametrize("loaded", [False, True])
+def test_failed_constructor_unwinds_nested_writes_and_restores_existing_state(loaded):
+    from plumb.core import ClassInfo, OntologyInfo, Registry
+
+    ontology = OntologyInfo("Extra sensors", "urn:extra:sensors", "1")
+    registry = Registry(ontology)
+
+    class ExtraSensor(toy.Sensor):
+        _classinfo = ClassInfo("urn:extra:sensors#Sensor", ontology, registry)
+
+    model = Model("urn:nested#")
+    with model:
+        fan = toy.Fan("fan", rated_power=7.5, comment="Original")
+        toy.Fan("upstream-1", feeds=[fan])
+        toy.Fan("upstream-2", feeds=[fan])
+
+    graph = None
+    if loaded:
+        graph = model.graph()
+        fan_iri = URIRef(fan.meta.instance_iri)
+        graph.set((fan_iri, RDFS.label, Literal("Ventilateur", lang="fr")))
+        graph.set(
+            (fan_iri, URIRef("urn:toy#ratedPower"), Literal(7.5, datatype=XSD.float))
+        )
+        graph.add((fan_iri, URIRef("urn:unmodeled"), Literal("Preserve")))
+        graph.add((URIRef(model.ontology_iri), OWL.imports, URIRef("urn:manual")))
+        model = Model.from_graph(graph, registries=toy.Fan.meta.registry)
+        fan = model["fan"]
+        assert isinstance(fan, toy.Fan)
+    original = set(model.graph())
+    inverse = fan.fed_by
+    original_links = list(inverse)
+    before = model.resolve()
+    original_entities = tuple(model)
+
+    def feeds():
+        checkpoint = model.resolve()
+        with pytest.raises(ModelingError, match="missing required"):
+            toy.Meter(feeds=[fan], model=model)
+        assert model.resolve() is checkpoint
+        assert isinstance(model["meter_1"], toy.Meter)
+        with pytest.raises(KeyError):
+            model["meter_2"]
+        assert list(inverse) == original_links
+        assert ExtraSensor(model=model).name == "extra_sensor_1"
+        fan.comment = "Edit inside the outer constructor"
+        assert model.resolve()["fan"].comment == "Edit inside the outer constructor"
+        yield fan
+
+    with pytest.raises(ModelingError, match="missing required"):
+        toy.Meter(feeds=feeds(), model=model)
+
+    assert tuple(model) == original_entities
+    assert fan.fed_by is inverse
+    assert list(inverse) == original_links
+    assert fan.comment == "Original"
+    assert model.resolve() is before
+    assert set(model.graph()) == original
+    if graph is not None:
+        assert set(graph) == original
+
+    assert ExtraSensor(model=model).name == "extra_sensor_1"
+    point = toy.Sensor(model=model)
+    assert toy.Meter(has_point=[point], model=model).name == "meter_1"
+    if graph is not None:
+        assert (URIRef(model.ontology_iri), OWL.imports, URIRef(ontology.iri)) in graph
 
 
 def test_snapshots_reject_foreign_handles_even_when_identifiers_match():
