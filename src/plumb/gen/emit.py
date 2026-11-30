@@ -17,6 +17,7 @@ from __future__ import annotations
 from dataclasses import replace
 from collections.abc import Callable, Iterable, Mapping
 
+from .constraints import QUDT_TERM_PREDICATES
 from .overlays import ResolvedBindings
 from .ir import CPConstraintIR, CPSlotIR, ClassIR, PropIR, SchemaIR
 from rdflib import Literal, URIRef
@@ -491,11 +492,7 @@ def range_annotation(
         or entity_base
     )
     if prop.kind == "object" and (
-        prop.predicate
-        in {
-            "http://qudt.org/schema/qudt/hasUnit",
-            "http://qudt.org/schema/qudt/hasQuantityKind",
-        }
+        prop.predicate in QUDT_TERM_PREDICATES
         or any(
             isinstance(value, URIRef)
             for value in (

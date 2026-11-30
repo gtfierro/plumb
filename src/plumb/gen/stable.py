@@ -23,7 +23,8 @@ from rdflib import RDF, BNode, Literal, URIRef
 from rdflib.namespace import SH
 from rdflib.term import Node
 
-_PREFIX_CHARS = re.compile(r"[^A-Za-z0-9_-]")
+from ..core.terms import namespace_stem, split_namespace
+
 _AUTO_PREFIX = re.compile(r"^(ns|default)\d+$")
 _SOURCE_GROUP = re.compile(r"^(b[0-9a-f]{24})(?:_\d+)?$")
 
@@ -182,15 +183,11 @@ def _bind_stable_prefixes(out: rdflib.Graph, source: rdflib.Graph) -> None:
     for _s, p, o in out:
         for term in (p, o):
             if isinstance(term, URIRef):
-                for sep in ("#", "/"):
-                    if sep in term:
-                        used.add(term.rsplit(sep, 1)[0] + sep)
-                        break
+                ns = split_namespace(str(term))
+                if ns is not None:
+                    used.add(ns)
     for ns in sorted(used - bound):
-        segment = ns.rstrip("#/").rsplit("/", 1)[-1]
-        stem = _PREFIX_CHARS.sub("", segment).lower().strip("-")
-        if not stem or not stem[0].isalpha():
-            stem = "ns"
+        stem = namespace_stem(ns)
         prefix, index = stem, 2
         while prefix in taken:
             prefix = f"{stem}{index}"

@@ -25,6 +25,7 @@ from rdflib import OWL, RDF, RDFS, Literal, URIRef
 
 from .. import terms223
 from .errors import ModelingError
+from .terms import namespace_stem, split_namespace
 
 if TYPE_CHECKING:
     from .entity import Entity
@@ -791,8 +792,6 @@ _WELL_KNOWN_PREFIXES = {
     terms223.NS: "s223",
 }
 
-_PREFIX_CHARS = re.compile(r"[^A-Za-z0-9_-]")
-
 
 def _bind_prefixes(
     graph: rdflib.Graph,
@@ -819,36 +818,19 @@ def _bind_prefixes(
             continue
         for term in (predicate, obj):
             if isinstance(term, URIRef):
-                ns = _split_namespace(str(term))
+                ns = split_namespace(str(term))
                 if ns is not None:
                     used.add(ns)
     for prefix, ns in declared.items():
         graph.bind(prefix, ns, replace=True)
     for ns in sorted(used - bound):
-        stem = _WELL_KNOWN_PREFIXES.get(ns) or _namespace_stem(ns)
+        stem = _WELL_KNOWN_PREFIXES.get(ns) or namespace_stem(ns)
         prefix, index = stem, 2
         while prefix in taken:
             prefix = f"{stem}{index}"
             index += 1
         taken.add(prefix)
         graph.bind(prefix, ns, replace=True)
-
-
-def _namespace_stem(namespace: str) -> str:
-    """Prefix candidate from a namespace's final non-empty path segment."""
-    segment = namespace.rstrip("#/").rsplit("/", 1)[-1]
-    stem = _PREFIX_CHARS.sub("", segment).lower().strip("-")
-    if not stem or not stem[0].isalpha():
-        return "ns"
-    return stem
-
-
-def _split_namespace(class_iri: str) -> str | None:
-    """Namespace part of a class IRI (up to and including '#' or last '/')."""
-    for sep in ("#", "/"):
-        if sep in class_iri:
-            return class_iri.rsplit(sep, 1)[0] + sep
-    return None
 
 
 def _collect_class_dependencies(

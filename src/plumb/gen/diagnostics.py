@@ -18,7 +18,7 @@ from rdflib.term import Node
 from rdflib.compare import to_canonical_graph
 
 from .. import terms223
-from .constraints import DATATYPES
+from .constraints import DATATYPES, QUDT_TERM_PREDICATES
 from .ir import ClassIR, PropIR
 from .stable import source_id
 
@@ -131,83 +131,20 @@ def support_report(
             if parameter == SH.property:
                 walk(target, value, props, quantity=quantity)
                 continue
-            enforcement = ["validation"]
-            reason = "Outside this generated projection; retained for SHACL validation."
-            if projected and prop is not None:
-                if parameter == SH.minCount and prop.required:
-                    enforcement = ["constructor", "validation"]
-                    reason = "Minimum checked at constructor completion and graph validation."
-                elif parameter == SH.maxCount:
-                    enforcement = ["runtime", "validation"]
-                    reason = "Effective upper bound checked before mutation."
-                elif parameter == SH["class"] and any(
-                    str(value) in group for group in prop.range_groups
-                ):
-                    enforcement = ["runtime", "validation"]
-                    reason = "Semantic class-range projection."
-                elif (
-                    parameter == SH.datatype
-                    and isinstance(value, URIRef)
-                    and value in DATATYPES
-                ):
-                    enforcement = ["runtime", "validation"]
-                    reason = "Python type projection; exact RDF datatype remains a validation check."
-                elif parameter == SH.hasValue and value in prop.required_values:
-                    enforcement = ["constructor", "runtime", "validation"]
-                    reason = "Required member inserted and protected against mutation."
-                elif parameter == SH.defaultValue and value in prop.default_values:
-                    enforcement = ["constructor"]
-                    reason = (
-                        "Replaceable authoring default; no graph validity requirement."
-                    )
-                elif parameter == SH["in"] and prop.choices is not None:
-                    enforcement = ["runtime", "validation"]
-                    reason = "Finite choices intersected with inherited choices."
-                elif parameter == SH["or"] and prop.range_groups:
-                    enforcement = ["runtime", "validation"]
-                    reason = "Necessary class-range projection; the full boolean constraint remains in validation."
-                elif parameter == SH.minCount:
-                    reason = "Minimum retained for graph validation to permit staged authoring."
-            if parameter in {SH.node, SH["and"]}:
-                reason = "Conjunctive property projections are listed separately below this source shape."
             slot = (
                 direct_slots.get((target, source_id(owner)))
                 if owner is not None
                 else None
             )
-            if slot is not None and parameter in {
-                SH.qualifiedMinCount,
-                SH.qualifiedMaxCount,
-                SH.qualifiedValueShape,
-            }:
-                if slot["support"] == "solver":
-                    enforcement = ["solver", "validation"]
-                    reason = "S223 connection projection; see connections for expression and assertion scope."
-                else:
-                    reason = str(slot.get("reason") or reason)
-            if quantity is not None:
-                local = str(path)
-                if local == terms223.HAS_VALUE.iri and parameter in {
-                    SH.minInclusive,
-                    SH.maxInclusive,
-                    SH["in"],
-                    SH.hasValue,
-                    SH.defaultValue,
-                    SH.datatype,
-                    SH.minCount,
-                    SH.maxCount,
-                }:
-                    enforcement = ["constructor", "runtime", "validation"]
-                    reason = "Scalar quantity projection; see quantities for numeric checks and defaults."
-                elif local in {
-                    "http://qudt.org/schema/qudt/hasUnit",
-                    "http://qudt.org/schema/qudt/hasQuantityKind",
-                } and parameter in {SH.hasValue, SH.defaultValue, SH["in"]}:
-                    enforcement = ["constructor", "runtime", "validation"]
-                    reason = "Quantity kind/unit projection; see quantities for fixed and replaceable values."
-            if target in profile_targets:
-                enforcement = ["validation"]
-                reason = "Model-scoped profile constraint on a canonical imported class; checked by SHACL validation."
+            enforcement, reason = _classify_constraint(
+                parameter,
+                value,
+                path=path,
+                prop=prop if projected else None,
+                slot=slot,
+                quantity=quantity,
+                is_profile=target in profile_targets,
+            )
             records.append(
                 {
                     "target": target,
@@ -275,6 +212,102 @@ def support_report(
         )
         + "\n"
     )
+
+
+_QUALIFIED_PARAMS = frozenset(
+    {SH.qualifiedMinCount, SH.qualifiedMaxCount, SH.qualifiedValueShape}
+)
+_QUANTITY_VALUE_PARAMS = frozenset(
+    {
+        SH.minInclusive,
+        SH.maxInclusive,
+        SH["in"],
+        SH.hasValue,
+        SH.defaultValue,
+        SH.datatype,
+        SH.minCount,
+        SH.maxCount,
+    }
+)
+_QUANTITY_TERM_PARAMS = frozenset({SH.hasValue, SH.defaultValue, SH["in"]})
+
+
+def _classify_constraint(
+    parameter: Node,
+    value: Node,
+    *,
+    path: Node | None,
+    prop: PropIR | None,
+    slot: dict[str, Any] | None,
+    quantity: dict[str, Any] | None,
+    is_profile: bool,
+) -> tuple[list[str], str]:
+    """Map one SHACL parameter/value to its generated enforcement stages.
+
+    Only claims ``constructor``, ``runtime``, or ``solver`` when the compiled
+    projection actually implements the check; everything else stays
+    ``["validation"]`` so ``plumb diff --check`` can flag regressions honestly.
+    """
+    if is_profile:
+        return (
+            ["validation"],
+            "Model-scoped profile constraint on a canonical imported class; "
+            "checked by SHACL validation.",
+        )
+    enforcement = ["validation"]
+    reason = "Outside this generated projection; retained for SHACL validation."
+    if prop is not None:
+        if parameter == SH.minCount and prop.required:
+            enforcement = ["constructor", "validation"]
+            reason = "Minimum checked at constructor completion and graph validation."
+        elif parameter == SH.maxCount:
+            enforcement = ["runtime", "validation"]
+            reason = "Effective upper bound checked before mutation."
+        elif parameter == SH["class"] and any(
+            str(value) in group for group in prop.range_groups
+        ):
+            enforcement = ["runtime", "validation"]
+            reason = "Semantic class-range projection."
+        elif (
+            parameter == SH.datatype
+            and isinstance(value, URIRef)
+            and value in DATATYPES
+        ):
+            enforcement = ["runtime", "validation"]
+            reason = (
+                "Python type projection; exact RDF datatype remains a validation check."
+            )
+        elif parameter == SH.hasValue and value in prop.required_values:
+            enforcement = ["constructor", "runtime", "validation"]
+            reason = "Required member inserted and protected against mutation."
+        elif parameter == SH.defaultValue and value in prop.default_values:
+            enforcement = ["constructor"]
+            reason = "Replaceable authoring default; no graph validity requirement."
+        elif parameter == SH["in"] and prop.choices is not None:
+            enforcement = ["runtime", "validation"]
+            reason = "Finite choices intersected with inherited choices."
+        elif parameter == SH["or"] and prop.range_groups:
+            enforcement = ["runtime", "validation"]
+            reason = "Necessary class-range projection; the full boolean constraint remains in validation."
+        elif parameter == SH.minCount:
+            reason = "Minimum retained for graph validation to permit staged authoring."
+    if parameter in {SH.node, SH["and"]}:
+        reason = "Conjunctive property projections are listed separately below this source shape."
+    if slot is not None and parameter in _QUALIFIED_PARAMS:
+        if slot["support"] == "solver":
+            enforcement = ["solver", "validation"]
+            reason = "S223 connection projection; see connections for expression and assertion scope."
+        else:
+            reason = str(slot.get("reason") or reason)
+    if quantity is not None:
+        local = str(path)
+        if local == terms223.HAS_VALUE.iri and parameter in _QUANTITY_VALUE_PARAMS:
+            enforcement = ["constructor", "runtime", "validation"]
+            reason = "Scalar quantity projection; see quantities for numeric checks and defaults."
+        elif local in QUDT_TERM_PREDICATES and parameter in _QUANTITY_TERM_PARAMS:
+            enforcement = ["constructor", "runtime", "validation"]
+            reason = "Quantity kind/unit projection; see quantities for fixed and replaceable values."
+    return enforcement, reason
 
 
 def _value_key(

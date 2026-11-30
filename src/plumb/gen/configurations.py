@@ -222,12 +222,108 @@ def _optional_float(value: Any) -> float | None:
     return float(value) if value is not None else None
 
 
+def _make_is_a(graph: rdflib.Graph, dependency: Symbols) -> Any:
+    """Build a cached semantic ``is_a(child, ancestor)`` predicate for configs.
+
+    Combines imported class/enum ancestry from ``dependency`` with local
+    ``rdfs:subClassOf`` edges in ``graph`` while indexing dependency enum names
+    once rather than rebuilding the lookup table per traversal step.
+    """
+    enum_by_name = {item.name: item.iri for item in dependency.enums.values()}
+
+    def is_a(child: str, ancestor: str) -> bool:
+        pending = [URIRef(child)]
+        seen: set[str] = set()
+        while pending:
+            node = pending.pop()
+            key = str(node)
+            if key == ancestor:
+                return True
+            if key in seen:
+                continue
+            seen.add(key)
+            symbol = dependency.classes.get(key)
+            if symbol is not None and ancestor in symbol.ancestor_iris:
+                return True
+            enum = dependency.enums.get(key)
+            if enum is not None:
+                pending.extend(URIRef(enum_by_name[name]) for name in enum.parents)
+            pending.extend(
+                parent
+                for parent in graph.objects(node, RDFS.subClassOf)
+                if isinstance(parent, URIRef)
+            )
+        return False
+
+    return is_a
+
+
+def _extract_named_points(
+    graph: rdflib.Graph,
+    props: list[rdflib.term.Node],
+    dependency: Symbols,
+) -> tuple[list[PointIR], int | None]:
+    """Extract named point declarations and total port cap from ``hasConnectionPoint`` shapes."""
+    unqualified = [
+        prop for prop in props if graph.value(prop, SH.qualifiedValueShape) is None
+    ]
+    _, maximum_ports = cardinality(graph, unqualified)
+    points: list[PointIR] = []
+    for prop in props:
+        qualified = graph.value(prop, SH.qualifiedValueShape)
+        if qualified is None:
+            continue
+        cp_class = _one(graph, qualified, SH["class"])
+        cp_symbol = dependency.classes.get(str(cp_class))
+        direction = (
+            adapter.direction(
+                graph,
+                cp_class,
+                imported_ancestors=cp_symbol.ancestor_iris if cp_symbol else (),
+            )
+            if isinstance(cp_class, URIRef)
+            else None
+        )
+        fields = _fields(graph, qualified)
+        medium = _value(graph, fields.get(str(_HAS_MEDIUM), []), SH.hasValue)
+        label = _value(graph, fields.get(str(RDFS.label), []), SH.hasValue)
+        count = _one(graph, prop, SH.qualifiedMinCount)
+        maximum = _one(graph, prop, SH.qualifiedMaxCount)
+        # Named ports require fixed RDF facts that hydration can match uniquely.
+        if (
+            direction is None
+            or medium is None
+            or count is None
+            or count != maximum
+            or int(str(count)) < 1
+        ):
+            raise ValueError(
+                f"{prop}: named ports need a direction, exact medium, and exact count"
+            )
+        if str(cp_class) not in dependency.classes:
+            raise ValueError(f"{prop}: unlinked point class {cp_class}")
+        points.append(
+            PointIR(
+                _name(graph, prop, "port"),
+                str(prop),
+                direction,
+                str(medium),
+                str(label) if label is not None else None,
+                int(str(count)),
+                dependency.classes[str(cp_class)].name,
+            )
+        )
+    return points, maximum_ports
+
+
 def _configuration(
     graph: rdflib.Graph,
     iri: URIRef,
     dependency: Symbols,
     known: dict[str, ClassIR],
     local_names: dict[str, str],
+    *,
+    is_a: Any,
 ) -> ClassIR:
     parents = list(graph.objects(iri, RDFS.subClassOf))
     if len(parents) != 1:
@@ -242,89 +338,16 @@ def _configuration(
     by_predicate = {spec.predicate: spec for spec in specs.values()}
     names = {key: cls.name for key, cls in dependency.classes.items()} | local_names
 
-    def is_a(child: str, ancestor: str) -> bool:
-        pending = [URIRef(child)]
-        seen = set()
-        while pending:
-            node = pending.pop()
-            key = str(node)
-            if key == ancestor:
-                return True
-            if key in seen:
-                continue
-            seen.add(key)
-            symbol = dependency.classes.get(key)
-            if symbol is not None and ancestor in symbol.ancestor_iris:
-                return True
-            enum = dependency.enums.get(key)
-            if enum is not None:
-                by_name = {item.name: item.iri for item in dependency.enums.values()}
-                pending.extend(URIRef(by_name[name]) for name in enum.parents)
-            pending.extend(
-                parent
-                for parent in graph.objects(node, RDFS.subClassOf)
-                if isinstance(parent, URIRef)
-            )
-        return False
-
     grouped: dict[str, list[rdflib.term.Node]] = {}
     for node in [iri, *sorted(graph.subjects(SH.targetClass, iri), key=str)]:
         for path, props in _fields(graph, node).items():
             grouped.setdefault(path, []).extend(props)
-    points = []
-    maximum_ports = None
+    points: list[PointIR] = []
+    maximum_ports: int | None = None
     for path, props in sorted(grouped.items()):
         if path == str(_HAS_CONNECTION_POINT):
-            unqualified = [
-                prop
-                for prop in props
-                if graph.value(prop, SH.qualifiedValueShape) is None
-            ]
-            _, maximum_ports = cardinality(graph, unqualified)
-            for prop in props:
-                qualified = graph.value(prop, SH.qualifiedValueShape)
-                if qualified is None:
-                    continue
-                cp_class = _one(graph, qualified, SH["class"])
-                cp_symbol = dependency.classes.get(str(cp_class))
-                direction = (
-                    adapter.direction(
-                        graph,
-                        cp_class,
-                        imported_ancestors=cp_symbol.ancestor_iris if cp_symbol else (),
-                    )
-                    if isinstance(cp_class, URIRef)
-                    else None
-                )
-                fields = _fields(graph, qualified)
-                medium = _value(graph, fields.get(str(_HAS_MEDIUM), []), SH.hasValue)
-                label = _value(graph, fields.get(str(RDFS.label), []), SH.hasValue)
-                count = _one(graph, prop, SH.qualifiedMinCount)
-                maximum = _one(graph, prop, SH.qualifiedMaxCount)
-                # Named ports require fixed facts that hydration can match.
-                if (
-                    direction is None
-                    or medium is None
-                    or count is None
-                    or count != maximum
-                    or int(str(count)) < 1
-                ):
-                    raise ValueError(
-                        f"{prop}: named ports need a direction, exact medium, and exact count"
-                    )
-                if str(cp_class) not in dependency.classes:
-                    raise ValueError(f"{prop}: unlinked point class {cp_class}")
-                points.append(
-                    PointIR(
-                        _name(graph, prop, "port"),
-                        str(prop),
-                        direction,
-                        str(medium),
-                        str(label) if label is not None else None,
-                        int(str(count)),
-                        dependency.classes[str(cp_class)].name,
-                    )
-                )
+            extracted, maximum_ports = _extract_named_points(graph, props, dependency)
+            points.extend(extracted)
             continue
         if path in {str(RDFS.label), str(RDFS.comment)}:
             continue
@@ -459,6 +482,7 @@ def compile_configurations(
     if len(set(local_names.values())) != len(local_names):
         raise ValueError("configuration class name collision")
     # Compile parents first so each child receives effective inherited metadata.
+    is_a = _make_is_a(graph, dependency)
     known: dict[str, ClassIR] = {}
     while pending:
         ready = sorted(
@@ -473,7 +497,7 @@ def compile_configurations(
             raise ValueError("cyclic configuration class inheritance")
         for iri in ready:
             known[iri] = _configuration(
-                graph, pending.pop(iri), dependency, known, local_names
+                graph, pending.pop(iri), dependency, known, local_names, is_a=is_a
             )
     configurations = list(known.values())
     local_names = {item.iri: item.name for item in configurations}

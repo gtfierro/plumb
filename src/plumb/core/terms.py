@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
+import re
 from typing import TypeVar
 
 _NodeT = TypeVar("_NodeT")
+_PREFIX_CHARS = re.compile(r"[^A-Za-z0-9_-]")
 
 
 def local_name(iri: str) -> str:
@@ -18,6 +20,28 @@ def local_name(iri: str) -> str:
         if sep in iri:
             return iri.rsplit(sep, 1)[1]
     return iri
+
+
+def split_namespace(iri: str) -> str | None:
+    """Return the namespace portion of ``iri`` (through ``#`` or the last ``/``)."""
+    for sep in ("#", "/"):
+        if sep in iri:
+            return iri.rsplit(sep, 1)[0] + sep
+    return None
+
+
+def namespace_stem(namespace: str) -> str:
+    """Derive a stable, readable prefix stem from a namespace's final path segment.
+
+    Shared by runtime serialization (``core/model.py``) and compiler graph
+    stabilization (``gen/stable.py``) so generated shape bundles and saved
+    models pick identical prefixes for the same vocabularies.
+    """
+    segment = namespace.rstrip("#/").rsplit("/", 1)[-1]
+    stem = _PREFIX_CHARS.sub("", segment).lower().strip("-")
+    if not stem or not stem[0].isalpha():
+        return "ns"
+    return stem
 
 
 def render_tree(

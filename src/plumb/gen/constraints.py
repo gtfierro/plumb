@@ -16,6 +16,10 @@ from rdflib.term import Node
 
 from .ir import PropIR
 
+QUDT_HAS_UNIT = "http://qudt.org/schema/qudt/hasUnit"
+QUDT_HAS_QUANTITY_KIND = "http://qudt.org/schema/qudt/hasQuantityKind"
+QUDT_TERM_PREDICATES = frozenset({QUDT_HAS_UNIT, QUDT_HAS_QUANTITY_KIND})
+
 DATATYPES: dict[URIRef, str] = {
     XSD.string: "str",
     XSD.normalizedString: "str",
