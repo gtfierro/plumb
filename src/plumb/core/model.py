@@ -43,6 +43,7 @@ if TYPE_CHECKING:
 #: The ambient model set by ``with Model(...)`` blocks.
 _current: ContextVar[Model | None] = ContextVar("plumb_model", default=None)
 _EntityT = TypeVar("_EntityT", bound="Entity")
+_MISSING = object()
 type _Triple = tuple[rdflib.term.Node, rdflib.term.Node, rdflib.term.Node]
 type _TriplesByPredicate = dict[rdflib.term.Node, set[_Triple]]
 
@@ -113,8 +114,99 @@ class Model:
         self._loaded_registries: tuple[Registry, ...] = ()
         self._loaded_dependencies: dict[str, str | None] = {}
         self._managed_triples: dict[str, set[tuple[Any, Any, Any]]] = {}
+        self._undo: list[Callable[[], Any]] | None = None
 
     # -- ambient binding --------------------------------------------------
+
+    @contextmanager
+    def _edit_scope(self) -> Iterator[None]:
+        """Roll back tracked writes to the start of this operation."""
+        self._assert_mutable()
+        if self._resolving:
+            yield
+            return
+        outermost = self._undo is None
+        if self._undo is None:
+            self._undo = []
+        undo = self._undo
+        start = len(undo)
+        cache = self._revision, self._resolved_cache, self._traversal_indexes
+        try:
+            yield
+        except BaseException:
+            while len(undo) > start:
+                undo.pop()()
+            self._revision, self._resolved_cache, self._traversal_indexes = cache
+            raise
+        finally:
+            if outermost:
+                self._undo = None
+
+    # Undo through owner attributes because a nested bulk rollback can replace
+    # the collections on an existing object.
+    def _set_item(self, owner: object, attr: str, key: Any, value: Any) -> None:
+        items = getattr(owner, attr)
+        if self._undo is not None:
+            previous = items.get(key, _MISSING)
+
+            def restore() -> None:
+                current = getattr(owner, attr)
+                if previous is _MISSING:
+                    current.pop(key, None)
+                else:
+                    current[key] = previous
+
+            self._undo.append(restore)
+        items[key] = value
+
+    def _set_attr(self, owner: object, attr: str, value: Any) -> None:
+        if self._undo is not None:
+            previous = getattr(owner, attr)
+            self._undo.append(lambda: object.__setattr__(owner, attr, previous))
+        object.__setattr__(owner, attr, value)
+
+    def _append_item(self, owner: object, attr: str, value: Any) -> None:
+        if self._undo is not None:
+            self._undo.append(lambda: getattr(owner, attr).pop())
+        getattr(owner, attr).append(value)
+
+    def _remove_item(self, owner: object, attr: str, value: Any) -> None:
+        items = getattr(owner, attr)
+        index = items.index(value)
+        if self._undo is not None:
+            self._undo.append(lambda: getattr(owner, attr).insert(index, value))
+        del items[index]
+
+    def _replace_items(self, owner: object, attr: str, values: list) -> None:
+        items = getattr(owner, attr)
+        if self._undo is not None:
+            previous = list(items)
+            self._undo.append(
+                lambda: getattr(owner, attr).__setitem__(slice(None), previous)
+            )
+        items[:] = values
+
+    def _edit_triples(
+        self,
+        triples: _TriplesByPredicate,
+        removals: set[_Triple],
+        additions: set[_Triple],
+    ) -> None:
+        if self._undo is not None:
+            added = {t for t in additions if t not in triples.get(t[1], ())}
+            removed = {t for t in removals if t in triples.get(t[1], ())}
+
+            def restore() -> None:
+                current = self._loaded_triples
+                assert current is not None
+                for triple in added:
+                    current[triple[1]].discard(triple)
+                _add_triples(current, removed)
+
+            self._undo.append(restore)
+        for triple in removals:
+            triples[triple[1]].discard(triple)
+        _add_triples(triples, additions)
 
     @contextmanager
     def _atomic(self) -> Iterator[None]:
@@ -128,7 +220,9 @@ class Model:
         # Restore stores on the original entities during rollback so caller
         # references and inverse links retain their object identities.
         attributes = {
-            key: _copy_collections(value) for key, value in self.__dict__.items()
+            key: _copy_collections(value)
+            for key, value in self.__dict__.items()
+            if key != "_undo"
         }
         entities = {
             item: (
@@ -145,9 +239,8 @@ class Model:
             handle: _copy_collections(handle.__dict__)
             for handle in self._connection_intents
         }
-        try:
-            yield
-        except BaseException:
+
+        def restore() -> None:
             self.__dict__.update(attributes)
             for item, (data, relations, values, label, comment) in entities.items():
                 item._data = data
@@ -160,7 +253,17 @@ class Model:
                 port.__dict__.update(values)
             for handle, values in assignments.items():
                 handle.__dict__.update(values)
-            raise
+
+        if self._undo is not None:
+            with self._edit_scope():
+                self._undo.append(restore)
+                yield
+        else:
+            try:
+                yield
+            except BaseException:
+                restore()
+                raise
 
     def __enter__(self) -> Model:
         self._tokens.append(_current.set(self))
@@ -179,9 +282,9 @@ class Model:
                 f"unique within a model"
             )
         entity._iri = self.namespace + quote(entity.name, safe="")
-        self.entities.append(entity)
-        self._by_name[entity.name] = entity
-        self._by_iri[entity._iri] = entity
+        self._append_item(self, "entities", entity)
+        self._set_item(self, "_by_name", entity.name, entity)
+        self._set_item(self, "_by_iri", entity._iri, entity)
         self._touch((entity, None))
 
     def _bind_loaded(self, entity: Entity, iri: str, name: str) -> None:
@@ -207,7 +310,7 @@ class Model:
         self._assert_mutable()
         self._revision += 1
         self._resolved_cache = None
-        self._traversal_indexes = {}
+        self._set_attr(self, "_traversal_indexes", {})
         triples = self._loaded_triples
         if triples is None:
             return
@@ -218,10 +321,8 @@ class Model:
             node = URIRef(predicate) if predicate is not None else None
             old = {triple for triple in managed if node is None or triple[1] == node}
             new = set(self._entity_triples(entity, predicate, dependencies))
-            for triple in old - new:
-                triples[triple[1]].discard(triple)
-            _add_triples(triples, new)
-            self._managed_triples[iri] = (managed - old) | new
+            self._edit_triples(triples, old - new, new)
+            self._set_item(self, "_managed_triples", iri, (managed - old) | new)
 
         if dependencies:
             self._write_loaded_imports(triples, dependencies)
@@ -231,7 +332,8 @@ class Model:
     ) -> None:
         known = set(map(_ontology_key, self._loaded_dependencies))
         for iri, version in dependencies.items():
-            _record_dependency(self._loaded_dependencies, iri, version)
+            if version is not None or iri not in self._loaded_dependencies:
+                self._set_item(self, "_loaded_dependencies", iri, version)
         new_keys = set(map(_ontology_key, dependencies)) - known
         if not new_keys:
             return
@@ -247,10 +349,9 @@ class Model:
         if not new_keys - declared:
             return
 
-        triples.setdefault(RDF.type, set()).add((header, RDF.type, OWL.Ontology))
-        _add_triples(
-            triples,
-            _import_triples(
+        additions = {
+            (header, RDF.type, OWL.Ontology),
+            *_import_triples(
                 header,
                 {
                     iri: version
@@ -259,7 +360,8 @@ class Model:
                 },
                 {s for s, _, _ in triples.get(OWL.versionInfo, ())},
             ),
-        )
+        }
+        self._edit_triples(triples, set(), additions)
 
     def _initialize_loaded_dependencies(self, graph: rdflib.Graph) -> None:
         """Record the import destination and vocabularies present at hydration."""
@@ -339,9 +441,9 @@ class Model:
             connection=connection,
             name=reserved,
         )
-        self._next_intent_id += 1
-        self._connection_intents.append(handle)
-        self._reserved_names.add(reserved)
+        self._set_attr(self, "_next_intent_id", self._next_intent_id + 1)
+        self._append_item(self, "_connection_intents", handle)
+        self._reserve_name(reserved)
         self._touch()
         return handle
 
@@ -382,10 +484,15 @@ class Model:
             label=label,
             fixed_medium=fixed_medium,
         )
-        self._port_intents.append(port)
-        self._reserved_names.add(name)
+        self._append_item(self, "_port_intents", port)
+        self._reserve_name(name)
         self._touch()
         return port
+
+    def _reserve_name(self, name: str) -> None:
+        if self._undo is not None:
+            self._undo.append(lambda: self._reserved_names.discard(name))
+        self._reserved_names.add(name)
 
     def _auto_name(self, cls: type[Entity]) -> str:
         """Generate the next free ``<class>_<n>`` name for this model.
@@ -401,7 +508,7 @@ class Model:
             candidate = f"{prefix}_{counter}"
             if candidate not in self._by_name and candidate not in self._reserved_names:
                 break
-        self._auto_counters[prefix] = counter
+        self._set_item(self, "_auto_counters", prefix, counter)
         return candidate
 
     def _unique_name(self, stem: str) -> str:
@@ -601,6 +708,8 @@ class Model:
         """Reuse domain plans with a bounded cache of authored input fingerprints."""
         if key not in self._plan_cache:
             result = create()
+            if self._undo is not None:
+                self._set_attr(self, "_plan_cache", self._plan_cache.copy())
             if len(self._plan_cache) >= 256:
                 self._plan_cache.pop(next(iter(self._plan_cache)))
             self._plan_cache[key] = result

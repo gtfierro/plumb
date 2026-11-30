@@ -17,6 +17,9 @@ the version is below 1.0, minor releases may change the public API.
 
 ### Changed
 
+- Constructing ordinary Brick equipment records only the changes needed for
+  rollback, including inverse links and edits to a loaded RDF graph. This
+  speeds up building models with many entities.
 - Compiling with the S223 connector requires the vocabulary that the compiler
   and runtime interpret, listed once in `plumb.terms223`: connection and point
   classes, connection and property predicates, `Substance-Medium`, and

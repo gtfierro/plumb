@@ -186,13 +186,12 @@ def select(
 def _index(model: Model, kind: str, build: Callable[[Model], T]) -> T:
     """A derived index of ``model``, built on first use.
 
-    The cache is a model attribute that ``Model._touch`` replaces on every
-    edit, and that an ``_atomic`` rollback restores with the rest of the
-    model's state, so a cached index always describes the current entities.
+    Edits invalidate the cache. A failed operation restores its earlier
+    indexes along with the authored state.
     """
     cache = model._traversal_indexes
     if kind not in cache:
-        cache[kind] = build(model)
+        model._set_item(model, "_traversal_indexes", kind, build(model))
     return cache[kind]
 
 

@@ -206,6 +206,8 @@ def test_failed_constructor_unwinds_nested_writes_and_restores_existing_state(lo
     inverse = fan.fed_by
     original_links = list(inverse)
     before = model.resolve()
+    list(fan.containers)
+    indexes = model._traversal_indexes
     original_entities = tuple(model)
 
     def feeds():
@@ -230,6 +232,7 @@ def test_failed_constructor_unwinds_nested_writes_and_restores_existing_state(lo
     assert list(inverse) == original_links
     assert fan.comment == "Original"
     assert model.resolve() is before
+    assert model._traversal_indexes is indexes
     assert set(model.graph()) == original
     if graph is not None:
         assert set(graph) == original
@@ -244,6 +247,78 @@ def test_failed_constructor_unwinds_nested_writes_and_restores_existing_state(lo
             URIRef(ontology.iri),
         ) in model.graph()
         assert set(graph) == original
+
+
+@pytest.mark.parametrize("loaded", [False, True])
+def test_plain_construction_does_not_scan_existing_entities_or_rdf(loaded):
+    from plumb.brick import Equipment
+
+    class NoEntityScan(list):
+        def __iter__(self):
+            raise AssertionError("construction scanned existing entities")
+
+    class NoTripleScan(dict):
+        def items(self):
+            raise AssertionError("construction scanned RDF")
+
+    model = Model("urn:no-scan#")
+    first = Equipment("first", model=model)
+    source = None
+    if loaded:
+        source = Graph()
+        source.add(
+            (URIRef(first.meta.instance_iri), RDF.type, URIRef(Equipment.meta.iri))
+        )
+        model = Model.from_graph(source, registries=Equipment.meta.registry)
+        first = model["first"]
+        assert isinstance(first, Equipment)
+        assert model._loaded_triples is not None
+        model._loaded_triples = NoTripleScan(model._loaded_triples)
+    model.entities = NoEntityScan(model.entities)
+
+    equipment = Equipment("new", feeds=[first], model=model)
+
+    assert model["new"] is equipment
+    assert list(first.is_fed_by) == [equipment]
+    if source is not None:
+        assert len(source) == 1
+
+
+def test_failed_plain_constructor_unwinds_domain_edits():
+    from plumb import connect, s223
+
+    with Model("urn:mixed-construction#") as model:
+        a, b = s223.Damper("damper"), s223.Fan("fan")
+        handle = connect(a, b)
+        target = toy.Fan("target")
+    before = model.resolve()
+    plans = model._plan_cache
+    ports = a.ports, b.ports
+    assert plans
+
+    def feeds():
+        handle.label = "Edited before failure"
+        handle.medium = s223.enums.values.Fluid_Air
+        assert model.resolve().connection(handle).label == "Edited before failure"
+        assert model._plan_cache is not plans
+        connect(b, a, name="reverse")
+        connect(b, a, name="separate", ports="new")
+        a.port("spare", direction="out")
+        yield target
+
+    with pytest.raises(ModelingError, match="missing required"):
+        toy.Meter(feeds=feeds(), model=model)
+
+    assert handle.label == handle.name
+    assert handle.medium is None
+    assert model.resolve() is before
+    assert model._plan_cache is plans
+    assert (a.ports, b.ports) == ports
+    assert connect(b, a, name="reverse").identifier == handle.identifier + 1
+    assert (
+        connect(b, a, name="separate", ports="new").identifier == handle.identifier + 2
+    )
+    assert a.port("spare", direction="out").name == "spare"
 
 
 def test_snapshots_reject_foreign_handles_even_when_identifiers_match():

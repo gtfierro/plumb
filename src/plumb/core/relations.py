@@ -72,7 +72,7 @@ class RelSet(Generic[T]):
             for item in added:
                 if edit := _link_inverse(owner, spec, item):
                     edits.append(edit)
-        self._items[:] = proposed
+        owner._model._replace_items(self, "_items", proposed)
         if added or removed:
             owner._model._touch(*edits)
 
@@ -169,7 +169,7 @@ class RelOne(Generic[T]):
         edits = [(obj, self.spec.predicate)]
         if previous is not None and (edit := _unlink_inverse(obj, self.spec, previous)):
             edits.append(edit)
-        obj._data[self.spec.name] = value
+        obj._model._set_item(obj, "_data", self.spec.name, value)
         if value is not None and (edit := _link_inverse(obj, self.spec, value)):
             edits.append(edit)
         obj._model._touch(*edits)
@@ -221,8 +221,7 @@ class TermOne(Generic[V]):
                 f"{type(obj).__name__}.{self.spec.name} expects an instance "
                 f"of {allowed}, got {value!r}"
             )
-        obj._data[self.spec.name] = value
-        obj._model._touch((obj, self.spec.predicate))
+        obj._set_property(self.spec, value)
 
 
 class ValueOne(Generic[V]):
@@ -257,8 +256,7 @@ class ValueOne(Generic[V]):
     def __set__(self, obj: Entity, value: V | None) -> None:
         obj._model._assert_mutable()
         _check_scalar(obj, self.spec, value)
-        obj._data[self.spec.name] = value
-        obj._model._touch((obj, self.spec.predicate))
+        obj._set_property(self.spec, value)
 
 
 class EnumOne(Generic[V]):
@@ -293,8 +291,7 @@ class EnumOne(Generic[V]):
         _check_scalar(obj, self.spec, value)
         if value is not None:
             _check_enum(obj, self.spec, value)
-        obj._data[self.spec.name] = value
-        obj._model._touch((obj, self.spec.predicate))
+        obj._set_property(self.spec, value)
 
 
 class EnumValues(Generic[V]):
@@ -325,8 +322,7 @@ class EnumValues(Generic[V]):
             from .shape_constraints import check_values
 
             check_values(owner, self._spec.name, values)
-        owner._data[self._spec.name] = values
-        owner._model._touch((owner, self._spec.predicate))
+        owner._set_property(self._spec, values)
 
     def add(self, *items: V) -> None:
         """Add one or more enum values. Duplicates are ignored."""
@@ -501,8 +497,7 @@ class Lit(Generic[V]):
                 f"{self.spec.datatype.__name__ if self.spec.datatype else 'a literal'}, "
                 f"got {type(value).__name__} ({value!r})"
             )
-        obj._data[self.spec.name] = value
-        obj._model._touch((obj, self.spec.predicate))
+        obj._set_property(self.spec, value)
 
 
 def _literal_ok(datatype: type | None, value: object) -> bool:
@@ -574,10 +569,10 @@ def _link_inverse(
     if isinstance(desc, Rel):
         store = target._store_for(desc.spec)
         if owner not in store._items:
-            store._items.append(owner)
+            owner._model._append_item(store, "_items", owner)
             return target, desc.spec.predicate
     elif isinstance(desc, RelOne) and target._data.get(desc.spec.name) is not owner:
-        target._data[desc.spec.name] = owner
+        owner._model._set_item(target, "_data", desc.spec.name, owner)
         return target, desc.spec.predicate
     return None
 
@@ -594,9 +589,9 @@ def _unlink_inverse(
     if isinstance(desc, Rel):
         store = target._store_for(desc.spec)
         if owner in store._items:
-            store._items.remove(owner)
+            owner._model._remove_item(store, "_items", owner)
             return target, desc.spec.predicate
     elif isinstance(desc, RelOne) and target._data.get(desc.spec.name) is owner:
-        target._data[desc.spec.name] = None
+        owner._model._set_item(target, "_data", desc.spec.name, None)
         return target, desc.spec.predicate
     return None

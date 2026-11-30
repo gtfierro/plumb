@@ -26,8 +26,13 @@ rdflib (serialization) · shifty (SHACL) · ontoenv (imports resolution)
   `Registry` that resolves string range names to classes at runtime.
 - **`entity.py`** — the `Entity` base. Construction binds to the ambient
   `Model`, applies constructor kwargs through descriptors, enforces required
-  properties, then attaches to any open containment scope. Core transactions
-  roll back failed construction, including inverse links, names, and caches.
+  properties, then attaches to any open containment scope. Plain constructors
+  log undo operations at the write sites for links, names, and RDF. On failure
+  they restore those writes and the previous caches. Nested constructors share
+  the log and can roll back to their own starting point. Direct writes by
+  user callbacks to an rdflib graph or the model's metadata containers are
+  outside this log. Compound operations
+  and domain hooks can use a full rollback snapshot.
   `.meta` serves `ClassMetaView` /
   `InstanceMetaView`. `>>`/`<<` read the class's `_RSHIFT` property.
 - **`relations.py`** — descriptors covering object relations, literals,

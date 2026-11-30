@@ -316,7 +316,8 @@ class Entity(_PropertyAttachments):
     ) -> None:
         if "_classinfo" not in _mro_dicts(type(self)):
             raise TypeError("Entity cannot be instantiated directly")
-        if self._classinfo_effective().abstract:
+        info = self._classinfo_effective()
+        if info.abstract:
             raise ModelingError(
                 f"{type(self).__name__} is an organizational class and "
                 f"cannot be instantiated; pick a concrete subclass"
@@ -329,9 +330,14 @@ class Entity(_PropertyAttachments):
                 f"no active Model: create entities inside `with Model(...):` "
                 f"or pass model= to {type(self).__name__}(...)"
             )
-        # Property assignment needs a bound entity. Roll back its registration
-        # and reserved names if any later constructor check fails.
-        with m._atomic():
+        domain = info.registry._domain
+        # Domain hooks may make changes beyond the tracked entity writes.
+        transaction = (
+            m._atomic
+            if domain is not None or self._CONNECTOR is not None
+            else m._edit_scope
+        )
+        with transaction():
             if name is None:
                 name = m._auto_name(type(self))
             self._name = name
@@ -360,7 +366,6 @@ class Entity(_PropertyAttachments):
                     continue
                 setattr(self, key, value)
 
-            domain = self.meta.registry._domain
             if domain is not None and not m._resolving:
                 domain.initialize(self)
             elif domain is None and type(self)._point_declarations:
@@ -401,7 +406,7 @@ class Entity(_PropertyAttachments):
     @label.setter
     def label(self, value: str) -> None:
         self._model._assert_mutable()
-        self._label = value
+        self._model._set_attr(self, "_label", value)
         self._model._touch((self, str(RDFS.label)))
 
     @property
@@ -412,7 +417,7 @@ class Entity(_PropertyAttachments):
     @comment.setter
     def comment(self, value: str | None) -> None:
         self._model._assert_mutable()
-        self._comment = value
+        self._model._set_attr(self, "_comment", value)
         self._model._touch((self, str(RDFS.comment)))
 
     # -- containment ------------------------------------------------------
@@ -819,12 +824,17 @@ class Entity(_PropertyAttachments):
         cls._specs_cache = specs  # type: ignore[attr-defined]
         return specs
 
+    def _set_property(self, spec: PropertySpec, value: Any) -> None:
+        """Write a validated property value and publish its RDF change."""
+        self._model._set_item(self, "_data", spec.name, value)
+        self._model._touch((self, spec.predicate))
+
     def _store_for(self, spec: PropertySpec) -> RelSet[Any]:
         """The (lazily created) RelSet backing a multi-valued property."""
         store = self._rels.get(spec.name)
         if store is None:
             store = RelSet(self, spec)
-            self._rels[spec.name] = store
+            self._model._set_item(self, "_rels", spec.name, store)
         return store
 
     def _check_range(self, spec: PropertySpec, value: object) -> None:

@@ -61,7 +61,7 @@ class PortHandle(_PropertyAttachments):
     @label.setter
     def label(self, value: str | None) -> None:
         self._model._assert_mutable()
-        self._label = value
+        self._model._set_attr(self, "_label", value)
         self._model._touch()
 
     @property
@@ -73,7 +73,7 @@ class PortHandle(_PropertyAttachments):
         self._model._assert_mutable()
         if self._fixed_medium and value != self._medium:
             raise ModelingError(f"{self.owner.name}.{self.name} medium is fixed")
-        self._medium = value
+        self._model._set_attr(self, "_medium", value)
         self._model._touch()
 
     @property
@@ -85,8 +85,8 @@ class PortHandle(_PropertyAttachments):
         if other._model is not self._model:
             raise ValueError("paired ports must belong to the same Model")
         self._model._assert_mutable()
-        self._paired_with = other
-        other._paired_with = self
+        self._model._set_attr(self, "_paired_with", other)
+        self._model._set_attr(other, "_paired_with", self)
         self._model._touch()
         return self
 
@@ -108,7 +108,7 @@ class PortHandle(_PropertyAttachments):
             from .lifecycle import require_domain
 
             require_domain(self.owner).check_mapping(self, value)
-        self._maps_to = value
+        self._model._set_attr(self, "_maps_to", value)
         self._model._touch()
 
     def __repr__(self) -> str:
@@ -185,7 +185,7 @@ class ConnectionHandle(_PropertyAttachments):
     @medium.setter
     def medium(self, value: EnumValue | None) -> None:
         self._model._assert_mutable()
-        self._medium = value
+        self._model._set_attr(self, "_medium", value)
         self._model._touch()
 
     @property
@@ -195,7 +195,7 @@ class ConnectionHandle(_PropertyAttachments):
     @connection_class.setter
     def connection_class(self, value: type[Entity] | None) -> None:
         self._model._assert_mutable()
-        self._connection_class = value
+        self._model._set_attr(self, "_connection_class", value)
         self._model._touch()
 
     @property
@@ -205,7 +205,7 @@ class ConnectionHandle(_PropertyAttachments):
     @label.setter
     def label(self, value: str) -> None:
         self._model._assert_mutable()
-        self._label = value
+        self._model._set_attr(self, "_label", value)
         self._model._touch()
 
     @property
@@ -215,7 +215,7 @@ class ConnectionHandle(_PropertyAttachments):
     @comment.setter
     def comment(self, value: str | None) -> None:
         self._model._assert_mutable()
-        self._comment = value
+        self._model._set_attr(self, "_comment", value)
         self._model._touch()
 
     def __getattr__(self, name: str) -> Any:
@@ -286,7 +286,7 @@ class ConnectionHandle(_PropertyAttachments):
 
     def _stage(self, name: str, value: Any) -> None:
         self._model._assert_mutable()
-        self._assignments[name] = value
+        self._model._set_item(self, "_assignments", name, value)
         self._model._touch()
 
     def __repr__(self) -> str:
