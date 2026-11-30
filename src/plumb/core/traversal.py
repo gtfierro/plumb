@@ -204,12 +204,13 @@ def select(
 def _index(model: Model, kind: str, build: Callable[[Model], T]) -> T:
     """A derived index of ``model``, built on first use.
 
-    Edits invalidate the cache. A failed operation restores its earlier
-    indexes along with the authored state.
+    Edits rebind ``_traversal_indexes`` to a fresh dict; ``Model._atomic()``
+    restores the pre-transaction dict reference on rollback, so read-only cache
+    population needs no undo-log entries.
     """
     cache = model._traversal_indexes
     if kind not in cache:
-        model._set_item(model, "_traversal_indexes", kind, build(model))
+        cache[kind] = build(model)
     return cache[kind]
 
 

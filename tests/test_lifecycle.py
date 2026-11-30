@@ -428,3 +428,23 @@ assert snapshot['a'].find_next() is snapshot['b']
         [sys.executable, "-c", script], capture_output=True, text=True
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_traversal_index_survives_rolled_back_atomic_edits():
+    with Model("urn:atomic-index#") as model:
+        room = toy.Location("room")
+        ahu = toy.Equipment("ahu", has_location=room)
+    assert room.contents == (ahu,)
+    before_indexes = model._traversal_indexes
+
+    def fail():
+        extra = toy.Equipment("extra", has_location=room, model=model)
+        # Rebuilding the index mid-transaction must not taint the saved cache.
+        assert room.contents == (ahu, extra)
+        yield extra
+
+    with pytest.raises(ModelingError, match="missing required"):
+        toy.Meter(feeds=fail(), model=model)
+
+    assert model._traversal_indexes is before_indexes
+    assert room.contents == (ahu,)

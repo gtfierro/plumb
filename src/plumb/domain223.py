@@ -227,8 +227,6 @@ class _S223Domain:
             )
 
     def finish_snapshot(self, model: Model) -> None:
-        from .core import EnumValue
-
         if model._loaded_triples is not None:
             # For loaded snapshots, avoid rewriting pre-existing loaded
             # properties; only refresh named-point references on entities that
@@ -242,15 +240,7 @@ class _S223Domain:
         for entity in model:
             if entity.meta.registry._domain is not self:
                 continue
-            medium = getattr(entity, terms.HAS_MEDIUM.attribute, None)
-            if not isinstance(medium, EnumValue):
-                continue
-            for prop in getattr(entity, terms.HAS_PROPERTY.attribute, ()):
-                if (
-                    hasattr(type(prop), terms.OF_MEDIUM.attribute)
-                    and getattr(prop, terms.OF_MEDIUM.attribute) is None
-                ):
-                    setattr(prop, terms.OF_MEDIUM.attribute, medium)
+            propagate_medium(entity)
         for entity in model:
             if entity.meta.registry._domain is self:
                 self.restore(entity, strict=True)
@@ -725,6 +715,21 @@ def _dynamic_property(
         of=target,
         **properties,
     )
+
+
+def propagate_medium(host: Entity) -> None:
+    """Copy a resolved host's ``hasMedium`` onto properties lacking ``ofMedium``."""
+    from .core import EnumValue
+
+    medium = getattr(host, terms.HAS_MEDIUM.attribute, None)
+    if not isinstance(medium, EnumValue):
+        return
+    for prop in getattr(host, terms.HAS_PROPERTY.attribute, ()):
+        if (
+            hasattr(type(prop), terms.OF_MEDIUM.attribute)
+            and getattr(prop, terms.OF_MEDIUM.attribute) is None
+        ):
+            setattr(prop, terms.OF_MEDIUM.attribute, medium)
 
 
 def concrete_points(entity: Entity) -> tuple[Entity, ...]:

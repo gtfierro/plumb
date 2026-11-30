@@ -957,3 +957,37 @@ def test_point_eligibility_ignores_misleading_python_class_names():
         )
         connect(wrong, inlet)
     assert model.check().status == "unsatisfiable"
+
+
+def test_standalone_deferred_port_resolves_with_sensor_and_boundary(m):
+    with m.system("unit") as scope:
+        eq = s223.Equipment("eq")
+    port = eq.port("supply", direction="in", medium=enums.values.Fluid_Water)
+    port.roles.add(enums.values.Role_Supply)
+    port.sensor("temp", kind=quantity_kinds.Temperature, unit=units.DEG_C)
+    scope.boundary(port)
+
+    resolved = m.resolve()
+    concrete = resolved["supply"]
+    assert isinstance(concrete, s223.InletConnectionPoint)
+    assert concrete.medium is enums.values.Fluid_Water
+    assert list(concrete.has_role) == [enums.values.Role_Supply]
+    assert resolved["temp"].has_observation_location is concrete
+    assert concrete in resolved["unit"].has_boundary_connection_point
+
+
+def test_unconstrained_standalone_port_on_multi_medium_equipment_is_ambiguous(m):
+    pump = s223.Pump("pump")
+    pump.port("suction", direction="in")
+    assert m.check().status == "underconstrained"
+
+
+def test_connection_class_walks_all_enum_parents():
+    from plumb.core import EnumValue
+    from plumb.solver223 import _connection_class
+
+    primary = EnumValue("urn:test#Primary")
+    hybrid = EnumValue("urn:test#Hybrid", parent=primary)
+    hybrid._add_parent(enums.values.Fluid_Water, register_child=False)
+
+    assert _connection_class(s223.REGISTRY, hybrid) is s223.Pipe

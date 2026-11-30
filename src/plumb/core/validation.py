@@ -103,18 +103,25 @@ def validate_model(
     """
     import shifty
 
+    if shapes is not None and not isinstance(shapes, (rdflib.Graph, str, Path)):
+        raise TypeError(
+            f"shapes must be a Graph, path/URL, or None; got {type(shapes).__name__}"
+        )
     # Resolve models with deferred intentions (authored or extended loaded
-    # graphs) before validation. Concrete loaded graphs validate directly.
-    shapes_graph = _resolve_shapes(model, shapes)
+    # graphs) before collecting shapes so extension registries and vocabulary
+    # terms introduced only on deferred handles or ports are validated too.
     if model._loaded_triples is not None and not (
         model._connection_intents or model._port_intents
     ):
+        target_model = model
         data_graph = model.graph()
         fallback = None
     else:
         snapshot = model.resolve()
+        target_model = snapshot._model
         data_graph = snapshot.graph()
         fallback = snapshot._model
+    shapes_graph = _resolve_shapes(target_model, shapes)
     conforms, report, _text = shifty.validate(data_graph, shapes_graph, infer=infer)
     issues = tuple(_issues_from_report(model, report, fallback=fallback))
     ok = bool(conforms) or not any(i.severity == "violation" for i in issues)
@@ -220,21 +227,21 @@ def _package_shapes(model: Model) -> rdflib.Graph:
         *model._loaded_registries,
         *(entity.meta.registry for entity in model),
     }
+    term_triples: list[tuple[rdflib.URIRef, rdflib.URIRef, rdflib.URIRef]] = []
     for entity in model:
         for _spec, value in entity._property_values():
             if isinstance(value, EnumValue) and value._registry is not None:
                 registries.add(value._registry)
-    g = shapes_for([type(entity) for entity in model], registries)
-    # Vocabulary references carry authoritative types compiled from their
-    # catalogs. A base package's bundled closure need not contain every unit
-    # or quantity-kind individual referenced by the model.
-    for entity in model:
-        for _spec, value in entity._property_values():
-            if isinstance(value, TermValue):
+            elif isinstance(value, TermValue):
+                # Vocabulary references carry authoritative types compiled from
+                # their catalogs. A base package's bundled closure need not
+                # contain every unit or quantity-kind referenced by the model.
+                subject = rdflib.URIRef(value.iri)
                 for class_iri in value.types:
-                    g.add(
-                        (rdflib.URIRef(value.iri), RDF.type, rdflib.URIRef(class_iri))
-                    )
+                    term_triples.append((subject, RDF.type, rdflib.URIRef(class_iri)))
+    g = shapes_for([type(entity) for entity in model], registries)
+    for triple in term_triples:
+        g.add(triple)
     return g
 
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Iterable
 
@@ -20,7 +21,7 @@ from .core import (
 )
 from .core.enums import _local
 from .core.meta import _port_requirements
-from .domain223 import concrete_points, point_connection
+from .domain223 import concrete_points, point_connection, propagate_medium
 from . import terms223 as terms
 
 if TYPE_CHECKING:
@@ -195,12 +196,18 @@ def _components(model: Model) -> list[tuple[list[ConnectionHandle], set[Entity]]
     """Partition intentions by shared endpoint for sparse-model scaling."""
     handles = list(model._connection_intents)
     mappings = _mappings(model)
-    if not handles and not mappings:
-        return [
-            ([], {entity}) for entity in model.entities if _has_named_points(entity)
-        ]
-    # Union-find joins equipment through intentions and deferred mapsTo links.
-    # Unconnected named ports still require standalone components.
+    paired = [
+        (port.owner, port.paired_with.owner)
+        for port in model._port_intents
+        if port.paired_with is not None and port.paired_with.owner is not port.owner
+    ]
+    port_owners = {port.owner for port in model._port_intents}
+    if not handles and not mappings and not paired:
+        return [([], {entity}) for entity in model.entities if entity in port_owners]
+    # Union-find joins equipment through intentions, deferred mapsTo links,
+    # and cross-entity paired ports. Any remaining entity with authored or
+    # shape-declared ports in _port_intents gets a standalone component so
+    # unconnected ports still resolve instead of being silently dropped.
     parent: dict[Entity, Entity] = {}
 
     def find(entity: Entity) -> Entity:
@@ -221,18 +228,23 @@ def _components(model: Model) -> list[tuple[list[ConnectionHandle], set[Entity]]
     # pieces of equipment are solved together.
     for source, target in mappings:
         union(_owner(source), _owner(target))
+    for left_owner, right_owner in paired:
+        union(left_owner, right_owner)
     groups: dict[Entity, tuple[list[ConnectionHandle], set[Entity]]] = {}
     for handle in handles:
         groups.setdefault(find(_owner(handle.source)), ([], set()))[0].append(handle)
     for source, target in mappings:
         for owner in (_owner(source), _owner(target)):
             groups.setdefault(find(owner), ([], set()))[1].add(owner)
+    for left_owner, right_owner in paired:
+        for owner in (left_owner, right_owner):
+            groups.setdefault(find(owner), ([], set()))[1].add(owner)
     result = list(groups.values())
     connected = set(parent)
     result.extend(
         ([], {entity})
         for entity in model.entities
-        if entity not in connected and _has_named_points(entity)
+        if entity not in connected and entity in port_owners
     )
     return result
 
@@ -273,10 +285,6 @@ def _mapping_name(point: Entity | PortHandle | None) -> str | None:
     if isinstance(point, PortHandle):
         return f"{point.owner.name}.{point.name}"
     return point.name if point is not None else None
-
-
-def _has_named_points(entity: Entity) -> bool:
-    return bool(type(entity)._point_declarations)
 
 
 def _solve_component(
@@ -1094,12 +1102,19 @@ def _selection_group(point: _Point) -> tuple[str, str]:
 
 
 def _connection_class(registry: Registry, medium: EnumValue) -> type[Entity]:
-    node: EnumValue | None = medium
-    while node is not None:
+    # Walk all enum parents breadth-first so multi-parent enum hierarchies find
+    # the nearest configured Connection subclass instead of only primary parent.
+    frontier: deque[EnumValue] = deque([medium])
+    seen: set[str] = set()
+    while frontier:
+        node = frontier.popleft()
+        if node.iri in seen:
+            continue
+        seen.add(node.iri)
         name = registry.connection_classes.get(node.iri)
         if name is not None:
             return registry.resolve(name)
-        node = node.parent
+        frontier.extend(node.parents)
     return registry.by_iri[terms.CONNECTION.iri]
 
 
@@ -1183,15 +1198,7 @@ def _materialize(build: Snapshot, plans: tuple[_Plan, ...]) -> None:
     # deliberately skips pre-existing loaded entities).
     if snapshot._loaded_triples is not None:
         for host in (*authored_points.values(), *connection_entities.values()):
-            medium = getattr(host, terms.HAS_MEDIUM.attribute, None)
-            if medium is None:
-                continue
-            for prop in getattr(host, terms.HAS_PROPERTY.attribute, ()):
-                if (
-                    hasattr(type(prop), terms.OF_MEDIUM.attribute)
-                    and getattr(prop, terms.OF_MEDIUM.attribute) is None
-                ):
-                    setattr(prop, terms.OF_MEDIUM.attribute, medium)
+            propagate_medium(host)
     _place_deferred_links(snapshot, authored_points, connection_entities)
 
 

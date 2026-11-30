@@ -252,7 +252,10 @@ class Model:
         self._assert_mutable()
         self._revision += 1
         self._resolved_cache = None
-        self._set_attr(self, "_traversal_indexes", {})
+        # Rebind to a fresh dict without logging an undo entry: _atomic()
+        # saves and restores the pre-transaction _traversal_indexes reference
+        # directly, and mutating a fresh dict never taints that saved dict.
+        self._traversal_indexes = {}
         triples = self._loaded_triples
         if triples is None:
             return

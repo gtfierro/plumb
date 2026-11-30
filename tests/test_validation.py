@@ -89,3 +89,18 @@ def test_report_and_issues_display_readably_in_notebooks(shapes):
         printer = Printer()
         shown._repr_pretty_(printer, False)
         assert printer.value == str(shown)
+
+
+def test_validate_collects_extension_shapes_from_deferred_handles():
+    from plumb import connect, s223, watr
+
+    # Both endpoints are canonical S223 equipment; only the deferred connection
+    # handle introduces a WaTr medium. Validation must resolve first so WaTr's
+    # shapes and enum definitions are included in the validation graph.
+    with Model("urn:ex/deferred-ext#") as m:
+        source = s223.Equipment("source")
+        sink = s223.Equipment("sink")
+        connect(source, sink, medium=watr.enums.values.Fluid_Sludge)
+
+    report = m.validate()
+    assert report.ok
