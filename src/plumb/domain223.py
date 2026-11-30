@@ -36,7 +36,7 @@ class _S223Domain:
     def plan(self, model: Model) -> Plan | None:
         # Loaded graphs and models without intentions need no planning.
         # Return before importing solver223 so those paths do not load Z3.
-        if model._loaded_graph is not None or not (
+        if model._loaded_triples is not None or not (
             model._connection_intents or model._port_intents
         ):
             return None
@@ -82,7 +82,7 @@ class _S223Domain:
             )
 
     def finish_snapshot(self, model: Model) -> None:
-        if model._loaded_graph is not None:
+        if model._loaded_triples is not None:
             return
         from .core import EnumValue
 

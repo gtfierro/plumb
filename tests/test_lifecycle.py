@@ -232,7 +232,12 @@ def test_failed_constructor_unwinds_nested_writes_and_restores_existing_state(lo
     point = toy.Sensor(model=model)
     assert toy.Meter(has_point=[point], model=model).name == "meter_1"
     if graph is not None:
-        assert (URIRef(model.ontology_iri), OWL.imports, URIRef(ontology.iri)) in graph
+        assert (
+            URIRef(model.ontology_iri),
+            OWL.imports,
+            URIRef(ontology.iri),
+        ) in model.graph()
+        assert set(graph) == original
 
 
 def test_snapshots_reject_foreign_handles_even_when_identifiers_match():

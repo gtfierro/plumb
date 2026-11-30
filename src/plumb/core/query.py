@@ -16,7 +16,7 @@ from rdflib import RDF, RDFS, OWL, Literal, URIRef
 from .entity import Entity
 from .errors import ModelingError
 from .meta import PropertySpec, Registry
-from .model import _ontology_key
+from .model import _add_triples, _ontology_key
 from .terms import TermValue
 from .traversal import matches as matches
 
@@ -36,8 +36,9 @@ def load_graph(
     shapes: rdflib.Graph | str | Path | None,
     strict: bool,
 ) -> Model:
-    """Build a Model whose generated objects write through to ``source``."""
+    """Build a Model that owns its imported RDF."""
     graph = _read_graph(source)
+    namespaces = tuple(graph.namespaces())
     registry_list = (
         _discover_registries(graph)
         if registries is None
@@ -49,7 +50,6 @@ def load_graph(
         raise ValueError("at least one generated package registry is required")
     # Explicit registries describe one schema and must agree in full.
     symbols = Registry.compose(registry_list) if registries is not None else None
-    inferred = None
     if infer:
         import shifty
 
@@ -63,23 +63,19 @@ def load_graph(
                 registry_list,
             )
         inferred = shifty.infer(graph, shapes).graph()
+        graph = graph + inferred if isinstance(source, rdflib.Graph) else inferred
     if symbols is None and len(registry_list) == 1:
         symbols = registry_list[0]
     if symbols is None:
         # Independently installed packages can define unrelated foreign terms.
-        # Check all projected symbols before applying inference to the input.
-        projected = graph + inferred if inferred is not None else graph
         symbols = Registry.compose(
-            registry_list, _symbol_iris=_used_symbol_iris(projected, registry_list)
+            registry_list, _symbol_iris=_used_symbol_iris(graph, registry_list)
         )
-    if inferred is not None:
-        if isinstance(source, rdflib.Graph):
-            graph += inferred
-        else:
-            graph = inferred
 
     model = model_type(namespace or _infer_namespace(graph, symbols.by_iri))
-    model._loaded_graph = graph
+    model._loaded_triples = {}
+    _add_triples(model._loaded_triples, graph)
+    model._loaded_namespaces = namespaces
     model._loaded_registries = registry_list
     by_node: dict[URIRef, Entity] = {}
 

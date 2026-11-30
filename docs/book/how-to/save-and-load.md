@@ -189,11 +189,13 @@ rules derive become attributes. Pass `shapes=` for other rules:
 model = Model.from_graph("plant.ttl", infer=True)
 ```
 
-Inference is off by default because it adds triples to the graph.
+Inference is off by default. Enabling it adds derived triples to the model's
+imported RDF.
 
 ## Edit and save
 
-A loaded model is backed by its graph, and edits write through to it:
+A loaded model owns its imported RDF. Edit the objects and use `model.graph()`
+or `model.save()` to retrieve the updated graph:
 
 ```{code-cell} python3
 from plumb.watr import enums
@@ -207,10 +209,10 @@ with model:
 model.save("plant-updated.ttl")
 ```
 
-Edits update the triples behind the generated attributes. A graph passed to
-`from_graph()` is updated in place, and existing RDF outside the edited
-attributes is preserved. Edits made through rdflib after loading are not seen
-by the objects.
+Edits replace RDF for the affected attributes and preserve other imported
+triples. A graph passed to `from_graph()` and the model can be edited
+independently after loading. Each call to `model.graph()` returns a fresh
+rdflib graph.
 
 When an edit introduces a vocabulary through a new entity or a property
 value, Plumb adds an `owl:imports` entry and records its version when

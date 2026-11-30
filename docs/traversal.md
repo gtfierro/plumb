@@ -87,7 +87,7 @@ damper.find_parents(System, **filters)
 
 The rules of every registry used in the model are consulted, so mixed Brick
 and S223 models work. The index is built on first use and kept on the model;
-`Model._touch`, which every authored or write-through edit calls, drops it,
+`Model._touch`, which every authored or loaded-model edit calls, drops it,
 and an `_atomic` rollback restores the index that matched the restored
 state.
 

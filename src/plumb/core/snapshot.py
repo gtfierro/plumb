@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-import rdflib
-
 from .entity import Entity
 from .model import Model
 from .points import PointGroupRef, PointRef
@@ -47,22 +45,18 @@ class Snapshot:
             self.entities[entity] = copied
         for entity, copied in self.entities.items():
             copied._data = self.copy(entity._data)
-            if source._loaded_graph is not None:
+            if source._loaded_triples is not None:
                 copied._named_points = self.copy(entity._named_points)
             for name, store in entity._rels.items():
                 new_store = RelSet(copied, store._spec)
                 new_store._items = self.copy(store._items)
                 copied._rels[name] = new_store
-        if source._loaded_graph is not None:
-            # Copy backing RDF to retain facts outside the Python projection.
-            graph = rdflib.Graph()
-            for prefix, namespace in source._loaded_graph.namespaces():
-                graph.bind(prefix, namespace, replace=True)
-            graph += source._loaded_graph
-            self.model._loaded_graph = graph
-            self.model._managed_triples = {
-                iri: set(triples) for iri, triples in source._managed_triples.items()
+        if source._loaded_triples is not None:
+            self.model._loaded_triples = {
+                predicate: triples.copy()
+                for predicate, triples in source._loaded_triples.items()
             }
+            self.model._loaded_namespaces = source._loaded_namespaces
 
     def copy(self, value: Any) -> Any:
         """Copy containers and remap entity references into this snapshot."""

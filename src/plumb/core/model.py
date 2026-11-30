@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 from contextlib import contextmanager
 from contextvars import ContextVar, Token
+from itertools import chain
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Iterable, Iterator, Mapping, TypeVar
 from urllib.parse import quote
@@ -42,6 +43,8 @@ if TYPE_CHECKING:
 #: The ambient model set by ``with Model(...)`` blocks.
 _current: ContextVar[Model | None] = ContextVar("plumb_model", default=None)
 _EntityT = TypeVar("_EntityT", bound="Entity")
+type _Triple = tuple[rdflib.term.Node, rdflib.term.Node, rdflib.term.Node]
+type _TriplesByPredicate = dict[rdflib.term.Node, set[_Triple]]
 
 #: The searched-type argument of the find methods: a class (subclasses
 #: included), a tuple of classes, ``exact(cls)``, or ``None`` for any entity.
@@ -103,7 +106,8 @@ class Model:
         self._plan_cache: dict[tuple[Any, ...], Any] = {}
         self._frozen = False
         self._resolving = False
-        self._loaded_graph: rdflib.Graph | None = None
+        self._loaded_triples: _TriplesByPredicate | None = None
+        self._loaded_namespaces: tuple[tuple[str, URIRef], ...] = ()
         # Selected schemas belong to the model, even if every hydrated entity
         # uses an imported canonical class rather than a local extension class.
         self._loaded_registries: tuple[Registry, ...] = ()
@@ -123,9 +127,6 @@ class Model:
             return
         # Restore stores on the original entities during rollback so caller
         # references and inverse links retain their object identities.
-        loaded_triples = (
-            set(self._loaded_graph) if self._loaded_graph is not None else None
-        )
         attributes = {
             key: _copy_collections(value) for key, value in self.__dict__.items()
         }
@@ -148,10 +149,6 @@ class Model:
             yield
         except BaseException:
             self.__dict__.update(attributes)
-            if loaded_triples is not None and self._loaded_graph is not None:
-                self._loaded_graph.remove((None, None, None))
-                for triple in loaded_triples:
-                    self._loaded_graph.add(triple)
             for item, (data, relations, values, label, comment) in entities.items():
                 item._data = data
                 item._rels = relations
@@ -206,13 +203,13 @@ class Model:
             raise ModelingError("resolved model snapshots are immutable")
 
     def _touch(self, *edits: tuple[Entity, str | None]) -> None:
-        """Invalidate resolution and write through edited RDF predicates."""
+        """Invalidate resolution and record edited RDF predicates."""
         self._assert_mutable()
         self._revision += 1
         self._resolved_cache = None
         self._traversal_indexes = {}
-        graph = self._loaded_graph
-        if graph is None:
+        triples = self._loaded_triples
+        if triples is None:
             return
         dependencies: dict[str, str | None] = {}
         for entity, predicate in edits:
@@ -222,16 +219,15 @@ class Model:
             old = {triple for triple in managed if node is None or triple[1] == node}
             new = set(self._entity_triples(entity, predicate, dependencies))
             for triple in old - new:
-                graph.remove(triple)
-            for triple in new - old:
-                graph.add(triple)
+                triples[triple[1]].discard(triple)
+            _add_triples(triples, new)
             self._managed_triples[iri] = (managed - old) | new
 
         if dependencies:
-            self._write_loaded_imports(graph, dependencies)
+            self._write_loaded_imports(triples, dependencies)
 
     def _write_loaded_imports(
-        self, graph: rdflib.Graph, dependencies: dict[str, str | None]
+        self, triples: _TriplesByPredicate, dependencies: dict[str, str | None]
     ) -> None:
         known = set(map(_ontology_key, self._loaded_dependencies))
         for iri, version in dependencies.items():
@@ -241,25 +237,28 @@ class Model:
             return
 
         header = URIRef(self.ontology_iri)
+        headers = {s for s, _, o in triples.get(RDF.type, ()) if o == OWL.Ontology}
         declared = {
-            _ontology_key(str(dependency))
-            for subject in graph.subjects(RDF.type, OWL.Ontology)
-            for dependency in graph.objects(subject, OWL.imports)
-            if isinstance(dependency, URIRef)
+            _ontology_key(str(o))
+            for s, _, o in triples.get(OWL.imports, ())
+            if s in headers and isinstance(o, URIRef)
         }
         declared.add(_ontology_key(self.ontology_iri))
         if not new_keys - declared:
             return
 
-        graph.add((header, RDF.type, OWL.Ontology))
-        _write_imports(
-            graph,
-            header,
-            {
-                iri: version
-                for iri, version in self._loaded_dependencies.items()
-                if _ontology_key(iri) not in declared
-            },
+        triples.setdefault(RDF.type, set()).add((header, RDF.type, OWL.Ontology))
+        _add_triples(
+            triples,
+            _import_triples(
+                header,
+                {
+                    iri: version
+                    for iri, version in self._loaded_dependencies.items()
+                    if _ontology_key(iri) not in declared
+                },
+                {s for s, _, _ in triples.get(OWL.versionInfo, ())},
+            ),
         )
 
     def _initialize_loaded_dependencies(self, graph: rdflib.Graph) -> None:
@@ -296,7 +295,7 @@ class Model:
     def _assert_accepts_connections(self) -> None:
         """Deferred connections need an authored, mutable model."""
         self._assert_mutable()
-        if self._loaded_graph is not None:
+        if self._loaded_triples is not None:
             raise ModelingError(
                 "deferred S223/WaTr connections cannot yet be added to a "
                 "graph-backed model; edit its concrete Connection and "
@@ -360,7 +359,7 @@ class Model:
         from .resolution import PortHandle
 
         self._assert_mutable()
-        if self._loaded_graph is not None:
+        if self._loaded_triples is not None:
             raise ModelingError(
                 "deferred S223/WaTr ports cannot yet be added to a "
                 "graph-backed model; create a concrete ConnectionPoint instead"
@@ -416,7 +415,7 @@ class Model:
 
     def system(self, name: str, *, label: str | None = None) -> _SystemScope:
         """Collect equipment created in a scope into an S223 System."""
-        if self._loaded_graph is not None:
+        if self._loaded_triples is not None:
             raise ModelingError(
                 "deferred system scopes cannot yet be added to a graph-backed "
                 "model; create a concrete System and edit has_member instead"
@@ -461,7 +460,7 @@ class Model:
         shapes: rdflib.Graph | str | Path | None = None,
         strict: bool = True,
     ) -> Model:
-        """Hydrate a mutable object model backed by an RDF graph.
+        """Import RDF into an independent mutable model.
 
         When ``registries`` is omitted, the loader selects installed ontology
         packages from the graph's ``owl:imports`` declarations. Pass a registry
@@ -471,8 +470,8 @@ class Model:
         shifty applies SHACL-AF rules before objects and their relationships
         are materialized; the rules come from ``shapes`` or, by default, the
         selected packages' bundled shapes, as in :meth:`validate`. Edits to
-        generated attributes write through to the graph and record any newly
-        used ontology imports. RDF outside the edited attributes is preserved.
+        generated attributes update the model's RDF and record newly used
+        ontology imports. Use :meth:`graph` to retrieve the edited RDF.
         Unknown RDF classes remain in :meth:`graph` but are not exposed as
         Python objects.
         """
@@ -547,7 +546,10 @@ class Model:
         g.add((ontology_subject, RDF.type, OWL.Ontology))
         if self.name is not None:
             g.add((ontology_subject, RDFS.label, Literal(self.name)))
-        _write_imports(g, ontology_subject, dependencies)
+        for triple in _import_triples(
+            ontology_subject, dependencies, set(g.subjects(OWL.versionInfo))
+        ):
+            g.add(triple)
         _bind_prefixes(g, {"": self.namespace, **self.prefixes})
         return g
 
@@ -630,12 +632,12 @@ class Model:
         return snapshot
 
     def graph(self) -> rdflib.Graph:
-        """Resolve the authored model and return its concrete RDF graph."""
-        if self._loaded_graph is not None:
+        """Return a fresh RDF graph, resolving authored connections as needed."""
+        if self._loaded_triples is not None:
             graph = rdflib.Graph()
-            for prefix, namespace in self._loaded_graph.namespaces():
+            for prefix, namespace in self._loaded_namespaces:
                 graph.bind(prefix, namespace, replace=True)
-            graph += self._loaded_graph
+            graph += chain.from_iterable(self._loaded_triples.values())
             return graph
         return self.resolve().graph()
 
@@ -845,16 +847,23 @@ def _ontology_key(iri: str) -> str:
     return iri.rstrip("#/")
 
 
-def _write_imports(
-    graph: rdflib.Graph, header: URIRef, dependencies: Mapping[str, str | None]
-) -> None:
+def _add_triples(triples: _TriplesByPredicate, additions: Iterable[_Triple]) -> None:
+    for triple in additions:
+        triples.setdefault(triple[1], set()).add(triple)
+
+
+def _import_triples(
+    header: URIRef,
+    dependencies: Mapping[str, str | None],
+    versioned: set[rdflib.term.Node],
+) -> Iterator[tuple[Any, Any, Any]]:
     for iri, version in sorted(dependencies.items()):
         dependency = URIRef(iri)
         if _ontology_key(iri) == _ontology_key(str(header)):
             continue
-        graph.add((header, OWL.imports, dependency))
-        if version and (dependency, OWL.versionInfo, None) not in graph:
-            graph.add((dependency, OWL.versionInfo, Literal(version)))
+        yield header, OWL.imports, dependency
+        if version and dependency not in versioned:
+            yield dependency, OWL.versionInfo, Literal(version)
 
 
 def _property_node(kind: str, value: Any) -> URIRef | Literal:

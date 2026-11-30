@@ -138,15 +138,16 @@ explicitly or inspect the resolved snapshot. [Eager creation](src/plumb/connect2
 | --- | --- | --- |
 | Constructor rollback | **Complete.** Retain whole-model backups for live authoring. Discard failed unpublished snapshot builds. | The undo-log experiment speeds up Brick construction but misses writes that today's authoring path restores. [Results](#constructor-rollback) |
 | Compiler output | **Complete.** Both front ends assemble shapes, symbols, and the support report in one place. | A regression counts one shape serialization per package and checks its digest against the file bytes. [Package assembly](src/plumb/gen/artifacts.py) · [Regeneration guide](docs/codegen.md) |
-| Loaded RDF | Consider making `from_graph()` import an owned graph and applying predicate-level edits when exporting. This could remove synchronization and rollback against a caller-owned graph. | Demonstrate a net deletion and exact RDF round trips, including language tags, original IRIs, unknown triples, inverse edits, and imports. Callers retaining the input graph would need `model.graph()` to see edits. [Load and save contract](docs/book/how-to/save-and-load.md) · [Graph edits](src/plumb/core/model.py) |
+| Loaded RDF | **Complete.** `from_graph()` owns the imported triples. Use `model.graph()` or `model.save()` for the edited RDF. | Predicate-level updates preserve unedited terms. Ownership removes RDF-specific rollback against the source graph. [Results](#loaded-rdf) · [Load and save contract](docs/book/how-to/save-and-load.md) |
 | Solver cache | Keep component reuse for now. A cache keyed by model revision could remove roughly 80 lines that fingerprint solver inputs. | Revisit if the maintenance cost grows or representative workloads change. After a connection-label edit, revision-wide recomputation increased median resolution from 3 to 79 ms for air and from 7 to 190 ms for reverse osmosis in the review probe. [Cache implementation](src/plumb/solver223.py) · [Reuse tests](tests/test_lifecycle.py) |
 
 ### Constructor rollback
 
 Live authoring needs to recover on the original objects. Constructor arguments
 can run code that catches an inner failure and keeps working. A failed outer
-constructor must then restore inverse links on the same entities and RDF in the
-same caller-owned graph. A `model.system()` block can also edit existing members,
+constructor must then restore inverse links on the same entities and the
+model's RDF. At the time of this trial, that RDF lived in the caller's graph.
+A `model.system()` block can also edit existing members,
 and property attachment and `connect(..., ports="new")` can modify the live model
 before a later step fails. Resolution already skips backups while populating
 its unpublished snapshot because a failed build can be discarded as a unit.
@@ -174,6 +175,29 @@ Keep the current live recovery contract. The nested-constructor regression
 checks authored and loaded models, including a successful write between a
 caught inner failure and the outer failure. [Model transactions](src/plumb/core/model.py) ·
 [Lifecycle tests](tests/test_lifecycle.py)
+
+### Loaded RDF
+
+Loaded models keep their own triples grouped by predicate. Editing an attribute
+updates the corresponding triples. Export builds a fresh rdflib graph, and
+live rollback restores the triple collections with the rest of the model state.
+This removes the special rollback that cleared and repopulated the input graph.
+The runtime shrank by one handwritten line. Namespace bindings, original IRIs,
+language tags, literal datatypes, and unknown RDF are retained in the model.
+Callers that retained a supplied graph can retrieve model edits and inference
+results with `model.graph()`.
+
+Median milliseconds from 11 loads of a 2,000-entity Brick graph with about
+8,000 triples on Python 3.14.2. The last row introduces a new vocabulary term
+in a separate graph with 8,000 unrelated triples.
+
+| Operation | Previous → owned RDF (ms) |
+| --- | ---: |
+| Load from a graph | 204.2 → 182.0 |
+| Export to a new graph | 27.7 → 23.8 |
+| First resolved snapshot | 87.7 → 58.2 |
+| Failed constructor and rollback | 69.4 → 22.0 |
+| Edit introducing an ontology import | 0.076 → 0.059 |
 
 For each implementation, run the focused behavior tests, then
 `uv run pytest`, `uv run ruff check src tests examples`, and

@@ -44,10 +44,10 @@ validate.
 
 ## Load
 
-`Model.from_graph()` builds objects from existing RDF. A loaded model is
-backed by its graph, and edits write through to it. Its connections are already
-concrete: `resolve()` copies and freezes them without invoking the planner,
-preserving original IRIs, unprojected RDF, and the loaded point projection.
+`Model.from_graph()` builds objects and owns the imported RDF. Use `graph()`
+to retrieve the RDF after edits. Its connections are already concrete, so
+`resolve()` copies and freezes them without invoking the planner, preserving
+original IRIs, unprojected RDF, and the loaded point projection.
 Deferred `connect()` and `model.system()` are unavailable, but its pipes and
 points are concrete, so it can be searched and walked directly. See
 [Save, load, and edit models](../how-to/save-and-load.md).

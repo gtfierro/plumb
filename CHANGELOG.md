@@ -28,6 +28,10 @@ the version is below 1.0, minor releases may change the public API.
   read-only. Both direct assignment and `handle.assign(...)` reject changes to
   these fields. Use `connect()` to choose the endpoints and name.
 
+- `Model.from_graph()` now owns its imported RDF. Use `model.graph()` or
+  `model.save()` to retrieve edits and inferred triples. A supplied rdflib
+  graph remains independent of the model.
+
 ### Fixed
 
 - Adding entities or vocabulary references to a loaded model records new

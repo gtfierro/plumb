@@ -2,7 +2,7 @@
 
 import pytest
 import toy
-from rdflib import OWL, RDF, RDFS, XSD, Graph, Literal, Namespace, URIRef
+from rdflib import OWL, RDF, RDFS, XSD, BNode, Graph, Literal, Namespace, URIRef
 
 from plumb import Model, ModelingError, connect
 
@@ -45,9 +45,10 @@ def test_find_all_includes_subclasses_and_filters_attributes():
     assert model.find_all(toy.Equipment, label=lambda value: "pump" in value) == [pump]
 
 
-def test_loaded_object_edits_write_through_and_preserve_unmodeled_rdf():
+def test_loaded_object_edits_preserve_unmodeled_rdf():
     source = _graph()
     source.add((EX.unknown, URIRef("urn:unmodeled"), Literal("kept")))
+    original = set(source)
     model = Model.from_graph(source, registries=toy.Fan.meta.registry)
 
     fan = model["fan"]
@@ -63,7 +64,30 @@ def test_loaded_object_edits_write_through_and_preserve_unmodeled_rdf():
     assert (EX.fan, TOY.ratedPower, Literal(7.5)) not in graph
     assert (EX.fan, TOY.ratedPower, Literal(9.0)) in graph
     assert (EX.unknown, URIRef("urn:unmodeled"), Literal("kept")) in graph
-    assert (EX.fan, RDFS.label, Literal("Changed")) in source
+    assert set(source) == original
+
+
+def test_model_owns_imported_triples_and_namespace_bindings():
+    source = _graph()
+    source.bind("facility", EX)
+    foreign = URIRef("urn:external#fan")
+    lexical = Literal("07.50", datatype=XSD.float, normalize=False)
+    source.add((foreign, RDF.type, TOY.Fan))
+    source.add((foreign, TOY.ratedPower, lexical))
+    original = set(source)
+    model = Model.from_graph(source, registries=toy.Fan.meta.registry)
+
+    source.remove((foreign, None, None))
+    source.add((EX.unknown, EX.externalEdit, Literal("Outside the model")))
+    source.bind("later", Namespace("urn:later#"))
+
+    exported = model.graph()
+    assert set(exported) == original
+    assert dict(exported.namespaces())["facility"] == URIRef(EX)
+    assert "later" not in dict(exported.namespaces())
+    assert model[str(foreign)].meta.instance_iri == str(foreign)
+    exported.remove((None, None, None))
+    assert set(model.resolve().graph()) == set(model.graph()) == original
 
 
 def test_loaded_comment_edit_preserves_other_rdf_and_snapshots(tmp_path):
@@ -84,7 +108,8 @@ def test_loaded_comment_edit_preserves_other_rdf_and_snapshots(tmp_path):
 
     expected = (original - {old_comment}) | {new_comment}
     after = model.resolve()
-    assert set(source) == set(after.graph()) == expected
+    assert set(source) == original
+    assert set(model.graph()) == set(after.graph()) == expected
     assert set(before.graph()) == original
     assert before["fan"].comment == "Ancien"
     assert after["fan"].comment == "Retrofitted"
@@ -117,7 +142,8 @@ def test_loaded_brick_inverse_edits_preserve_other_rdf_and_snapshots(tmp_path):
 
     added = {(EX.fan, brick.feeds, EX.pump), (EX.pump, brick.isFedBy, EX.fan)}
     after = model.resolve()
-    assert set(source) == set(after.graph()) == original | added
+    assert set(source) == original
+    assert set(model.graph()) == set(after.graph()) == original | added
     assert set(before.graph()) == original
     assert list(before["fan"].feeds) == list(before["pump"].is_fed_by) == []
     assert list(after["fan"].feeds) == [after["pump"]]
@@ -134,11 +160,12 @@ def test_loaded_brick_inverse_edits_preserve_other_rdf_and_snapshots(tmp_path):
     pump.is_fed_by.remove(fan)
 
     assert set(source) == original
+    assert set(model.graph()) == original
     assert list(fan.feeds) == list(pump.is_fed_by) == []
     assert set(after.graph()) == original | added
 
 
-def test_loaded_relationship_edits_and_new_objects_write_through():
+def test_loaded_relationship_edits_and_new_objects_export():
     model = Model.from_graph(_graph(), registries=toy.Fan.meta.registry)
     fan = model["fan"]
     pump = model["pump"]
@@ -199,7 +226,8 @@ def test_incompatible_known_types_are_rejected():
         Model.from_graph(graph, registries=toy.Fan.meta.registry)
 
 
-def test_shifty_inference_runs_before_relationships_are_hydrated():
+@pytest.mark.parametrize("from_file", [False, True])
+def test_shifty_inference_runs_before_relationships_are_hydrated(tmp_path, from_file):
     graph = Graph().parse(
         data="""
             @prefix ex: <urn:example#> .
@@ -209,6 +237,8 @@ def test_shifty_inference_runs_before_relationships_are_hydrated():
         """,
         format="turtle",
     )
+    graph.add((BNode(), EX.detail, Literal("Unprojected")))
+    original = set(graph)
     shapes = Graph().parse(
         data="""
             @prefix ex: <urn:example#> .
@@ -227,8 +257,12 @@ def test_shifty_inference_runs_before_relationships_are_hydrated():
         format="turtle",
     )
 
+    source = graph
+    if from_file:
+        source = tmp_path / "model.ttl"
+        graph.serialize(source, format="turtle")
     model = Model.from_graph(
-        graph,
+        source,
         registries=toy.Fan.meta.registry,
         infer=True,
         shapes=shapes,
@@ -237,7 +271,11 @@ def test_shifty_inference_runs_before_relationships_are_hydrated():
     fan = model["fan"]
     assert isinstance(fan, toy.Fan)
     assert list(fan.feeds) == [model["pump"]]
-    assert (EX.fan, TOY.feeds, EX.pump) in graph
+    exported = model.graph()
+    assert (EX.fan, TOY.feeds, EX.pump) in exported
+    assert set(graph) == original
+    if from_file:
+        assert list(exported.objects(None, EX.detail)) == [Literal("Unprojected")]
 
 
 def test_loaded_graph_can_be_validated_without_authoring_resolution():
@@ -313,23 +351,25 @@ def test_loaded_model_imports_new_entity_ontologies(
 
     comment = (EX.fan, RDFS.comment, Literal("Existing fan"))
     model["fan"].comment = "Existing fan"
-    assert set(source) == original | {comment}
+    assert set(model.graph()) == original | {comment}
 
     with pytest.raises(ModelingError):
         watr.Pump("pump", has_role=[values.Fluid_Air], model=model)
-    assert set(source) == original | {comment}
+    assert set(model.graph()) == original | {comment}
 
     watr.Pump("pump", model=model)
 
-    assert original | {comment} <= set(source)
+    assert set(source) == original
+    graph = model.graph()
+    assert original | {comment} <= set(graph)
     assert set(before.graph()) == original
-    assert set(source.subjects(OWL.imports, watr_iri)) == {header}
-    assert (header, RDF.type, OWL.Ontology) in source
-    assert (watr_iri, OWL.versionInfo, Literal(watr.ONTOLOGY.version)) in source
+    assert set(graph.subjects(OWL.imports, watr_iri)) == {header}
+    assert (header, RDF.type, OWL.Ontology) in graph
+    assert (watr_iri, OWL.versionInfo, Literal(watr.ONTOLOGY.version)) in graph
     if declares_brick:
-        assert (brick_iri, OWL.versionInfo, None) not in source
+        assert (brick_iri, OWL.versionInfo, None) not in graph
     else:
-        assert (header, OWL.imports, brick_iri) in source
+        assert (header, OWL.imports, brick_iri) in graph
 
     path = tmp_path / "pump.ttl"
     model.save(path)
@@ -393,7 +433,8 @@ def test_loaded_model_imports_new_vocabulary_term(tmp_path):
     pressure.has_quantity_kind = quantity_kinds.Pressure
 
     kind = URIRef("http://qudt.org/schema/qudt/hasQuantityKind")
-    assert set(source) == original | {
+    assert set(source) == original
+    assert set(model.graph()) == original | {
         (header, OWL.imports, URIRef(ONTOLOGY.iri)),
         (EX.pressure, kind, URIRef(quantity_kinds.Pressure.iri)),
     }
@@ -430,10 +471,12 @@ def test_loaded_model_imports_new_class_used_as_property_value():
     tank.has_process.add(ExtensionProcess)
 
     predicate = URIRef("https://watermetadata.org/ontology/watr#hasProcess")
-    assert set(source) == original | {
+    assert set(source) == original
+    graph = model.graph()
+    assert set(graph) == original | {
         (header, OWL.imports, dependency),
         (EX.tank, predicate, URIRef(ExtensionProcess.meta.iri)),
     }
-    restored = Model.from_graph(source, registries=[watr.REGISTRY, registry])["tank"]
+    restored = Model.from_graph(graph, registries=[watr.REGISTRY, registry])["tank"]
     assert isinstance(restored, watr.Tank)
     assert list(restored.has_process) == [ExtensionProcess]
