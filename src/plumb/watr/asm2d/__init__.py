@@ -17,9 +17,8 @@ _REGISTRY = _Registry(ONTOLOGY)
 REGISTRY = _REGISTRY
 _REGISTRY.include(_BASE.REGISTRY)
 from pathlib import Path as _Path
-from rdflib import Graph as _Graph
 if '__file__' in globals():
-    _REGISTRY.schema_graph = _Graph().parse(_Path(__file__).with_name('_shapes.ttl'))
+    _REGISTRY._schema_path = _Path(__file__).with_name('_shapes.ttl')
 _term_0 = _TermValue('https://watermetadata.org/plumb/asm2d#ComponentMassFlow', types=('https://watermetadata.org/plumb/asm2d#SplitBasis',), ontology_iri='https://watermetadata.org/plumb/asm2d#')
 _term_1 = _TermValue('https://watermetadata.org/plumb/asm2d#OverallFlow', types=('https://watermetadata.org/plumb/asm2d#SplitBasis',), ontology_iri='https://watermetadata.org/plumb/asm2d#')
 _REGISTRY.terms_by_iri.update({'https://watermetadata.org/plumb/asm2d#ComponentMassFlow': _term_0, 'https://watermetadata.org/plumb/asm2d#OverallFlow': _term_1})

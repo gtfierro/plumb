@@ -223,3 +223,23 @@ def test_generated_typing_checks_required_fields_and_value_types(tmp_path):
     assert "unknown-argument" in result.stdout
     assert "missing-argument" in result.stdout
     assert "invalid-argument-type" in result.stdout
+
+
+def test_generated_packages_defer_schema_parsing_until_needed():
+    import subprocess
+
+    script = """
+from plumb import s223, watr
+from plumb.s223 import hvac
+from plumb.watr import asm2d
+
+for pkg in (s223, watr, hvac, asm2d):
+    assert pkg.REGISTRY._schema_graph is None
+    assert pkg.REGISTRY._schema_path is not None
+assert len(asm2d.REGISTRY.schema_graph) > 0
+assert asm2d.REGISTRY._schema_graph is not None
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", script], capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stdout + result.stderr

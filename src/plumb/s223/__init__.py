@@ -46,6 +46,11 @@ REGISTRY = _REGISTRY
 from plumb.domain223 import S223_DOMAIN as _DOMAIN
 _REGISTRY._domain = _DOMAIN
 
+from pathlib import Path as _Path
+if '__file__' in globals():
+    _REGISTRY._schema_path = _Path(__file__).with_name('_shapes.ttl')
+_REGISTRY._schema_covers_dependencies = True
+
 from plumb.core import DeferredEndpoint as _DeferredEndpoint
 
 from . import enums as enums

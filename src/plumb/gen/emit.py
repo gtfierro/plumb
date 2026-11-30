@@ -105,11 +105,15 @@ def emit_module(
             f"import {module} as {alias}\n" for module, alias in module_aliases.items()
         )
         parts.append("_REGISTRY.include(_BASE.REGISTRY)\n")
-        parts.append(
-            "from pathlib import Path as _Path\n"
-            "_REGISTRY._schema_path = _Path(__file__).with_name('_shapes.ttl')\n"
-            "_REGISTRY._schema_covers_dependencies = True\n"
-        )
+    # Every full-ontology package bundles its full imports closure in
+    # _shapes.ttl. Point _schema_path at it lazily so import stays fast and
+    # validation/export_ontology share one discovery path across all packages.
+    parts.append(
+        "from pathlib import Path as _Path\n"
+        "if '__file__' in globals():\n"
+        "    _REGISTRY._schema_path = _Path(__file__).with_name('_shapes.ttl')\n"
+        "_REGISTRY._schema_covers_dependencies = True\n"
+    )
     annotations = {
         cls.name: f"{module_aliases[cls.canonical_module]}.{cls.canonical_name}"
         if cls.canonical_module

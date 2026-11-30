@@ -17,9 +17,8 @@ _REGISTRY = _Registry(ONTOLOGY)
 REGISTRY = _REGISTRY
 _REGISTRY.include(_BASE.REGISTRY)
 from pathlib import Path as _Path
-from rdflib import Graph as _Graph
 if '__file__' in globals():
-    _REGISTRY.schema_graph = _Graph().parse(_Path(__file__).with_name('_shapes.ttl'))
+    _REGISTRY._schema_path = _Path(__file__).with_name('_shapes.ttl')
 _REGISTRY.terms_by_iri.update({})
 
 _P_AdvancedOxidationStage_has_process = _PropertySpec(

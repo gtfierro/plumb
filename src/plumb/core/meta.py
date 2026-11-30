@@ -316,8 +316,19 @@ class Registry:
 
     @property
     def schema_graph(self) -> rdflib.Graph | None:
-        """The package's bundled schema, parsed once when it is needed."""
-        if self._schema_graph is None and self._schema_path is not None:
+        """The package's bundled schema, parsed once on first demand.
+
+        Parsing Turtle/N-Triples graphs on module import would force rdflib
+        to load thousands of SHACL triples even for scripts that only author
+        or query models without calling ``validate()`` or ``export_ontology()``.
+        Generated packages therefore record ``_schema_path`` at import time
+        and defer parsing until this property is first read.
+        """
+        if (
+            self._schema_graph is None
+            and self._schema_path is not None
+            and self._schema_path.exists()
+        ):
             from rdflib import Graph
 
             self._schema_graph = Graph().parse(self._schema_path)

@@ -51,7 +51,8 @@ import plumb.s223 as _BASE
 _REGISTRY.include(_BASE.REGISTRY)
 
 from pathlib import Path as _Path
-_REGISTRY._schema_path = _Path(__file__).with_name('_shapes.ttl')
+if '__file__' in globals():
+    _REGISTRY._schema_path = _Path(__file__).with_name('_shapes.ttl')
 _REGISTRY._schema_covers_dependencies = True
 
 from plumb.core import DeferredEndpoint as _DeferredEndpoint

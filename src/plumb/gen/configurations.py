@@ -541,7 +541,6 @@ def compile_configurations(
         for symbol in [*dependency.classes.values(), *configurations]
     }
     body = []
-    quantity_records = []
 
     def annotation_reference(iri):
         if iri in dependency.classes:
@@ -566,8 +565,96 @@ def compile_configurations(
                 reference=value_reference,
             )
         )
+    group_names, schema_lines, quantity_records = _emit_property_schemas(
+        graph,
+        dependency,
+        configurations,
+        known,
+        local_names,
+        reference=reference,
+        references=references,
+    )
+    body.extend(schema_lines)
+    ir.term_types = {
+        iri: tuple(
+            sorted(
+                {str(value) for value in graph.objects(URIRef(iri), RDF.type)}
+                | set(dependency.term_types.get(iri, ()))
+            )
+        )
+        for iri in terms
+    }
+    term_lines = [
+        f"{symbol} = _TermValue({iri!r}, types={ir.term_types[iri]!r}, ontology_iri={str(ontology)!r})"
+        for iri, symbol in terms.items()
+    ]
+    lines = [
+        f'"""{name}: generated from RDF/SHACL. DO NOT EDIT."""',
+        "# ruff: noqa",
+        "from __future__ import annotations",
+        "from dataclasses import dataclass as _dataclass",
+        "from typing import Iterable as _Iterable",
+        f"import {module_name} as _BASE",
+        *[f"import {module} as {alias}" for module, alias in imported_modules.items()],
+        "from plumb.core import (Entity as _EntityBase, ClassInfo as _ClassInfo, CPSlot as _CPSlot, CPConstraint as _CPConstraint, provided as _provided,",
+        "    Model as _Model, Registry as _Registry, OntologyInfo as _OntologyInfo,",
+        "    PropertySpec as _PropertySpec, TermOne as _TermOne, Lit as _Lit, Rel as _Rel, RelOne as _RelOne, EnumOne as _EnumOne, EnumSet as _EnumSet, ValueOne as _ValueOne,",
+        "    PropertySchema as _PropertySchema, QuantityDefinition as _QuantityDefinition,",
+        "    QuantityAmount as _QuantityAmount, TermValue as _TermValue, EnumValue as _EnumValue, DeferredEndpoint as _DeferredEndpoint)",
+        "from plumb.core.points import PointDeclaration as _PointDeclaration, PointRef as _PointRef, PointGroupRef as _PointGroupRef",
+        "from plumb.qudt import units as _units, quantity_kinds as _kinds",
+        f"ONTOLOGY = _OntologyInfo({name!r}, {str(ontology)!r}, source={source!r})",
+        "_REGISTRY = _Registry(ONTOLOGY)",
+        "REGISTRY = _REGISTRY",
+        "_REGISTRY.include(_BASE.REGISTRY)",
+        "from pathlib import Path as _Path",
+        "if '__file__' in globals():",
+        "    _REGISTRY._schema_path = _Path(__file__).with_name('_shapes.ttl')",
+        *term_lines,
+        "_REGISTRY.terms_by_iri.update({"
+        + ", ".join(f"{iri!r}: {symbol}" for iri, symbol in terms.items())
+        + "})",
+        "",
+        *body,
+        f"__all__ = {['ONTOLOGY', 'REGISTRY', *local_names.values(), *group_names]!r}",
+    ]
+    ir.connection_support = [
+        {
+            "target": item.iri,
+            "source": point.source,
+            "path": str(_HAS_CONNECTION_POINT),
+            "support": "solver",
+            "projection": asdict(point),
+            "asserted_directly": True,
+        }
+        for item in configurations
+        for point in item.points
+    ]
+    return assemble_package(
+        graph,
+        ir,
+        "\n".join(lines) + "\n",
+        shapes_format="nt",
+        quantities=quantity_records,
+        profiles=profiles,
+    )
+
+
+def _emit_property_schemas(
+    graph: rdflib.Graph,
+    dependency: Symbols,
+    configurations: list[ClassIR],
+    known: dict[str, ClassIR],
+    local_names: dict[str, str],
+    *,
+    reference: Any,
+    references: Any,
+) -> tuple[list[str], list[str], list[dict[str, Any]]]:
+    """Compile and render ``codegen:PropertySchema`` shapes into frozen dataclasses."""
     groups = sorted(graph.subjects(CODEGEN.projection, CODEGEN.PropertySchema), key=str)
-    group_names = []
+    group_names: list[str] = []
+    body: list[str] = []
+    quantity_records: list[dict[str, Any]] = []
     for group in groups:
         group_name = _name(
             graph, group, naming.class_name(str(group)).removesuffix("Shape")
@@ -675,77 +762,7 @@ def compile_configurations(
             docs = f"{field.label or field.name}; {field.notation or ''}; default unit {field.unit}; source {field.shape}"
             body.append(f"    {docs!r}")
         body.append("")
-    term_lines = []
-    for iri, symbol in terms.items():
-        types = tuple(
-            sorted(
-                {str(value) for value in graph.objects(URIRef(iri), RDF.type)}
-                | set(dependency.term_types.get(iri, ()))
-            )
-        )
-        term_lines.append(
-            f"{symbol} = _TermValue({iri!r}, types={types!r}, ontology_iri={str(ontology)!r})"
-        )
-    lines = [
-        f'"""{name}: generated from RDF/SHACL. DO NOT EDIT."""',
-        "# ruff: noqa",
-        "from __future__ import annotations",
-        "from dataclasses import dataclass as _dataclass",
-        "from typing import Iterable as _Iterable",
-        f"import {module_name} as _BASE",
-        *[f"import {module} as {alias}" for module, alias in imported_modules.items()],
-        "from plumb.core import (Entity as _EntityBase, ClassInfo as _ClassInfo, CPSlot as _CPSlot, CPConstraint as _CPConstraint, provided as _provided,",
-        "    Model as _Model, Registry as _Registry, OntologyInfo as _OntologyInfo,",
-        "    PropertySpec as _PropertySpec, TermOne as _TermOne, Lit as _Lit, Rel as _Rel, RelOne as _RelOne, EnumOne as _EnumOne, EnumSet as _EnumSet, ValueOne as _ValueOne,",
-        "    PropertySchema as _PropertySchema, QuantityDefinition as _QuantityDefinition,",
-        "    QuantityAmount as _QuantityAmount, TermValue as _TermValue, EnumValue as _EnumValue, DeferredEndpoint as _DeferredEndpoint)",
-        "from plumb.core.points import PointDeclaration as _PointDeclaration, PointRef as _PointRef, PointGroupRef as _PointGroupRef",
-        "from plumb.qudt import units as _units, quantity_kinds as _kinds",
-        f"ONTOLOGY = _OntologyInfo({name!r}, {str(ontology)!r}, source={source!r})",
-        "_REGISTRY = _Registry(ONTOLOGY)",
-        "REGISTRY = _REGISTRY",
-        "_REGISTRY.include(_BASE.REGISTRY)",
-        "from pathlib import Path as _Path",
-        "from rdflib import Graph as _Graph",
-        "if '__file__' in globals():",
-        "    _REGISTRY.schema_graph = _Graph().parse(_Path(__file__).with_name('_shapes.ttl'))",
-        *term_lines,
-        "_REGISTRY.terms_by_iri.update({"
-        + ", ".join(f"{iri!r}: {symbol}" for iri, symbol in terms.items())
-        + "})",
-        "",
-        *body,
-        f"__all__ = {['ONTOLOGY', 'REGISTRY', *local_names.values(), *group_names]!r}",
-    ]
-    ir.term_types = {
-        iri: tuple(
-            sorted(
-                {str(value) for value in graph.objects(URIRef(iri), RDF.type)}
-                | set(dependency.term_types.get(iri, ()))
-            )
-        )
-        for iri in terms
-    }
-    ir.connection_support = [
-        {
-            "target": item.iri,
-            "source": point.source,
-            "path": str(_HAS_CONNECTION_POINT),
-            "support": "solver",
-            "projection": asdict(point),
-            "asserted_directly": True,
-        }
-        for item in configurations
-        for point in item.points
-    ]
-    return assemble_package(
-        graph,
-        ir,
-        "\n".join(lines) + "\n",
-        shapes_format="nt",
-        quantities=quantity_records,
-        profiles=profiles,
-    )
+    return group_names, body, quantity_records
 
 
 def _imported_profiles(graph: rdflib.Graph, dependency: Symbols) -> list[ClassIR]:
